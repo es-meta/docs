@@ -1,0 +1,91 @@
+% !TEX root = ./docs.tex
+
+% load packages
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{balance}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{algorithmic}
+\usepackage{algorithm2e}
+\usepackage{multirow}
+
+% colors
+\definecolor{dkgreen}{rgb}{0,0.5,0}
+
+% basic settings
+\newcommand{\inred}[1]{{\color{red}{#1}}}
+\newcommand{\inblue}[1]{{\color{blue}{#1}}}
+\newcommand{\name}[1]{\textsf{#1}}
+
+% ------------------------------------------------------------------------------
+% Intermediate Representation for ECMAScript Specification (IRES)
+% ------------------------------------------------------------------------------
+% Name
+\newcommand{\ires}{\text{IR}_\text{ES}}
+
+% Syntax
+\newcommand{\program}{P}
+\newcommand{\funcOf}{\name{func}}
+\newcommand{\stmtOf}{\name{stmt}}
+\newcommand{\nextOf}{\name{next}}
+\newcommand{\declOf}{\name{decl}}
+\newcommand{\programset}{\mathbb{P}}
+\newcommand{\func}{f}
+\newcommand{\funcset}{\mathbb{F}}
+\newcommand{\lab}{l}
+\newcommand{\labset}{\mathbb{L}}
+\newcommand{\stmt}{s}
+\newcommand{\stmtset}{\mathbb{S}}
+\newcommand{\expr}{e}
+\newcommand{\exprset}{\mathbb{E}}
+\newcommand{\refer}{r}
+\newcommand{\referset}{\mathbb{R}}
+\newcommand{\prim}{p}
+\newcommand{\primset}{\mathbb{P}}
+\newcommand{\tname}{t}
+\newcommand{\ty}{\tau}
+\newcommand{\tyset}{\mathbb{T}}
+\newcommand{\op}{{op}}
+\newcommand{\varset}{\mathbb{X}}
+
+% Code style
+\lstdefinelanguage{IRES}{
+  keywords={def, let, assert, if, return, undefined, null, exists},
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywords={Undefined, Null, Boolean, Number, BigInt, String, Symbol, Math},
+  ndkeywordstyle=\color{red}\bfseries,
+  identifierstyle=\color{black},
+  numberstyle=\footnotesize\color{darkgray},
+  numbers=none,
+  numbersep=5pt,
+  xleftmargin=1em,
+  sensitive=false,
+  comment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{dkgreen},
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]",
+}
+\lstdefinestyle{ires}{
+  language=IRES,
+  extendedchars=true,
+  basicstyle=\small\ttfamily,
+  showstringspaces=false,
+  showspaces=false,
+  tabsize=2,
+  breaklines=true,
+  showtabs=false,
+  captionpos=b,
+}
+
+% Inline code
+\newcommand{\ir}[1]{\text{\lstinline[style=ires]!#1!}}
+
+%%% mode: latex
+%%% TeX-master: "main"
+%%% End:

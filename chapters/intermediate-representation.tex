@@ -1,0 +1,74 @@
+% !TEX root = ./docs.tex
+
+\setchapterpreamble[u]{\margintoc}
+\chapter{Intermediate Representation (IR)}
+\labch{intermediate-representation}
+
+\section{Syntax}
+\labsec{ir:syntax}
+
+
+\[
+  \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
+    \text{Programs}
+    & \programset & \ni & \program & ::= & {
+      (\funcOf, \stmtOf, \nextOf, \declOf)
+    } \\
+
+    \text{Functions}
+    & \funcset & \ni & \func & ::= & {
+      \ir{def} \; x \; \ir{(} \; [x : \ty]^* \; \ir{)} \; \lab
+    } \\
+
+    \text{Statements}
+    & \stmtset & \ni & \stmt & ::= & {
+      \ir{let} \; x \; \ir{=} \; \expr \mid
+      x \; \ir{=} \; \expr \; \ir{(} \; \expr^* \; \ir{)} \mid
+      \ir{assert} \; \expr
+    } \\
+    &&&& \mid & {
+      \ir{if} \; \expr \; \lab \; \lab \mid
+      \ir{return} \; \expr \mid
+      \refer \; \ir{=} \; \expr
+    } \\
+
+    \text{Expressions}
+    & \exprset & \ni & \expr & ::= & {
+      \tname \;\; \ir{\{} [x \ir{:} \expr]^* \; \ir{\}} \mid
+      \ir{[} \; \expr^* \; \ir{]} \mid
+      \expr \; \ir{:} \; \ty \mid
+      \ir{?} \; \refer
+    } \\
+    &&&& \mid & {
+      \op \; \ir{(} \; \expr^* \; \ir{)} \mid
+      \refer \mid
+      \prim
+    } \\
+
+    \text{References}
+    & \referset & \ni & \refer & ::= & {
+      x \mid
+      \refer \; \ir{[} \; \expr \; \ir{]}
+    } \\
+
+    \text{Types}
+    & \tyset & \ni & \ty & ::= & {
+      \tname \;\; \ir{\{} [x \ir{:} \ty]^* \; \ir{\}} \mid
+      \ir{[} \; \ty \; \ir{]} \mid
+    } \\
+
+    \text{Labels}
+    & \labset & \ni & \lab & & \\
+
+  \end{array}
+\]
+
+\section{Semantics}
+
+\section{Control-Flow Graph (CFG)}
+
+\section{Type Analysis}
+
+%%% mode: latex
+%%% TeX-master: "main"
+%%% End:
