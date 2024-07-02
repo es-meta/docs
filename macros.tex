@@ -19,7 +19,13 @@
 % basic settings
 \newcommand{\inred}[1]{{\color{red}{#1}}}
 \newcommand{\inblue}[1]{{\color{blue}{#1}}}
-\newcommand{\name}[1]{\textsf{#1}}
+\renewcommand{\todo}{\inred{TODO}}
+
+% ------------------------------------------------------------------------------
+% Basic Notations
+% ------------------------------------------------------------------------------
+\newcommand{\partsof}[1]{\mathcal{P}(#1)}
+\newcommand{\seprep}[1]{{}^{*[#1]}}
 
 % ------------------------------------------------------------------------------
 % Intermediate Representation for ECMAScript Specification (IRES)
@@ -28,22 +34,27 @@
 \newcommand{\ires}{\text{IR}_\text{ES}}
 
 % Syntax
-\newcommand{\program}{P}
-\newcommand{\funcOf}{\name{func}}
-\newcommand{\stmtOf}{\name{stmt}}
-\newcommand{\nextOf}{\name{next}}
-\newcommand{\declOf}{\name{decl}}
-\newcommand{\programset}{\mathbb{P}}
+\newcommand{\program}{\pi}
+\newcommand{\programset}{\Pi}
 \newcommand{\func}{f}
 \newcommand{\funcset}{\mathbb{F}}
-\newcommand{\lab}{l}
-\newcommand{\labset}{\mathbb{L}}
-\newcommand{\stmt}{s}
-\newcommand{\stmtset}{\mathbb{S}}
+\newcommand{\fkind}{k}
+\newcommand{\fkindset}{\mathbb{K}}
+\newcommand{\param}{p}
+\newcommand{\paramset}{\mathbb{P}}
+\newcommand{\name}{n}
+\newcommand{\nameset}{\mathbb{N}}
+\newcommand{\inst}{i}
+\newcommand{\instset}{\mathbb{I}}
 \newcommand{\expr}{e}
 \newcommand{\exprset}{\mathbb{E}}
 \newcommand{\refer}{r}
 \newcommand{\referset}{\mathbb{R}}
+
+\newcommand{\lab}{l}
+\newcommand{\labset}{\mathbb{L}}
+\newcommand{\stmt}{s}
+\newcommand{\stmtset}{\mathbb{S}}
 \newcommand{\prim}{p}
 \newcommand{\primset}{\mathbb{P}}
 \newcommand{\tname}{t}
@@ -54,9 +65,16 @@
 
 % Code style
 \lstdefinelanguage{IRES}{
-  keywords={def, let, assert, if, return, undefined, null, exists},
+  keywords={
+    @main, def, let, assert, if, return, undefined, null, exists,
+    remove-elem, push, delete,
+  },
   keywordstyle=\color{blue}\bfseries,
-  ndkeywords={Undefined, Null, Boolean, Number, BigInt, String, Symbol, Math},
+  ndkeywords={
+    NUM, SYNTAX, CONC, INTERNAL, BUILTIN, CLO, CONT, BUILTIN-CLO,
+    Undefined, Null, Boolean, Number, BigInt, String, Symbol, Math,
+  },
+  alsoletter=-,
   ndkeywordstyle=\color{red}\bfseries,
   identifierstyle=\color{black},
   numberstyle=\footnotesize\color{darkgray},
@@ -85,6 +103,48 @@
 
 % Inline code
 \newcommand{\ir}[1]{\text{\lstinline[style=ires]!#1!}}
+
+% ------------------------------------------------------------------------------
+% Scala Code
+% ------------------------------------------------------------------------------
+% code style
+\lstdefinelanguage{lang}{
+  sensitive=true,
+  morestring=[b]",
+  morestring=[b]',
+  aboveskip=3mm,
+  belowskip=3mm,
+  showstringspaces=false,
+  columns=fullflexible,
+  keepspaces=true,
+  basicstyle={\ttfamily},
+  numbers=none,
+  keywordstyle=\color{blue},
+  commentstyle=\color{dkgray},
+  stringstyle=\color{red},
+  frame=single,
+  breaklines=true,
+  upquote=true,
+  escapechar=\@,
+  literate=
+  {~}{{\url{~}}}1
+  {???}{{\inred{???}}}1
+}
+\lstdefinelanguage{Scala}{
+  language=lang,
+  morekeywords={abstract,case,catch,class,def,%
+    do,else,enum,extends,false,final,finally,%
+    for,if,implicit,import,match,mixin,%
+    new,null,object,override,package,%
+    private,protected,requires,return,sealed,%
+    super,then,this,throw,trait,true,try,%
+    type,lazy,val,var,while,with,yield,given,using},
+  morecomment=[l]{//},
+  morecomment=[n]{/*}{*/},
+  morestring=[b]"""
+}
+
+\newcommand{\code}[1]{{\text{\lstinline[language=Scala, basicstyle={\ttfamily}]!#1!}}}
 
 %%% mode: latex
 %%% TeX-master: "main"

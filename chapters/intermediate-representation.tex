@@ -7,58 +7,115 @@
 \section{Syntax}
 \labsec{ir:syntax}
 
-
 \[
   \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
     \text{Programs}
     & \programset & \ni & \program & ::= & {
-      (\funcOf, \stmtOf, \nextOf, \declOf)
+      \func^*
     } \\
 
     \text{Functions}
     & \funcset & \ni & \func & ::= & {
-      \ir{def} \; x \; \ir{(} \; [x : \ty]^* \; \ir{)} \; \lab
+      [\ir{@main}]^? \;
+      \ir{def} \;
+      \fkind \;
+      x \; \ir{(} \; \param\seprep{\ir{,}} \; \ir{)}
+      \ir{:} \; \ty \;
+      \; \inst
     } \\
 
-    \text{Statements}
-    & \stmtset & \ni & \stmt & ::= & {
-      \ir{let} \; x \; \ir{=} \; \expr \mid
-      x \; \ir{=} \; \expr \; \ir{(} \; \expr^* \; \ir{)} \mid
-      \ir{assert} \; \expr
+    \text{Function Kinds}
+    & \fkindset & \ni & \fkind & ::= & {
+      \epsilon
+      \mid \ir{<NUM>:}
+      \mid \ir{<SYNTAX>:}
     } \\
     &&&& \mid & {
-      \ir{if} \; \expr \; \lab \; \lab \mid
-      \ir{return} \; \expr \mid
-      \refer \; \ir{=} \; \expr
+      \ir{<CONC>:}
+      \mid \ir{<INTERNAL>:}
+      \mid \ir{<BUILTIN>:}
     } \\
+    &&&& \mid & {
+      \ir{<CLO>:}
+      \mid \ir{<CONT>:}
+      \mid \ir{<BUILTIN-CLO>:}
+    } \\
+    
+    \text{Parameters}
+    & \paramset & \ni & \param & ::= & {
+      x [\ir{?}]^?
+      \ir{:} \; \ty
+    } \\
+
+    \text{Instructions}
+    & \instset & \ni & \inst & ::= & {
+      % IExpr
+      \expr
+    } \\ &&&& \mid & {
+      % ILet
+      \ir{let} \; x \; \ir{=} \; \expr
+    } \\ &&&& \mid & {
+      % IAssign
+      \refer \; \ir{=} \; \expr
+    } \\ &&&& \mid & {
+      % IDelete
+      \ir{delete} \; \refer
+    } \\ &&&& \mid & {
+      % IPush
+      \ir{push} \; \expr \; \ir{>} \; \expr \mid
+      \ir{push} \; \expr \; \ir{<} \; \expr
+    } \\ &&&& \mid & {
+      % IRemoveElem
+      \ir{remove-elem} \; \expr \; \expr
+    } \\ &&&& \mid & {
+      % IReturn
+      \ir{return} \; \expr
+    } \\ &&&& \mid & {
+      \todo
+    } \\
+%       case IAssert(expr) =>
+%         app >> "assert " >> expr
+%       case IPrint(expr) =>
+%         app >> "print " >> expr
+%       case INop() =>
+%         app >> "nop"
+%       case ISeq(insts) =>
+%         if (insts.isEmpty) app >> "{}"
+%         else app.wrap(for { i <- insts } app :> i)
+%       case IIf(cond, thenInst, elseInst) =>
+%         app >> "if " >> cond >> " " >> thenInst
+%         app >> " else " >> elseInst
+%       case ILoop(kind, cond, body) =>
+%         app >> "loop[" >> kind >> "] " >> cond >> " " >> body
+%       case ICall(lhs, fexpr, args) =>
+%         given Rule[List[Expr]] = iterableRule("(", ", ", ")")
+%         app >> "call " >> lhs >> " = " >> fexpr >> args
+%       case IMethodCall(lhs, base, method, args) =>
+%         given Rule[List[Expr]] = iterableRule("(", ", ", ")")
+%         app >> "method-call " >> lhs >> " = "
+%         app >> base >> "->" >> method >> args
+%       case ISdoCall(lhs, ast, method, args) =>
+%         given Rule[List[Expr]] = iterableRule("(", ", ", ")")
+%         app >> "sdo-call " >> lhs >> " = "
+%         app >> ast >> "->" >> method >> args
 
     \text{Expressions}
     & \exprset & \ni & \expr & ::= & {
-      \tname \;\; \ir{\{} [x \ir{:} \expr]^* \; \ir{\}} \mid
-      \ir{[} \; \expr^* \; \ir{]} \mid
-      \expr \; \ir{:} \; \ty \mid
-      \ir{?} \; \refer
-    } \\
-    &&&& \mid & {
-      \op \; \ir{(} \; \expr^* \; \ir{)} \mid
-      \refer \mid
-      \prim
+      \todo
     } \\
 
     \text{References}
     & \referset & \ni & \refer & ::= & {
-      x \mid
-      \refer \; \ir{[} \; \expr \; \ir{]}
+      \todo
     } \\
 
     \text{Types}
     & \tyset & \ni & \ty & ::= & {
-      \tname \;\; \ir{\{} [x \ir{:} \ty]^* \; \ir{\}} \mid
-      \ir{[} \; \ty \; \ir{]} \mid
+      \todo
     } \\
 
-    \text{Labels}
-    & \labset & \ni & \lab & & \\
+    % \text{Labels}
+    % & \labset & \ni & \lab & & \\
 
   \end{array}
 \]
