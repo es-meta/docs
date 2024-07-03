@@ -4,28 +4,41 @@
 \chapter{Intermediate Representation (IR)}
 \labch{intermediate-representation}
 
-\section{Syntax}
-\labsec{ir:syntax}
+% ==============================================================================
+\section{Syntax} \labsec{ir:syntax}
+% ==============================================================================
 
 \[
   \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
+
     \text{Programs}
     & \programset & \ni & \program & ::= & {
       \func^*
     } \\
+
+  \end{array}
+\]
+\[
+  \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
 
     \text{Functions}
     & \funcset & \ni & \func & ::= & {
       [\ir{@main}]^? \;
       \ir{def} \;
       \fkind \;
-      x \; \ir{(} \; \param\seprep{\ir{,}} \; \ir{)}
+      % ? to optional prefix?
+      x \; \ir{(} \; [x [\ir{?}]^? \ir{:} \; \ty]\seprep{\ir{,}} \; \ir{)}
       \ir{:} \; \ty \;
       \; \inst
     } \\
 
+  \end{array}
+\]
+\[
+  \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
+
     \text{Function Kinds}
-    & \fkindset & \ni & \fkind & ::= & {
+    & & & \fkind & ::= & {
       \epsilon
       \mid \ir{<NUM>:}
       \mid \ir{<SYNTAX>:}
@@ -41,14 +54,13 @@
       \mid \ir{<BUILTIN-CLO>:}
     } \\
 
-    \text{Parameters}
-    & \paramset & \ni & \param & ::= & {
-      x [\ir{?}]^?
-      \ir{:} \; \ty
-    } \\
+  \end{array}
+\]
+\[
+  \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
 
     \text{Instructions}
-    & \instset & \ni & \inst & ::= & {
+    & & & \inst & ::= & {
       % IExpr
       \expr
     } \\ &&&& \mid & {
@@ -81,13 +93,13 @@
       \ir{nop}
     } \\ &&&& \mid & {
       % ISeq
-      \{ \; \inst^* \; \}
+      \ir{\{} \; \inst^* \; \ir{\}}
     } \\ &&&& \mid & {
       % IIf
       \ir{if} \; \expr \; \inst \; \ir{else} \; \inst
     } \\ &&&& \mid & {
       % ILoop
-      \ir{loop} \; [ \; x \; ] \; \expr \; \inst
+      \ir{loop} \ir{[} x \ir{]} \; \expr \; \inst
     } \\ &&&& \mid & {
       % ICall
       \ir{call} \; \local \; = \; \expr \; \ir{(} \; \inst\seprep{\ir{,}} \; \ir{)}
@@ -99,12 +111,19 @@
       \ir{sdo-call} \; \local \; = \; \expr \; \ir{->} \; x \; \ir{(} \; \inst\seprep{\ir{,}} \; \ir{)}
     } \\
 
+  \end{array}
+\]
+\[
+  \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
+
     \text{Expressions}
-    & \exprset & \ni & \expr & ::= & {
-      \ir{comp\[} \; \expr \; \ir{/} \expr \ir{\]\(} \; \expr \; \ir{)}
+    & & & \expr & ::= & {
+      % TODO comment for Scala definition
+      \ir{comp\[} \expr \ir{/} \expr \ir{\]\(} \; \expr \; \ir{)}
     } \\ &&&& \mid & {
-      \ir{(comp?} \; \expr \; \ir{)}
+      \ir{(comp?} \; \expr \ir{)}
     } \\ &&&& \mid & {
+      % TODO Remove unnecessary spaces before `)`
       \ir{[?} \; \expr \; \ir{]} \;
       \mid \; \ir{[!} \; \expr \; \ir{]}
     } \\ &&&& \mid & {
@@ -113,7 +132,7 @@
     } \\ &&&& \mid & {
       \ir{(parse} \; \expr \; \ir{)} \;
     } \\ &&&& \mid & {
-      \ir{(nt | } \; x \; \ir{|} \; \tfstring* \ir{)}
+      \ir{(nt |} x \ir{|} \; \bool^* \ir{)}
     } \\ &&&& \mid & {
       \ir{(source-text } \; \expr \; \ir{)}
     } \\ &&&& \mid & {
@@ -129,11 +148,11 @@
     } \\ &&&& \mid & {
       \refer
     } \\ &&&& \mid & {
-      \ir{(} \; \uop \; \expr \; \ir{)}
+      \ir{(} \uop \; \expr \; \ir{)}
     } \\ &&&& \mid & {
-      \ir{(} \; \bop \; \expr \; \expr \; \ir{)}
+      \ir{(} \bop \; \expr \; \expr \; \ir{)}
     } \\ &&&& \mid & {
-      \ir{(} \; \vop \; \expr^* \; \ir{)}
+      \ir{(} \vop \; \expr^* \; \ir{)}
     } \\ &&&& \mid & {
       \ir{(clamp} \; \expr \; \expr \; \expr \; \ir{)}
     } \\ &&&& \mid & {
@@ -149,7 +168,7 @@
     } \\ &&&& \mid & {
       \ir{(array-index} \; \expr \; \ir{)}
     } \\ &&&& \mid & {
-      \ir{clo<} \; x \; \ir{, [} \name\seprep{,}  \ir{]} \; \ir{>}
+      \ir{clo<} x \ir{, [} x\seprep{,}  \ir{]} \; \ir{>}
     } \\ &&&& \mid & {
       \ir{cont<} x \ir{>}
     } \\ &&&& \mid & {
@@ -158,13 +177,23 @@
       \todo
     } \\
 
+  \end{array}
+\]
+\[
+  \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
+
     \text{}
-    & \tfstringset & \ni & \tfstring & ::= & {
-      \ir{T} \mid \ir{F}
+    & \boolset & \ni & \bool & ::= & {
+      \ir{true} \mid \ir{false}
     } \\
 
+  \end{array}
+\]
+\[
+  \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
+
     \text{Unary Operator}
-    & \uopset & \ni & \uop & ::= & {
+    & & & \uop & ::= & {
       \ir{abs}
       \mid \ir{floor}
       \mid \ir{\-}
@@ -172,8 +201,13 @@
       \mid \ir{\~}
     } \\
 
+  \end{array}
+\]
+\[
+  \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
+
     \text{Binary Operator}
-    & \bopset & \ni & \bop & ::= & {
+    & & & \bop & ::= & {
       \ir{+}
       \mid \ir{\-}
       \mid \ir{\*}
@@ -195,15 +229,25 @@
       \mid \ir{\>\>}
     } \\
 
+  \end{array}
+\]
+\[
+  \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
+
     \text{Variadic Operator}
-    & \vopset & \ni & \vop & ::= & {
+    & & & \vop & ::= & {
       \ir{min}
       \mid \ir{max}
       \mid \ir{concat}
     } \\
 
-    \text{mathematical Operator}
-    & \mopset & \ni & \mop & ::= & {
+  \end{array}
+\]
+\[
+  \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
+
+    \text{Mathematical Operator}
+    & & & \mop & ::= & {
       \ir{[math:expm1]}
       \mid \ir{[math:log10]}
       \mid \ir{[math:log2]}
@@ -227,32 +271,126 @@
       \mid \ir{[math:tan]}
     } \\
 
+  \end{array}
+\]
+\[
+  \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
+
     \text{References}
-    & \referset & \ni & \refer & ::= & {
+    & & & \refer & ::= & {
       \todo
     } \\
+
+  \end{array}
+\]
+\[
+  \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
+
+    \text{Variables}
+    & & & \var & ::= & {
+      \gvar{x}
+      \mid x
+      \mid \tvar{\idx}
+    } \\
+
+    \text{Global Variables}
+    & & & \gvar{x} \\
+
+    \text{Local Variables}
+    & & & x\\
+
+    \text{Local Temporal Variables}
+    & & & \tvar{\idx} \\
+
+  \end{array}
+\]
+\[
+  \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
+
+    \text{Identifiers}
+    & \identset & \ni & \ident \\
+
+    \text{Indices (Natural Numbers)}
+    & \idxset & \ni & \idx & ::= & \mathbb{N} \\
+
+  \end{array}
+\]
+\[
+  \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
 
     \text{Types}
     & \tyset & \ni & \ty & ::= & {
       \todo
     } \\
 
-    \text{Identifier}
-    & \tyset & \ni & \ty & ::= & {
-      \todo
+  \end{array}
+\]
+
+% ==============================================================================
+\section{Semantics}
+% ==============================================================================
+
+\[
+  \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
+
+    \text{States}
+    & \st & \in & \stset & = & {
+      \ctxtset
+      \times \callctxtset^*
+      \times \envset
+      \times \heapset
     } \\
 
-    % \text{Labels}
-    % & \labset & \ni & \lab & & \\
+    \text{Contexts}
+    & \ctxt & \in & \ctxtset & = & {
+      \funcset
+      \times \envset
+      \times \tenvset
+    } \\
+
+    \text{Calling Contexts}
+    & \callctxt & \in & \callctxtset & = & {
+      \idxset
+      \times \ctxtset
+    } \\
+
+    \text{Environments}
+    & \env & \in & \envset & = & {
+      \identset \pto \valset
+    } \\
+
+    \text{Environments for Temporal Variables}
+    & \tenv & \in & \tenvset & = & {
+      \idxset \pto \valset
+    } \\
+
+    \text{Heaps}
+    & \heap & \in & \heapset & = & {
+      \addrset \pto \objset
+      % TODO \times \idxset for `size`
+    } \\
+
+    \text{Values}
+    & \val & \in & \valset & = & {
+      \todo
+    } \\
 
   \end{array}
 \]
 
-\section{Semantics}
+\todo
 
+% ==============================================================================
 \section{Control-Flow Graph (CFG)}
+% ==============================================================================
 
+\todo
+
+% ==============================================================================
 \section{Type Analysis}
+% ==============================================================================
+
+\todo
 
 %%% mode: latex
 %%% TeX-master: "main"

@@ -1,5 +1,6 @@
 % !TEX root = ./docs.tex
 
+% TODO font problem for math symbols
 % load packages
 \usepackage{float}
 \usepackage{xcolor}
@@ -26,6 +27,7 @@
 % ------------------------------------------------------------------------------
 \newcommand{\partsof}[1]{\mathcal{P}(#1)}
 \newcommand{\seprep}[1]{{}^{*[#1]}}
+\newcommand{\pto}{\rightharpoonup}
 
 % ------------------------------------------------------------------------------
 % Intermediate Representation for ECMAScript Specification (IRES)
@@ -34,55 +36,61 @@
 \newcommand{\ires}{\text{IR}_\text{ES}}
 
 % Syntax
-\newcommand{\program}{\pi}
-\newcommand{\programset}{\Pi}
+\newcommand{\program}{P}
+\newcommand{\programset}{\mathfrak{P}}
 \newcommand{\func}{f}
 \newcommand{\funcset}{\mathbb{F}}
 \newcommand{\fkind}{k}
-\newcommand{\fkindset}{\mathbb{K}}
-\newcommand{\param}{p}
-\newcommand{\paramset}{\mathbb{P}}
-\newcommand{\name}{n}
-\newcommand{\nameset}{\mathbb{N}}
 \newcommand{\inst}{i}
-\newcommand{\instset}{\mathbb{I}}
 \newcommand{\expr}{e}
-\newcommand{\exprset}{\mathbb{E}}
 \newcommand{\refer}{r}
-\newcommand{\referset}{\mathbb{R}}
-
-\newcommand{\local}{x_{local}}
-\newcommand{\prop}{x_{prop}}
-
-
-\newcommand{\tfstring}{b}
-\newcommand{\tfstringset}{\mathbb{B}}
-
-\newcommand{\uop}{uop}
+\newcommand{\prop}{x_\mathsf{prop}}
+\newcommand{\uop}{\ominus}
 \newcommand{\uopset}{uopset}
-\newcommand{\bop}{bop}
+\newcommand{\bop}{\oplus}
 \newcommand{\bopset}{bopset}
-\newcommand{\vop}{vop}
+\newcommand{\vop}{\odot}
 \newcommand{\vopset}{vopset}
 \newcommand{\mop}{mop}
 \newcommand{\mopset}{mopset}
 \newcommand{\cop}{cop}
 \newcommand{\copset}{copset}
-% \newcommand{\global}{x_{global}}
-% \newcommand{\temp}{x_{temp}}
-% \newcommand{\name}{x}
-
-\newcommand{\lab}{l}
-\newcommand{\labset}{\mathbb{L}}
-\newcommand{\stmt}{s}
-\newcommand{\stmtset}{\mathbb{S}}
-\newcommand{\prim}{p}
-\newcommand{\primset}{\mathbb{P}}
-\newcommand{\tname}{t}
 \newcommand{\ty}{\tau}
 \newcommand{\tyset}{\mathbb{T}}
-\newcommand{\op}{{op}}
-\newcommand{\varset}{\mathbb{X}}
+\newcommand{\var}{\chi}
+\newcommand{\gvar}[1]{\ir{@}{#1}}
+\newcommand{\tvar}[1]{\ir{\%}{#1}}
+\newcommand{\ident}{x}
+\newcommand{\identset}{\mathbb{X}}
+\newcommand{\idx}{j}
+\newcommand{\idxset}{\mathbb{J}}
+
+% TODO remove after refactoring code
+\newcommand{\local}{x_\mathsf{local}}
+
+% States
+\newcommand{\st}{\sigma}
+\newcommand{\stset}{\mathbb{S}}
+\newcommand{\ctxt}{c}
+\newcommand{\ctxtset}{\mathbb{C}}
+\newcommand{\callctxt}{\kappa}
+\newcommand{\callctxtset}{\mathbb{K}}
+\newcommand{\env}{\rho}
+\newcommand{\envset}{\mathbb{E}}
+\newcommand{\tenv}{\env_{\idx}}
+\newcommand{\tenvset}{\envset_{\idx}}
+\newcommand{\heap}{h}
+\newcommand{\heapset}{\mathbb{H}}
+
+% Values
+\newcommand{\val}{v}
+\newcommand{\valset}{\mathbb{V}}
+\newcommand{\addr}{a}
+\newcommand{\addrset}{\mathbb{A}}
+\newcommand{\obj}{o}
+\newcommand{\objset}{\mathbb{O}}
+\newcommand{\bool}{b}
+\newcommand{\boolset}{\mathbb{B}}
 
 % Code style
 \lstdefinelanguage{IRES}{
@@ -102,7 +110,6 @@
   numbers=none,
   numbersep=5pt,
   xleftmargin=1em,
-  sensitive=false,
   comment=[l]{//},
   morecomment=[s]{/*}{*/},
   commentstyle=\color{dkgreen},
