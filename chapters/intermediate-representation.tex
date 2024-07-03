@@ -71,37 +71,160 @@
       % IReturn
       \ir{return} \; \expr
     } \\ &&&& \mid & {
-      \todo
+      % IAssert
+      \ir{assert} \; \expr
+    } \\ &&&& \mid & {
+      % IPrint
+      \ir{print} \; \expr
+    } \\ &&&& \mid & {
+      % INop
+      \ir{nop}
+    } \\ &&&& \mid & {
+      % ISeq
+      \{ \; \inst^* \; \} 
+    } \\ &&&& \mid & {
+      % IIf
+      \ir{if} \; \expr \; \inst \; \ir{else} \; \inst
+    } \\ &&&& \mid & {
+      % ILoop
+      \ir{loop} \; [ \; x \; ] \; \expr \; \inst
+    } \\ &&&& \mid & {
+      % ICall
+      \ir{call} \; \local \; = \; \expr \; \ir{(} \; \inst\seprep{\ir{,}} \; \ir{)}
+    } \\ &&&& \mid & {
+      % IMethod
+      \ir{method-call} \; \local \; = \; \refer \; \ir{->} \; x \; \ir{(} \; \inst\seprep{\ir{,}} \; \ir{)}
+    } \\ &&&& \mid & {
+      % ISdoCall
+      \ir{sdo-call} \; \local \; = \; \expr \; \ir{->} \; x \; \ir{(} \; \inst\seprep{\ir{,}} \; \ir{)}
     } \\
-%       case IAssert(expr) =>
-%         app >> "assert " >> expr
-%       case IPrint(expr) =>
-%         app >> "print " >> expr
-%       case INop() =>
-%         app >> "nop"
-%       case ISeq(insts) =>
-%         if (insts.isEmpty) app >> "{}"
-%         else app.wrap(for { i <- insts } app :> i)
-%       case IIf(cond, thenInst, elseInst) =>
-%         app >> "if " >> cond >> " " >> thenInst
-%         app >> " else " >> elseInst
-%       case ILoop(kind, cond, body) =>
-%         app >> "loop[" >> kind >> "] " >> cond >> " " >> body
-%       case ICall(lhs, fexpr, args) =>
-%         given Rule[List[Expr]] = iterableRule("(", ", ", ")")
-%         app >> "call " >> lhs >> " = " >> fexpr >> args
-%       case IMethodCall(lhs, base, method, args) =>
-%         given Rule[List[Expr]] = iterableRule("(", ", ", ")")
-%         app >> "method-call " >> lhs >> " = "
-%         app >> base >> "->" >> method >> args
-%       case ISdoCall(lhs, ast, method, args) =>
-%         given Rule[List[Expr]] = iterableRule("(", ", ", ")")
-%         app >> "sdo-call " >> lhs >> " = "
-%         app >> ast >> "->" >> method >> args
 
     \text{Expressions}
     & \exprset & \ni & \expr & ::= & {
+      \ir{comp\[} \; \expr \; \ir{/} \expr \ir{\]\(} \; \expr \; \ir{)}
+    } \\ &&&& \mid & {
+      \ir{(comp?} \; \expr \; \ir{)}
+    } \\ &&&& \mid & {
+      \ir{[?} \; \expr \; \ir{]} \;
+      \mid \; \ir{[!} \; \expr \; \ir{]}
+    } \\ &&&& \mid & {
+      \ir{(pop <} \; \expr \; \ir{)} \;
+      \mid \; \ir{(pop >} \; \expr \; \ir{)}
+    } \\ &&&& \mid & {
+      \ir{(parse} \; \expr \; \ir{)} \;
+    } \\ &&&& \mid & {
+      \ir{(nt | } \; x \; \ir{|} \; \tfstring* \ir{)}
+    } \\ &&&& \mid & {
+      \ir{(source-text } \; \expr \; \ir{)}
+    } \\ &&&& \mid & {
+      \ir{(yet } \; x \; \ir{)}
+    } \\ &&&& \mid & {
+      \ir{(contains } \; \expr \; \expr \; \ir{)}
+    } \\ &&&& \mid & {
+      \ir{(substring } \; \expr \; [\expr]^? \; \ir{)}
+    } \\ &&&& \mid & {
+      \ir{(trim } \; \expr \; \ir{)}
+      \mid \ir{(trim-start } \; \expr \; \ir{)}
+      \mid \ir{(trim-end } \; \expr \; \ir{)}
+    } \\ &&&& \mid & {
+      \refer
+    } \\ &&&& \mid & {
+      \ir{(} \; \uop \; \expr \; \ir{)}
+    } \\ &&&& \mid & {
+      \ir{(} \; \bop \; \expr \; \expr \; \ir{)}
+    } \\ &&&& \mid & {
+      \ir{(} \; \vop \; \expr^* \; \ir{)}
+    } \\ &&&& \mid & {
+      \ir{(clamp} \; \expr \; \expr \; \expr \; \ir{)}
+    } \\ &&&& \mid & {
+      \ir{(} \; \mop \; \expr^* \; \ir{)}
+    } \\ &&&& \mid & {
+      \ir{(} \; \cop \; \expr \; \ir{)}
+    } \\ &&&& \mid & {
+      \ir{(typeof} \; \expr \; \ir{)} 
+    } \\ &&&& \mid & {
+      \ir{(?} \; \expr \; \ir{:} \; \ty \; \ir{)} 
+    } \\ &&&& \mid & {
+      \ir{(duplicated} \; \expr \; \ir{)} 
+    } \\ &&&& \mid & {
+      \ir{(array-index} \; \expr \; \ir{)} 
+    } \\ &&&& \mid & {
+      \ir{clo<} \; x \; \ir{, [} \name\seprep{,}  \ir{]} \; \ir{>} 
+    } \\ &&&& \mid & {
+      \ir{cont<} x \ir{>}
+    } \\ &&&& \mid & {
+      \ir{(random)}
+    } \\ &&&& \mid & {
       \todo
+    } \\
+
+    \text{}
+    & \tfstringset & \ni & \tfstring & ::= & {
+      \ir{T} \mid \ir{F}
+    } \\
+
+    \text{Unary Operator}
+    & \uopset & \ni & \uop & ::= & {
+      \ir{abs}
+      \mid \ir{floor}
+      \mid \ir{\-}
+      \mid \ir{\!}
+      \mid \ir{\~}
+    } \\
+
+    \text{Binary Operator}
+    & \bopset & \ni & \bop & ::= & {
+      \ir{+}
+      \mid \ir{\-}
+      \mid \ir{\*}
+      \mid \ir{\*\*}
+      \mid \ir{\/}
+      \mid \ir{\%\%}
+      \mid \ir{\%}
+      \mid \ir{\=}
+      \mid \ir{\=\=}
+      \mid \ir{\&\&}
+      \mid \ir{\|\|}
+      \mid \ir{\^\^}
+      \mid \ir{\&}
+      \mid \ir{\|}
+      \mid \ir{\^}
+      \mid \ir{\<\<}
+      \mid \ir{\<}
+      \mid \ir{\>\>\>}
+      \mid \ir{\>\>}
+    } \\
+
+    \text{Variadic Operator}
+    & \vopset & \ni & \vop & ::= & {
+      \ir{min}
+      \mid \ir{max}
+      \mid \ir{concat}
+    } \\
+
+    \text{mathematical Operator}
+    & \mopset & \ni & \mop & ::= & {
+      \ir{[math:expm1]}
+      \mid \ir{[math:log10]}
+      \mid \ir{[math:log2]}
+      \mid \ir{[math:cos]}
+      \mid \ir{[math:cbrt]}
+      \mid \ir{[math:exp]}
+      \mid \ir{[math:cosh]}
+      \mid \ir{[math:sinh]}
+      \mid \ir{[math:tanh]}
+      \mid \ir{[math:acos]}
+      \mid \ir{[math:acosh]}
+      \mid \ir{[math:asinh]}
+      \mid \ir{[math:atanh]}
+      \mid \ir{[math:asin]}
+      \mid \ir{[math:atan2]}
+      \mid \ir{[math:atan]}
+      \mid \ir{[math:log1p]}
+      \mid \ir{[math:log]}
+      \mid \ir{[math:sin]}
+      \mid \ir{[math:sqrt]}
+      \mid \ir{[math:tan]}
     } \\
 
     \text{References}
@@ -110,6 +233,11 @@
     } \\
 
     \text{Types}
+    & \tyset & \ni & \ty & ::= & {
+      \todo
+    } \\
+
+    \text{Identifier}
     & \tyset & \ni & \ty & ::= & {
       \todo
     } \\
