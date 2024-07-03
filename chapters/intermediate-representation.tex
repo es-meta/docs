@@ -40,7 +40,7 @@
       \mid \ir{<CONT>:}
       \mid \ir{<BUILTIN-CLO>:}
     } \\
-    
+
     \text{Parameters}
     & \paramset & \ni & \param & ::= & {
       x [\ir{?}]^?
@@ -81,7 +81,7 @@
       \ir{nop}
     } \\ &&&& \mid & {
       % ISeq
-      \{ \; \inst^* \; \} 
+      \{ \; \inst^* \; \}
     } \\ &&&& \mid & {
       % IIf
       \ir{if} \; \expr \; \inst \; \ir{else} \; \inst
@@ -141,15 +141,15 @@
     } \\ &&&& \mid & {
       \ir{(} \; \cop \; \expr \; \ir{)}
     } \\ &&&& \mid & {
-      \ir{(typeof} \; \expr \; \ir{)} 
+      \ir{(typeof} \; \expr \; \ir{)}
     } \\ &&&& \mid & {
-      \ir{(?} \; \expr \; \ir{:} \; \ty \; \ir{)} 
+      \ir{(?} \; \expr \; \ir{:} \; \ty \; \ir{)}
     } \\ &&&& \mid & {
-      \ir{(duplicated} \; \expr \; \ir{)} 
+      \ir{(duplicated} \; \expr \; \ir{)}
     } \\ &&&& \mid & {
-      \ir{(array-index} \; \expr \; \ir{)} 
+      \ir{(array-index} \; \expr \; \ir{)}
     } \\ &&&& \mid & {
-      \ir{clo<} \; x \; \ir{, [} \name\seprep{,}  \ir{]} \; \ir{>} 
+      \ir{clo<} \; x \; \ir{, [} \name\seprep{,}  \ir{]} \; \ir{>}
     } \\ &&&& \mid & {
       \ir{cont<} x \ir{>}
     } \\ &&&& \mid & {
