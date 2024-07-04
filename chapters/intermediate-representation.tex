@@ -118,63 +118,98 @@
 
     \text{Expressions}
     & & & \expr & ::= & {
-      % TODO comment for Scala definition
+      % EComp
       \ir{comp\[} \expr \ir{/} \expr \ir{\]\(} \; \expr \; \ir{)}
     } \\ &&&& \mid & {
+      % EIsCompletion
       \ir{(comp?} \; \expr \ir{)}
     } \\ &&&& \mid & {
-      % TODO Remove unnecessary spaces before `)`
+      % EReturnIfAbrupt
       \ir{[?} \; \expr \; \ir{]} \;
       \mid \; \ir{[!} \; \expr \; \ir{]}
     } \\ &&&& \mid & {
-      \ir{(pop <} \; \expr \; \ir{)} \;
-      \mid \; \ir{(pop >} \; \expr \; \ir{)}
+      % EPop
+      \ir{(pop <} \; \expr \ir{)}
+      \mid \ir{(pop >} \; \expr \ir{)}
     } \\ &&&& \mid & {
-      \ir{(parse} \; \expr \; \ir{)} \;
+      % EParse
+      \ir{(parse} \; \expr \ir{)}
     } \\ &&&& \mid & {
+      % ENt
       \ir{(nt |} x \ir{|} \; \bool^* \ir{)}
     } \\ &&&& \mid & {
-      \ir{(source-text } \; \expr \; \ir{)}
+      % ESourceText
+      \ir{(source-text } \; \expr \ir{)}
     } \\ &&&& \mid & {
-      \ir{(yet } \; x \; \ir{)}
+      % EYet
+      \ir{(yet } \; x \ir{)}
     } \\ &&&& \mid & {
-      \ir{(contains } \; \expr \; \expr \; \ir{)}
+      % EContains
+      \ir{(contains } \; \expr \; \expr \ir{)}
     } \\ &&&& \mid & {
-      \ir{(substring } \; \expr \; [\expr]^? \; \ir{)}
+      % ESubstring
+      \ir{(substring } \; \expr \; [\expr]^? \ir{)}
     } \\ &&&& \mid & {
-      \ir{(trim } \; \expr \; \ir{)}
-      \mid \ir{(trim-start } \; \expr \; \ir{)}
-      \mid \ir{(trim-end } \; \expr \; \ir{)}
+      % ETrim
+      \ir{(trim } \; \expr \ir{)}
+      \mid \ir{(trim-start } \; \expr \ir{)}
+      \mid \ir{(trim-end } \; \expr \ir{)}
     } \\ &&&& \mid & {
+      % ERef
       \refer
     } \\ &&&& \mid & {
-      \ir{(} \uop \; \expr \; \ir{)}
+      % EUnary
+      \ir{(} \uop \; \expr \ir{)}
     } \\ &&&& \mid & {
-      \ir{(} \bop \; \expr \; \expr \; \ir{)}
+      % EBinary
+      \ir{(} \bop \; \expr \; \expr \ir{)}
     } \\ &&&& \mid & {
-      \ir{(} \vop \; \expr^* \; \ir{)}
+      % EVariadic
+      \ir{(} \vop \; \expr^* \ir{)}
     } \\ &&&& \mid & {
-      \ir{(clamp} \; \expr \; \expr \; \expr \; \ir{)}
+      % EClamp
+      \ir{(clamp} \; \expr \; \expr \; \expr \ir{)}
     } \\ &&&& \mid & {
-      \ir{(} \; \mop \; \expr^* \; \ir{)}
+      % EMathOp
+      \ir{(} \; \mop \; \expr^* \ir{)}
     } \\ &&&& \mid & {
-      \ir{(} \; \cop \; \expr \; \ir{)}
+      % EConvert
+      \ir{(} \; \cop \; \expr \ir{)}
     } \\ &&&& \mid & {
-      \ir{(typeof} \; \expr \; \ir{)}
+      % ETypeOf
+      \ir{(typeof} \; \expr \ir{)}
     } \\ &&&& \mid & {
-      \ir{(?} \; \expr \; \ir{:} \; \ty \; \ir{)}
+      % ETypeCheck
+      \ir{(?} \; \expr \; \ir{:} \; \ty \ir{)}
     } \\ &&&& \mid & {
-      \ir{(duplicated} \; \expr \; \ir{)}
+      % EDuplicated
+      \ir{(duplicated} \; \expr \ir{)}
     } \\ &&&& \mid & {
-      \ir{(array-index} \; \expr \; \ir{)}
+      % EIsArrayIndex
+      \ir{(array-index} \; \expr \ir{)}
     } \\ &&&& \mid & {
+      % EClo
       \ir{clo<} x \ir{, [} x\seprep{,}  \ir{]} \; \ir{>}
     } \\ &&&& \mid & {
+      % ECont
       \ir{cont<} x \ir{>}
     } \\ &&&& \mid & {
+      % ERandom
       \ir{(random)}
     } \\ &&&& \mid & {
-      \todo
+      % ESyntactic <: AstExpr
+      \ir{|} x \ir{|} \bool^* 
+      % ELexical <: AstExpr
+      % EMap <: AllocExpr
+      % EList <: AllocExpr
+      % EListConcat <: AllocExpr
+      % ESymbol <: AllocExpr
+      % ECopy <: AllocExpr
+      % EKeys <: AllocExpr
+      % EGetChildren <: AllocExpr
+      % EGetItems <: AllocExpr
+    } \\ &&&& \mid & {
+      
     } \\
 
   \end{array}
