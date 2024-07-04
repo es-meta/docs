@@ -5,6 +5,11 @@
 \labsec{ires:semantics}
 % ==============================================================================
 
+% ------------------------------------------------------------------------------
+\subsection{States}
+\labsec{ires:semantics:st}
+% ------------------------------------------------------------------------------
+
 \begin{figure}[H]
   \[
     \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
@@ -54,27 +59,188 @@
 
     \end{array}
   \]
-  \caption{States and Values of $\ires$}
+  \caption{States of $\ires$}
 \end{figure}
 
+\[
+  \begin{array}{lcl}
+    \funcOf &:& \labset \to \funcset \\
+    \instOf &:& \labset \pto \instset \\
+    \nextOf &:& \labset \pto \labset \\
+  \end{array}
+\]
+
 % ------------------------------------------------------------------------------
-\subsection{Instructions: $\isem{\inst}: \stset \to \stset$}
+\subsection{Semantics of Instructions}
 \labsec{ires:semantics:inst}
 % ------------------------------------------------------------------------------
 
-\todo
+\[
+  \fbox{$\isem{\inst}: \stset \to \stset$}
+\]
+
+\paragraph{Expression Instruction}
+\[
+  \isem{
+    \expr
+  }(\st)
+  = {
+    (\nextOf(\ctxt), \callctxts, \env, \heap)
+  }
+\]
+where ${
+  \esem{\expr}(\st) = ((\ctxt, \callctxts, \env, \heap), \val)
+}$
+
+\paragraph{Let-Binding Instruction}
+\[
+  \isem{
+    \ir{let} \; x \; \ir{=} \; \expr
+  }(\st)
+  = {
+    (\nextOf(\ctxt), \callctxts, \env[x \mapsto \val], \heap)
+  }
+\]
+where ${
+  \esem{\expr}(\st) = ((\ctxt, \callctxts, \env, \heap), \val)
+}$
+
+\paragraph{Assignment Instruction}
+\[
+  \isem{
+    \refer \; \ir{=} \; \expr
+  }(\st)
+  = \todo
+\]
+
+\paragraph{Delete Instruction}
+\[
+  \isem{
+    \ir{delete} \; \refer
+  }(\st)
+  = \todo
+\]
+
+\paragraph{Push Instruction}
+\[
+  \isem{
+    \ir{push} \; \expr \; \ir{>} \; \expr \mid
+    \ir{push} \; \expr \; \ir{<} \; \expr
+  }(\st)
+  = \todo
+\]
+
+\paragraph{Remove Instruction}
+\[
+  \isem{
+    \ir{remove-elem} \; \expr \; \expr
+  }(\st)
+  = \todo
+\]
+
+\paragraph{Return Instruction}
+\[
+  \isem{
+    \ir{return} \; \expr
+  }(\st)
+  = \todo
+\]
+
+\paragraph{Assert Instruction}
+\[
+  \isem{
+    \ir{assert} \; \expr
+  }(\st)
+  = \todo
+\]
+
+\paragraph{Print Instruction}
+\[
+  \isem{
+    \ir{print} \; \expr
+  }(\st)
+  = \todo
+\]
+
+\paragraph{No-Operation Instruction}
+\[
+  \isem{
+    \ir{nop}
+  }(\st)
+  = \todo
+\]
+
+\paragraph{Sequence Instruction}
+\[
+  \isem{
+    \ir{\{} \; \inst^* \; \ir{\}}
+  }(\st)
+  = \todo
+\]
+
+\paragraph{If-Else Instruction}
+\[
+  \isem{
+    \ir{if} \; \expr \; \inst \; \ir{else} \; \inst
+  }(\st)
+  = \todo
+\]
+
+\paragraph{Loop Instruction}
+\[
+  \isem{
+    \ir{loop} \ir{[} x \ir{]} \; \expr \; \inst
+  }(\st)
+  = \todo
+\]
+
+\paragraph{Call Instruction}
+\[
+  \isem{
+    \ir{call} \; \refer \; \ir{=} \;
+    \expr \ir{(} \inst\repsep{,} \ir{)}
+  }(\st)
+  = \todo
+\]
+
+\paragraph{Method Call Instruction}
+\[
+  \isem{
+    \ir{method-call} \; \refer \; \ir{=} \;
+    \refer \ir{.} x \ir{(} \inst\repsep{,} \ir{)}
+  }(\st)
+  = \todo
+\]
+
+\paragraph{Syntax-Directed Operation (SDO) Call Instruction}
+\[
+  \isem{
+    \ir{sdo-call} \; \refer \; \ir{=} \;
+    \expr \ir{.} x \ir{(} \inst\repsep{,} \ir{)}
+  }(\st)
+  = \todo
+\]
+
 
 % ------------------------------------------------------------------------------
-\subsection{Expressions: $\esem{\expr}: \stset \to (\stset \times \valset)$}
+\subsection{Semantics of Expressions}
 \labsec{ires:semantics:expr}
 % ------------------------------------------------------------------------------
 
+\[
+  \fbox{$\esem{\expr}: \stset \to (\stset \times \valset)$}
+\]
+
 \todo
 
 % ------------------------------------------------------------------------------
-\subsection{References: $\rsem{\refer}: \stset \to (\stset \times \todo)$}
+\subsection{Semantics of References}
 \labsec{ires:semantics:refer}
 % ------------------------------------------------------------------------------
+
+\[
+  \fbox{$\rsem{\refer}: \stset \to (\stset \times \todo)$}
+\]
 
 \todo
 

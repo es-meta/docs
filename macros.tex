@@ -60,8 +60,12 @@
 % ------------------------------------------------------------------------------
 % Basic Notations
 % ------------------------------------------------------------------------------
-\newcommand{\seprep}[1]{{}^{*[#1]}}
+\newcommand{\repsep}[1]{{}^{*[\ir{#1}]}}
 \newcommand{\pto}{\rightharpoonup}
+\newcommand{\ident}{x}
+\newcommand{\identset}{\mathbb{X}}
+\newcommand{\idx}{j}
+\newcommand{\idxset}{\mathbb{J}}
 
 % ------------------------------------------------------------------------------
 % Intermediate Representation for ECMAScript Specification (IRES)
@@ -69,7 +73,79 @@
 % Name
 \newcommand{\ires}{\text{IR}_\text{ES}}
 
-% Syntax
+% Code style
+\lstdefinelanguage{ires}{
+  language=lang,
+  morekeywords={
+    @main,
+    array-index,
+    assert,
+    call,
+    clamp,
+    clo,
+    comp,
+    comp?,
+    cont,
+    contains,
+    def,
+    delete,
+    duplicated,
+    else,
+    exists,
+    if,
+    let,
+    loop,
+    method-call,
+    nop,
+    nt,
+    null,
+    parse,
+    pop,
+    print,
+    push,
+    random,
+    remove-elem,
+    return,
+    sdo-call,
+    source-text,
+    substring,
+    trim,
+    trim-end,
+    trim-start,
+    typeof,
+    undefined,
+    yet,
+  },
+  morendkeywords={
+    BUILTIN,
+    BUILTIN-CLO,
+    BigInt,
+    Boolean,
+    CLO,
+    CONC,
+    CONT,
+    INTERNAL,
+    Math,
+    NUM,
+    Null,
+    Number,
+    SYNTAX,
+    String,
+    Symbol,
+    Undefined,
+  },
+  alsoletter={-, ?},
+}
+
+% Inline code
+\newcommand{\ir}[1]{\inlinecode{ires}{#1}}
+\newcommand{\irpar}[1]{\ir{(} {#1} \ir{)}}
+\newcommand{\irset}[1]{\ir{\{} {#1} \ir{\}}}
+\newcommand{\irarr}[1]{\ir{[} {#1} \ir{]}}
+\newcommand{\irass}[2]{{#1} \; \ir{=} \; {#2}}
+\newcommand{\iracc}[2]{{#1} \ir{.} {#2}}
+
+% Programs and Functions
 \newcommand{\prog}{P}
 \newcommand{\progset}{\mathfrak{P}}
 \newcommand{\func}{f}
@@ -78,12 +154,34 @@
 \newcommand{\fkindset}{\mathcal{K}}
 \newcommand{\param}{p}
 \newcommand{\paramset}{\mathcal{P}}
+
+% Instructions
 \newcommand{\inst}{i}
 \newcommand{\instset}{\mathcal{I}}
+\newcommand{\ilet}[2]{\ir{let} \; \irass{#1}{#2}}
+\newcommand{\iassign}[2]{\irass{#1}{#2}}
+\newcommand{\idelete}[1]{\ir{delete} \; {#1}}
+\newcommand{\ipush}[3]{\ir{push} \; {#1} \; \ir{#2} \; {#3}}
+\newcommand{\iremove}[2]{\ir{remove-elem} \; {#1} \; {#2}}
+\newcommand{\ireturn}[1]{\ir{return} \; {#1}}
+\newcommand{\iassert}[1]{\ir{assert} \; {#1}}
+\newcommand{\iprint}[1]{\ir{print} \; {#1}}
+\newcommand{\inop}{\ir{nop}}
+\newcommand{\iseq}[1]{\irset{#1}}
+\newcommand{\iif}[3]{\ir{if} \; {#1} \; {#2} \; \ir{else} \; {#3}}
+\newcommand{\iloop}[3]{\ir{loop} \irarr{#1} \; {#2} \; {#3}}
+\newcommand{\icall}[3]{\ir{call} \; \irass{#1}{{#2}\irpar{#3}}}
+\newcommand{\imethodcall}[4]{\ir{method-call} \;
+\irass{#1}{\iracc{#2}{#3}\irpar{#4}}}
+\newcommand{\isdocall}[4]{\ir{sdo-call} \;
+\irass{#1}{\iracc{#2}{#3}\irpar{#4}}}
+
+
+% Expressions
 \newcommand{\expr}{e}
 \newcommand{\exprset}{\mathcal{E}}
-\newcommand{\refer}{r}
-\newcommand{\prop}{x_\mathsf{prop}}
+
+% Operators
 \newcommand{\uop}{{\ominus}}
 \newcommand{\uopset}{uopset}
 \newcommand{\bop}{{\oplus}}
@@ -94,15 +192,16 @@
 \newcommand{\mopset}{mopset}
 \newcommand{\cop}{cop}
 \newcommand{\copset}{copset}
-\newcommand{\ty}{\tau}
-\newcommand{\tyset}{\mathbb{T}}
+
+% References and Variables
+\newcommand{\refer}{r}
 \newcommand{\var}{\chi}
 \newcommand{\gvar}[1]{\ir{@}{#1}}
 \newcommand{\tvar}[1]{\ir{\%}{#1}}
-\newcommand{\ident}{x}
-\newcommand{\identset}{\mathbb{X}}
-\newcommand{\idx}{j}
-\newcommand{\idxset}{\mathbb{J}}
+
+% Types
+\newcommand{\ty}{\tau}
+\newcommand{\tyset}{\mathbb{T}}
 
 % States
 \newcommand{\st}{\sigma}
@@ -110,6 +209,7 @@
 \newcommand{\ctxt}{c}
 \newcommand{\ctxtset}{\mathbb{C}}
 \newcommand{\callctxt}{\kappa}
+\newcommand{\callctxts}{\overline{\callctxt}}
 \newcommand{\callctxtset}{\mathbb{K}}
 \newcommand{\env}{\rho}
 \newcommand{\envset}{\mathbb{E}}
@@ -149,38 +249,56 @@
 \newcommand{\esem}[1]{\sem{#1}_{\expr}}
 \newcommand{\rsem}[1]{\sem{#1}_{\refer}}
 
-% Code style
-\lstdefinelanguage{ires}{
-  language=lang,
-  morekeywords={
-    @main, array-index, assert, call, clamp, clo, comp, comp?, cont,
-    contains, def, delete, duplicated, else, exists, if, let, loop, method-call,
-    nop, nt, null, parse, pop, print, push, random, remove-elem, return,
-    sdo-call, source-text, substring, trim, trim-end, trim-start, typeof,
-    undefined, yet,
-  },
-  morendkeywords={
-    NUM, SYNTAX, CONC, INTERNAL, BUILTIN, CLO, CONT, BUILTIN-CLO,
-    Undefined, Null, Boolean, Number, BigInt, String, Symbol, Math,
-  },
-  alsoletter={-, ?},
-}
-
-% Inline code
-\newcommand{\ir}[1]{\inlinecode{ires}{#1}}
-
 % ------------------------------------------------------------------------------
 % Scala Code
 % ------------------------------------------------------------------------------
 \lstdefinelanguage{Scala}{
   language=lang,
-  morekeywords={abstract,case,catch,class,def,%
-    do,else,enum,extends,false,final,finally,%
-    for,if,implicit,import,match,mixin,%
-    new,null,object,override,package,%
-    private,protected,requires,return,sealed,%
-    super,then,this,throw,trait,true,try,%
-    type,lazy,val,var,while,with,yield,given,using},
+  morekeywords={abstract,
+    case,
+    catch,
+    class,
+    def,
+    do,
+    else,
+    enum,
+    extends,
+    false,
+    final,
+    finally,
+    for,
+    given,
+    if,
+    implicit,
+    import,
+    lazy,
+    match,
+    mixin,
+    new,
+    null,
+    object,
+    override,
+    package,
+    private,
+    protected,
+    requires,
+    return,
+    sealed,
+    super,
+    then,
+    this,
+    throw,
+    trait,
+    true,
+    try,
+    type,
+    using
+    val,
+    var,
+    while,
+    with,
+    yield,
+  },
   morecomment=[l]{//},
   morecomment=[n]{/*}{*/},
   morestring=[b]"""

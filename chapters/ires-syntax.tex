@@ -34,7 +34,7 @@
         [\ir{@main}]^? \;
         \ir{def} \;
         \fkind \;
-        x \ir{(} \param\seprep{\ir{,}} \ir{)}
+        x \ir{(} \param\repsep{,} \ir{)}
         \ir{:} \ty \; \inst
       }
       & \clink{ir}{Function} \\
@@ -98,86 +98,83 @@
       (\clink{ir}{Inst})
       %
       &&&& \mid & {
-        \ir{let} \; x \; \ir{=} \; \expr
+        \ilet{x}{\expr}
       }
       & \clink{ir}{ILet} \\
       %
       &&&& \mid & {
-        \refer \; \ir{=} \; \expr
+        \iassign{\refer}{\expr}
       }
       & \clink{ir}{IAssign} \\
       %
       &&&& \mid & {
-        \ir{delete} \; \refer
+        \idelete{\refer}
       }
       & \clink{ir}{IDelete} \\
       %
       &&&& \mid & {
-        \ir{push} \; \expr \; \ir{>} \; \expr \mid
-        \ir{push} \; \expr \; \ir{<} \; \expr
+        \ipush{\expr}{>}{\expr} \mid
+        \ipush{\expr}{<}{\expr}
       }
       & \clink{ir}{IPush} \\
       %
       &&&& \mid & {
-        \ir{remove-elem} \; \expr \; \expr
+        \iremove{\expr}{\expr}
       }
       & \clink{ir}{IRemoveElem} \\
       %
       &&&& \mid & {
-        \ir{return} \; \expr
+        \ireturn{\expr}
       }
       & \clink{ir}{IReturn} \\
       %
       &&&& \mid & {
-        \ir{assert} \; \expr
+        \iassert{\expr}
       }
       & \clink{ir}{IAssert} \\
       %
       &&&& \mid & {
-        \ir{print} \; \expr
+        \iprint{\expr}
       }
       & \clink{ir}{IPrint} \\
       %
       &&&& \mid & {
-        \ir{nop}
+        \inop
       }
       & \clink{ir}{INop} \\
       %
       &&&& \mid & {
-        \ir{\{} \; \inst^* \; \ir{\}}
+        \iseq{\inst^*}
       }
       & \clink{ir}{ISeq} \\
       %
       &&&& \mid & {
-        \ir{if} \; \expr \; \inst \; \ir{else} \; \inst
+        \iif{\expr}{\inst}{\inst}
       }
       & \clink{ir}{IIf} \\
       %
       &&&& \mid & {
-        \ir{loop} \ir{[} x \ir{]} \; \expr \; \inst
+        \iloop{x}{\expr}{\inst}
       }
       & \clink{ir}{ILoop} \\
       %
       &&&& \mid & {
         % TODO change code
-        \ir{call} \; \refer \; \ir{=} \;
-        \expr \ir{(} \inst\seprep{\ir{,}} \ir{)}
+        \icall{\refer}{\expr}{\inst\repsep{,}}
       }
       & \clink{ir}{ICall} \\
       %
       &&&& \mid & {
         % TODO change code
         % TODO remove this call after refactoring if possible
-        \ir{method-call} \; \refer \; \ir{=} \;
-        \refer \ir{.} x \ir{(} \inst\seprep{\ir{,}} \ir{)}
+        \imethodcall{\refer}{\expr}{x}{\inst\repsep{,}}
       }
-      & \clink{ir}{IMethod} \\
+      & \clink{ir}{IMethodCall} \\
       %
       &&&& \mid & {
         % TODO change code
         % TODO remove this call after refactoring if possible
-        \ir{sdo-call} \; \refer \; \ir{=} \;
-        \expr \ir{.} x \ir{(} \inst\seprep{\ir{,}} \ir{)}
+        \isdocall{\refer}{\expr}{x}{\inst\repsep{,}}
       }
       & \clink{ir}{ISdoCall} \\
     \end{array}
@@ -202,8 +199,8 @@
         \ir{(comp?} \; \expr \ir{)}
       } \\ &&&& \mid & {
         % EReturnIfAbrupt
-        \ir{[?} \; \expr \; \ir{]} \;
-        \mid \; \ir{[!} \; \expr \; \ir{]}
+        \ir{[?} \; \expr \ir{]} \;
+        \mid \; \ir{[!} \; \expr \ir{]}
       } \\ &&&& \mid & {
         % EPop
         \ir{(pop <} \; \expr \ir{)}
@@ -266,7 +263,7 @@
         \ir{(array-index} \; \expr \ir{)}
       } \\ &&&& \mid & {
         % EClo
-        \ir{clo<} x \ir{, [} x\seprep{,}  \ir{]} \; \ir{>}
+        \ir{clo<} x \ir{, [} x\repsep{,}  \ir{]} \; \ir{>}
       } \\ &&&& \mid & {
         % ECont
         \ir{cont<} x \ir{>}
@@ -319,7 +316,7 @@
 \begin{figure}[H]
   \[
     \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
-      \text{Unary Operator}
+      \text{Unary}
       & & & \uop & ::= & {
         \ir{abs}
       } \\ &&&& \mid & {
@@ -331,7 +328,7 @@
         \mid
       } \\
 
-      \text{Binary Operator}
+      \text{Binary}
       & & & \bop & ::= & {
         \ir{+}
         \mid \ir{\-}
@@ -354,14 +351,14 @@
         \mid \ir{\>\>}
       } \\
 
-      \text{Variadic Operator}
+      \text{Variadic}
       & & & \vop & ::= & {
         \ir{min}
         \mid \ir{max}
         \mid \ir{concat}
       } \\
 
-      \text{Mathematical Operator}
+      \text{Mathematical}
       & & & \mop & ::= & {
         \ir{[math:expm1]}
         \mid \ir{[math:log10]}
