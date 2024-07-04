@@ -1,0 +1,83 @@
+% !TEX root = ./docs.tex
+
+% ==============================================================================
+\section{Semantics}
+\labsec{ires:semantics}
+% ==============================================================================
+
+\begin{figure}[H]
+  \[
+    \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
+
+      \text{States}
+      & \st & \in & \stset & = & {
+        \ctxtset
+        \times \callctxtset^*
+        \times \envset
+        \times \heapset
+      } \\
+
+      \text{Contexts}
+      & \ctxt & \in & \ctxtset & = & {
+        \funcset
+        \times \envset
+        \times \tenvset
+        \times \labset
+      } \\
+
+      \text{Calling Contexts}
+      & \callctxt & \in & \callctxtset & = & {
+        \idxset
+        \times \ctxtset
+      } \\
+
+      \text{Environments}
+      & \env & \in & \envset & = & {
+        \identset \pto \valset
+      } \\
+
+      \text{Environments for Temporal Variables}
+      & \tenv & \in & \tenvset & = & {
+        \idxset \pto \valset
+      } \\
+
+      \text{Heaps}
+      & \heap & \in & \heapset & = & {
+        \addrset \pto \objset
+        % TODO \times \idxset for `size`
+      } \\
+
+      \text{Values}
+      & \val & \in & \valset & = & {
+        \todo
+      } \\
+
+    \end{array}
+  \]
+  \caption{States and Values of $\ires$}
+\end{figure}
+
+% ------------------------------------------------------------------------------
+\subsection{Instructions: $\isem{\inst}: \stset \to \stset$}
+\labsec{ires:semantics:inst}
+% ------------------------------------------------------------------------------
+
+\todo
+
+% ------------------------------------------------------------------------------
+\subsection{Expressions: $\esem{\expr}: \stset \to (\stset \times \valset)$}
+\labsec{ires:semantics:expr}
+% ------------------------------------------------------------------------------
+
+\todo
+
+% ------------------------------------------------------------------------------
+\subsection{References: $\rsem{\refer}: \stset \to (\stset \times \todo)$}
+\labsec{ires:semantics:refer}
+% ------------------------------------------------------------------------------
+
+\todo
+
+%%% mode: latex
+%%% TeX-master: "main"
+%%% End:
