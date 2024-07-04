@@ -24,7 +24,7 @@
 %	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
 % ------------------------------------------------------------------------------
 
-\documentclass[fontsize=10pt, twoside=false, numbers=noenddot]{kaobook}
+\documentclass[fontsize=10pt, fullwidthpar, twoside=false, numbers=noenddot]{kaobook}
 
 % Set the language
 \usepackage[english]{babel} % Load characters and hyphenation
@@ -129,17 +129,13 @@
 \mainmatter
 \setchapterstyle{kao} % Choose the default chapter heading style
 
-\input{chapters/introduction.tex}
-
-% \pagelayout{wide} % No margins
-% \addpart{name}
-% \pagelayout{margin} % Restore margins
-
-\input{chapters/intermediate-representation.tex}
-\input{chapters/metalanguage.tex}
-\input{chapters/conformance-test-synthesis.tex}
-\input{chapters/type-analysis-for-language-specification.tex}
-\input{chapters/javascript-static-analysis.tex}
+\input{chapters/intro.tex}
+\input{chapters/lang.tex}
+\input{chapters/ires.tex}
+\input{chapters/cfg.tex}
+\input{chapters/test-synthesis.tex}
+\input{chapters/type-analysis.tex}
+\input{chapters/js-static-analysis.tex}
 
 % ------------------------------------------------------------------------------
 

@@ -2,17 +2,18 @@
 
 % TODO font problem for math symbols
 % load packages
-\usepackage{float}
-\usepackage{xcolor}
-\usepackage{balance}
-\usepackage{listings}
-\usepackage{caption}
-\usepackage{subcaption}
-\usepackage{amsmath}
-\usepackage{amsfonts}
-\usepackage{algorithmic}
 \usepackage{algorithm2e}
+\usepackage{algorithmic}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{balance}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{listings}
 \usepackage{multirow}
+\usepackage{stmaryrd}
+\usepackage{subcaption}
+\usepackage{xcolor}
 
 % colors
 \definecolor{dkgreen}{rgb}{0,0.5,0}
@@ -21,11 +22,44 @@
 \newcommand{\inred}[1]{{\color{red}{#1}}}
 \newcommand{\inblue}[1]{{\color{blue}{#1}}}
 \renewcommand{\todo}{\inred{TODO}}
+\newcommand{\link}[1]{\text{\inblue{\underline{\url{#1}}}}}
+\newcommand{\hlink}[2]{\text{\inblue{\underline{\href{#1}{#2}}}}}
+\newcommand{\codelink}[2]
+{\href{https://es-meta.github.io/esmeta/latest/api/esmeta/#1}{\texttt{#2}}}
+\newcommand{\clink}[2]{\codelink{#1/#2.html}{#2}}
+\newcommand{\dlink}[3]{\codelink{#1/#2.html\##3-0}{#3}}
+
+% code style
+\lstdefinelanguage{lang}{
+  sensitive=true,
+  morestring=[b]",
+  morestring=[b]',
+  aboveskip=3mm,
+  belowskip=3mm,
+  showstringspaces=false,
+  columns=fullflexible,
+  keepspaces=true,
+  basicstyle={\ttfamily},
+  numbers=none,
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{red}\bfseries,
+  commentstyle=\color{dkgray},
+  stringstyle=\color{red},
+  frame=single,
+  breaklines=true,
+  upquote=true,
+  escapechar=\@,
+  literate=
+  {~}{{\url{~}}}1
+  {???}{{\inred{???}}}1
+}
+
+% inline code
+\newcommand{\inlinecode}[2]{{\text{\lstinline[language=#1]`#2`}}}
 
 % ------------------------------------------------------------------------------
 % Basic Notations
 % ------------------------------------------------------------------------------
-\newcommand{\partsof}[1]{\mathcal{P}(#1)}
 \newcommand{\seprep}[1]{{}^{*[#1]}}
 \newcommand{\pto}{\rightharpoonup}
 
@@ -36,20 +70,25 @@
 \newcommand{\ires}{\text{IR}_\text{ES}}
 
 % Syntax
-\newcommand{\program}{P}
-\newcommand{\programset}{\mathfrak{P}}
+\newcommand{\prog}{P}
+\newcommand{\progset}{\mathfrak{P}}
 \newcommand{\func}{f}
-\newcommand{\funcset}{\mathbb{F}}
+\newcommand{\funcset}{\mathcal{F}}
 \newcommand{\fkind}{k}
+\newcommand{\fkindset}{\mathcal{K}}
+\newcommand{\param}{p}
+\newcommand{\paramset}{\mathcal{P}}
 \newcommand{\inst}{i}
+\newcommand{\instset}{\mathcal{I}}
 \newcommand{\expr}{e}
+\newcommand{\exprset}{\mathcal{E}}
 \newcommand{\refer}{r}
 \newcommand{\prop}{x_\mathsf{prop}}
-\newcommand{\uop}{\ominus}
+\newcommand{\uop}{{\ominus}}
 \newcommand{\uopset}{uopset}
-\newcommand{\bop}{\oplus}
+\newcommand{\bop}{{\oplus}}
 \newcommand{\bopset}{bopset}
-\newcommand{\vop}{\odot}
+\newcommand{\vop}{{\odot}}
 \newcommand{\vopset}{vopset}
 \newcommand{\mop}{mop}
 \newcommand{\mopset}{mopset}
@@ -64,9 +103,6 @@
 \newcommand{\identset}{\mathbb{X}}
 \newcommand{\idx}{j}
 \newcommand{\idxset}{\mathbb{J}}
-
-% TODO remove after refactoring code
-\newcommand{\local}{x_\mathsf{local}}
 
 % States
 \newcommand{\st}{\sigma}
@@ -92,72 +128,50 @@
 \newcommand{\bool}{b}
 \newcommand{\boolset}{\mathbb{B}}
 
+% Reference Values
+\newcommand{\refval}{\psi}
+\newcommand{\refvalset}{\valset_\mathsf{ref}}
+% sealed trait RefValue extends StateElem
+% case class IdValue(id: Id) extends RefValue
+% case class PropValue(base: Value, prop: PureValue) extends RefValue
+
+% Control-Flow Graph (CFG)
+\newcommand{\lab}{l}
+\newcommand{\labset}{\mathbb{L}}
+\newcommand{\funcOf}{\mathsf{func}}
+\newcommand{\instOf}{\mathsf{inst}}
+\newcommand{\nextOf}{\mathsf{next}}
+\newcommand{\declOf}{\mathsf{decl}}
+
+% Semantics
+\newcommand{\sem}[1]{\llbracket{#1}\rrbracket}
+\newcommand{\isem}[1]{\sem{#1}_{\inst}}
+\newcommand{\esem}[1]{\sem{#1}_{\expr}}
+\newcommand{\rsem}[1]{\sem{#1}_{\refer}}
+
 % Code style
-\lstdefinelanguage{IRES}{
-  keywords={
-    @main, def, let, assert, if, return, undefined, null, exists,
-    remove-elem, push, delete, print, nop, loop, else, call, sdo-call, method-call
+\lstdefinelanguage{ires}{
+  language=lang,
+  morekeywords={
+    @main, array-index, assert, call, clamp, clo, comp, comp?, cont,
+    contains, def, delete, duplicated, else, exists, if, let, loop, method-call,
+    nop, nt, null, parse, pop, print, push, random, remove-elem, return,
+    sdo-call, source-text, substring, trim, trim-end, trim-start, typeof,
+    undefined, yet,
   },
-  keywordstyle=\color{blue}\bfseries,
-  ndkeywords={
+  morendkeywords={
     NUM, SYNTAX, CONC, INTERNAL, BUILTIN, CLO, CONT, BUILTIN-CLO,
     Undefined, Null, Boolean, Number, BigInt, String, Symbol, Math,
   },
-  alsoletter=-,
-  ndkeywordstyle=\color{red}\bfseries,
-  identifierstyle=\color{black},
-  numberstyle=\footnotesize\color{darkgray},
-  numbers=none,
-  numbersep=5pt,
-  xleftmargin=1em,
-  comment=[l]{//},
-  morecomment=[s]{/*}{*/},
-  commentstyle=\color{dkgreen},
-  stringstyle=\color{red}\ttfamily,
-  morestring=[b]',
-  morestring=[b]",
-}
-\lstdefinestyle{ires}{
-  language=IRES,
-  extendedchars=true,
-  basicstyle=\small\ttfamily,
-  showstringspaces=false,
-  showspaces=false,
-  tabsize=2,
-  breaklines=true,
-  showtabs=false,
-  captionpos=b,
+  alsoletter={-, ?},
 }
 
 % Inline code
-\newcommand{\ir}[1]{\text{\lstinline[style=ires]!#1!}}
+\newcommand{\ir}[1]{\inlinecode{ires}{#1}}
 
 % ------------------------------------------------------------------------------
 % Scala Code
 % ------------------------------------------------------------------------------
-% code style
-\lstdefinelanguage{lang}{
-  sensitive=true,
-  morestring=[b]",
-  morestring=[b]',
-  aboveskip=3mm,
-  belowskip=3mm,
-  showstringspaces=false,
-  columns=fullflexible,
-  keepspaces=true,
-  basicstyle={\ttfamily},
-  numbers=none,
-  keywordstyle=\color{blue},
-  commentstyle=\color{dkgray},
-  stringstyle=\color{red},
-  frame=single,
-  breaklines=true,
-  upquote=true,
-  escapechar=\@,
-  literate=
-  {~}{{\url{~}}}1
-  {???}{{\inred{???}}}1
-}
 \lstdefinelanguage{Scala}{
   language=lang,
   morekeywords={abstract,case,catch,class,def,%
@@ -172,7 +186,7 @@
   morestring=[b]"""
 }
 
-\newcommand{\code}[1]{{\text{\lstinline[language=Scala, basicstyle={\ttfamily}]!#1!}}}
+\newcommand{\code}[1]{\inlinecode{Scala}{#1}}
 
 %%% mode: latex
 %%% TeX-master: "main"

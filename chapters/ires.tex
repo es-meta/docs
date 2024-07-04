@@ -1,0 +1,517 @@
+% !TEX root = ./docs.tex
+
+\setchapterpreamble[u]{\margintoc}
+\chapter{Intermediate Representation for ECMAScript Specification ($\ires$)}
+\labch{ires}
+
+% ==============================================================================
+\section{Syntax}
+\labsec{ires:syntax}
+% ==============================================================================
+\[
+  \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
+    \text{Identifiers}
+    & \identset & \ni & \ident \\
+
+    \text{Indices}
+    & \idxset & \ni & \idx \\
+  \end{array}
+\]
+
+% ------------------------------------------------------------------------------
+\subsection{Programs and Functions}
+\labsec{ires:syntax:prog}
+% ------------------------------------------------------------------------------
+
+\begin{figure}[H]
+  \[
+    \begin{array}{ll@{~}c@{~}l@{~}c@{~}ll}
+
+      \text{Programs}
+      & \progset & \ni & \prog & ::= & {
+        \func^*
+      }
+      & \clink{ir}{Program} \\
+
+      \text{Functions}
+      & \funcset & \ni & \func & ::= & {
+        [\ir{@main}]^? \;
+        \ir{def} \;
+        \fkind \;
+        x \ir{(} \param\seprep{\ir{,}} \ir{)}
+        \ir{:} \ty \; \inst
+      }
+      & \clink{ir}{Function} \\
+
+      \text{Function Kinds}
+      & \fkindset & \ni & \fkind & ::= & \epsilon
+      & \dlink{ir}{FuncKind}{AbsOp} \\
+      %
+      (\clink{ir}{FuncKind})
+      %
+      &&&& \mid & \ir{<NUM>:}
+      & \dlink{ir}{FuncKind}{NumMeth} \\
+      %
+      &&&& \mid & \ir{<SYNTAX>:}
+      & \dlink{ir}{FuncKind}{SynDirOp} \\
+      %
+      &&&& \mid & \ir{<CONC>:}
+      & \dlink{ir}{FuncKind}{ConcMeth} \\
+      %
+      &&&& \mid & \ir{<INTERNAL>:}
+      & \dlink{ir}{FuncKind}{InternalMeth} \\
+      %
+      &&&& \mid & \ir{<BUILTIN>:}
+      & \dlink{ir}{FuncKind}{Builtin} \\
+      %
+      &&&& \mid & \ir{<CLO>:}
+      & \dlink{ir}{FuncKind}{Clo} \\
+      %
+      &&&& \mid & \ir{<CONT>:}
+      & \dlink{ir}{FuncKind}{Cont} \\
+      %
+      &&&& \mid & \ir{<BUILTIN-CLO>:}
+      & \dlink{ir}{FuncKind}{BuiltinClo} \\
+
+      \text{Parameters}
+      & \paramset & \ni & \param & ::= & {
+        x [\ir{?}]^? \ir{:} \; \ty
+      }
+      & \clink{ir}{Param} \\
+    \end{array}
+  \]
+  \caption{Programs and Functions of $\ires$}
+\end{figure}
+
+
+% ------------------------------------------------------------------------------
+\subsection{Instructions}
+\labsec{ires:syntax:inst}
+% ------------------------------------------------------------------------------
+
+\begin{figure}[H]
+  \[
+    \begin{array}{ll@{~}c@{~}l@{~}c@{~}ll}
+
+      \text{Instructions}
+      & \instset & \ni & \inst & ::= & {
+        \expr
+      }
+      & \clink{ir}{IExpr} \\
+      %
+      (\clink{ir}{Inst})
+      %
+      &&&& \mid & {
+        \ir{let} \; x \; \ir{=} \; \expr
+      }
+      & \clink{ir}{ILet} \\
+      %
+      &&&& \mid & {
+        \refer \; \ir{=} \; \expr
+      }
+      & \clink{ir}{IAssign} \\
+      %
+      &&&& \mid & {
+        \ir{delete} \; \refer
+      }
+      & \clink{ir}{IDelete} \\
+      %
+      &&&& \mid & {
+        \ir{push} \; \expr \; \ir{>} \; \expr \mid
+        \ir{push} \; \expr \; \ir{<} \; \expr
+      }
+      & \clink{ir}{IPush} \\
+      %
+      &&&& \mid & {
+        \ir{remove-elem} \; \expr \; \expr
+      }
+      & \clink{ir}{IRemoveElem} \\
+      %
+      &&&& \mid & {
+        \ir{return} \; \expr
+      }
+      & \clink{ir}{IReturn} \\
+      %
+      &&&& \mid & {
+        \ir{assert} \; \expr
+      }
+      & \clink{ir}{IAssert} \\
+      %
+      &&&& \mid & {
+        \ir{print} \; \expr
+      }
+      & \clink{ir}{IPrint} \\
+      %
+      &&&& \mid & {
+        \ir{nop}
+      }
+      & \clink{ir}{INop} \\
+      %
+      &&&& \mid & {
+        \ir{\{} \; \inst^* \; \ir{\}}
+      }
+      & \clink{ir}{ISeq} \\
+      %
+      &&&& \mid & {
+        \ir{if} \; \expr \; \inst \; \ir{else} \; \inst
+      }
+      & \clink{ir}{IIf} \\
+      %
+      &&&& \mid & {
+        \ir{loop} \ir{[} x \ir{]} \; \expr \; \inst
+      }
+      & \clink{ir}{ILoop} \\
+      %
+      &&&& \mid & {
+        % TODO change code
+        \ir{call} \; \refer \; \ir{=} \;
+        \expr \ir{(} \inst\seprep{\ir{,}} \ir{)}
+      }
+      & \clink{ir}{ICall} \\
+      %
+      &&&& \mid & {
+        % TODO change code
+        % TODO remove this call after refactoring if possible
+        \ir{method-call} \; \refer \; \ir{=} \;
+        \refer \ir{.} x \ir{(} \inst\seprep{\ir{,}} \ir{)}
+      }
+      & \clink{ir}{IMethod} \\
+      %
+      &&&& \mid & {
+        % TODO change code
+        % TODO remove this call after refactoring if possible
+        \ir{sdo-call} \; \refer \; \ir{=} \;
+        \expr \ir{.} x \ir{(} \inst\seprep{\ir{,}} \ir{)}
+      }
+      & \clink{ir}{ISdoCall} \\
+    \end{array}
+  \]
+  \caption{Instructions of $\ires$}
+\end{figure}
+
+\begin{figure}[H]
+  \[
+    \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
+      \text{Expressions}
+      & \exprset & \ni & \expr & ::= & {
+        % EComp
+        \ir{comp\[} \expr \ir{/} \expr \ir{\]\(} \; \expr \; \ir{)}
+      } \\ &&&& \mid & {
+        % EIsCompletion
+        \ir{(comp?} \; \expr \ir{)}
+      } \\ &&&& \mid & {
+        % EReturnIfAbrupt
+        \ir{[?} \; \expr \; \ir{]} \;
+        \mid \; \ir{[!} \; \expr \; \ir{]}
+      } \\ &&&& \mid & {
+        % EPop
+        \ir{(pop <} \; \expr \ir{)}
+        \mid \ir{(pop >} \; \expr \ir{)}
+      } \\ &&&& \mid & {
+        % EParse
+        \ir{(parse} \; \expr \ir{)}
+      } \\ &&&& \mid & {
+        % ENt
+        \ir{(nt |} x \ir{|} \; \ir{[} \bool^* \ir{]} \ir{)}
+      } \\ &&&& \mid & {
+        % ESourceText
+        \ir{(source-text } \; \expr \ir{)}
+      } \\ &&&& \mid & {
+        % EYet
+        \ir{(yet } \; x \ir{)}
+      } \\ &&&& \mid & {
+        % EContains
+        \ir{(contains } \; \expr \; \expr \ir{)}
+      } \\ &&&& \mid & {
+        % ESubstring
+        \ir{(substring } \; \expr \; [\expr]^? \ir{)}
+      } \\ &&&& \mid & {
+        % ETrim
+        \ir{(trim } \; \expr \ir{)}
+        \mid \ir{(trim-start } \; \expr \ir{)}
+        \mid \ir{(trim-end } \; \expr \ir{)}
+      } \\ &&&& \mid & {
+        % ERef
+        \refer
+      } \\ &&&& \mid & {
+        % EUnary
+        \ir{(} \uop \; \expr \ir{)}
+      } \\ &&&& \mid & {
+        % EBinary
+        \ir{(} \bop \; \expr \; \expr \ir{)}
+      } \\ &&&& \mid & {
+        % EVariadic
+        \ir{(} \vop \; \expr^* \ir{)}
+      } \\ &&&& \mid & {
+        % EClamp
+        \ir{(clamp} \; \expr \; \expr \; \expr \ir{)}
+      } \\ &&&& \mid & {
+        % EMathOp
+        \ir{(} \; \mop \; \expr^* \ir{)}
+      } \\ &&&& \mid & {
+        % EConvert
+        \ir{(} \; \cop \; \expr \ir{)}
+      } \\ &&&& \mid & {
+        % ETypeOf
+        \ir{(typeof} \; \expr \ir{)}
+      } \\ &&&& \mid & {
+        % ETypeCheck
+        \ir{(?} \; \expr \; \ir{:} \; \ty \ir{)}
+      } \\ &&&& \mid & {
+        % EDuplicated
+        \ir{(duplicated} \; \expr \ir{)}
+      } \\ &&&& \mid & {
+        % EIsArrayIndex
+        \ir{(array-index} \; \expr \ir{)}
+      } \\ &&&& \mid & {
+        % EClo
+        \ir{clo<} x \ir{, [} x\seprep{,}  \ir{]} \; \ir{>}
+      } \\ &&&& \mid & {
+        % ECont
+        \ir{cont<} x \ir{>}
+      } \\ &&&& \mid & {
+        % ERandom
+        \ir{(random)}
+      } \\ &&&& \mid & {
+        % ESyntactic <: AstExpr
+        \ir{|} x \ir{|} [\ir{<} \bool^* \ir{>}]^?
+      } \\ &&&& \mid & {
+        \todo
+        % ELexical <: AstExpr
+      } \\ &&&& \mid & {
+        \todo
+        % EMap <: AllocExpr
+      } \\ &&&& \mid & {
+        \todo
+        % EList <: AllocExpr
+      } \\ &&&& \mid & {
+        \todo
+        % EListConcat <: AllocExpr
+      } \\ &&&& \mid & {
+        \todo
+        % ESymbol <: AllocExpr
+      } \\ &&&& \mid & {
+        \todo
+        % ECopy <: AllocExpr
+      } \\ &&&& \mid & {
+        \todo
+        % EKeys <: AllocExpr
+      } \\ &&&& \mid & {
+        \todo
+        % EGetChildren <: AllocExpr
+      } \\ &&&& \mid & {
+        \todo
+        % EGetItems <: AllocExpr
+      } \\ &&&& \mid & {
+        \todo
+      } \\
+    \end{array}
+  \]
+  \caption{Expressions of $\ires$}
+\end{figure}
+
+\begin{figure}[H]
+  \[
+    \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
+      \text{Unary Operator}
+      & & & \uop & ::= & {
+        \ir{abs}
+      } \\ &&&& \mid & {
+        \ir{floor}
+      } \\ &&&& \mid & {
+        \mid \ir{-}\!
+        \mid \ir{!}
+        \mid \ir{\~}
+        \mid
+      } \\
+
+      \text{Binary Operator}
+      & & & \bop & ::= & {
+        \ir{+}
+        \mid \ir{\-}
+        \mid \ir{\*}
+        \mid \ir{\*\*}
+        \mid \ir{\/}
+        \mid \ir{\%\%}
+        \mid \ir{\%}
+        \mid \ir{\=}
+        \mid \ir{\=\=}
+        \mid \ir{\&\&}
+        \mid \ir{\|\|}
+        \mid \ir{\^\^}
+        \mid \ir{\&}
+        \mid \ir{\|}
+        \mid \ir{\^}
+        \mid \ir{\<\<}
+        \mid \ir{\<}
+        \mid \ir{\>\>\>}
+        \mid \ir{\>\>}
+      } \\
+
+      \text{Variadic Operator}
+      & & & \vop & ::= & {
+        \ir{min}
+        \mid \ir{max}
+        \mid \ir{concat}
+      } \\
+
+      \text{Mathematical Operator}
+      & & & \mop & ::= & {
+        \ir{[math:expm1]}
+        \mid \ir{[math:log10]}
+        \mid \ir{[math:log2]}
+        \mid \ir{[math:cos]}
+        \mid \ir{[math:cbrt]}
+        \mid \ir{[math:exp]}
+        \mid \ir{[math:cosh]}
+        \mid \ir{[math:sinh]}
+        \mid \ir{[math:tanh]}
+        \mid \ir{[math:acos]}
+        \mid \ir{[math:acosh]}
+        \mid \ir{[math:asinh]}
+        \mid \ir{[math:atanh]}
+        \mid \ir{[math:asin]}
+        \mid \ir{[math:atan2]}
+        \mid \ir{[math:atan]}
+        \mid \ir{[math:log1p]}
+        \mid \ir{[math:log]}
+        \mid \ir{[math:sin]}
+        \mid \ir{[math:sqrt]}
+        \mid \ir{[math:tan]}
+      } \\
+    \end{array}
+  \]
+  \caption{Operators of $\ires$}
+\end{figure}
+
+\begin{figure}[H]
+  \[
+    \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
+      \text{References}
+      & & & \refer & ::= & {
+        \todo
+      } \\
+
+      \text{Variables}
+      & & & \var & ::= & {
+        \gvar{x}
+        \mid x
+        \mid \tvar{\idx}
+      } \\
+
+      \text{Global Variables}
+      & & & \gvar{x} \\
+
+      \text{Local Variables}
+      & & & x\\
+
+      \text{Temporal Variables}
+      & & & \tvar{\idx} \\
+
+    \end{array}
+  \]
+  \caption{References and Variables of $\ires$}
+\end{figure}
+
+\begin{figure}[H]
+  \[
+    \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
+
+      \text{Types}
+      & \tyset & \ni & \ty & ::= & {
+        \todo
+      } \\
+
+    \end{array}
+  \]
+  \caption{Types of $\ires$}
+\end{figure}
+
+% ==============================================================================
+\section{Semantics}
+\labsec{ires:semantics}
+% ==============================================================================
+
+\begin{figure}[H]
+  \[
+    \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
+
+      \text{States}
+      & \st & \in & \stset & = & {
+        \ctxtset
+        \times \callctxtset^*
+        \times \envset
+        \times \heapset
+      } \\
+
+      \text{Contexts}
+      & \ctxt & \in & \ctxtset & = & {
+        \funcset
+        \times \envset
+        \times \tenvset
+        \times \labset
+      } \\
+
+      \text{Calling Contexts}
+      & \callctxt & \in & \callctxtset & = & {
+        \idxset
+        \times \ctxtset
+      } \\
+
+      \text{Environments}
+      & \env & \in & \envset & = & {
+        \identset \pto \valset
+      } \\
+
+      \text{Environments for Temporal Variables}
+      & \tenv & \in & \tenvset & = & {
+        \idxset \pto \valset
+      } \\
+
+      \text{Heaps}
+      & \heap & \in & \heapset & = & {
+        \addrset \pto \objset
+        % TODO \times \idxset for `size`
+      } \\
+
+      \text{Values}
+      & \val & \in & \valset & = & {
+        \todo
+      } \\
+
+    \end{array}
+  \]
+  \caption{States and Values of $\ires$}
+\end{figure}
+
+% ------------------------------------------------------------------------------
+\subsection{Instructions: $\isem{\inst}: \stset \to \stset$}
+\labsec{ires:semantics:inst}
+% ------------------------------------------------------------------------------
+
+\todo
+
+% ------------------------------------------------------------------------------
+\subsection{Expressions: $\esem{\expr}: \stset \to (\stset \times \valset)$}
+\labsec{ires:semantics:expr}
+% ------------------------------------------------------------------------------
+
+\todo
+
+% ------------------------------------------------------------------------------
+\subsection{References: $\rsem{\refer}: \stset \to (\stset \times \todo)$}
+\labsec{ires:semantics:refer}
+% ------------------------------------------------------------------------------
+
+\todo
+
+% ==============================================================================
+\section{Compilation from Metalanguage to $\ires$}
+\labsec{ires:compile}
+% ==============================================================================
+
+\todo
+
+%%% mode: latex
+%%% TeX-master: "main"
+%%% End:
