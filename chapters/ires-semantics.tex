@@ -65,10 +65,14 @@
 \[
   \begin{array}{lcl}
     \funcOf &:& \labset \to \funcset \\
+    \exitOf &:& \funcset \to \labset \\
     \instOf &:& \labset \pto \instset \\
     \nextOf &:& \labset \pto \labset \\
   \end{array}
 \]
+
+% instOf - partial because some labels denote exit points of functions
+% nextOf - partial
 
 % ------------------------------------------------------------------------------
 \subsection{Semantics of Instructions}
@@ -95,7 +99,7 @@ where ${
 \paragraph{Let-Binding Instruction}
 \[
   \isem{
-    \ir{let} \; x \; \ir{=} \; \expr
+    \ilet{x}{\expr}
   }(\st)
   = {
     (\nextOf(\ctxt), \callctxts, \env[x \mapsto \val], \heap)
