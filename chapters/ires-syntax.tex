@@ -189,120 +189,151 @@
 
 \begin{figure}[H]
   \[
-    \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
+    \begin{array}{ll@{~}c@{~}l@{~}c@{~}ll}
       \text{Expressions}
       & \exprset & \ni & \expr & ::= & {
-        % EComp
         \ir{comp\[} \expr \ir{/} \expr \ir{\]\(} \; \expr \; \ir{)}
-      } \\ &&&& \mid & {
-        % EIsCompletion
+      } & \clink{ir}{EComp} \\
+      %
+      (\clink{ir}{Expr})
+      %
+      &&&& \mid & {
         \ir{(comp?} \; \expr \ir{)}
-      } \\ &&&& \mid & {
-        % EReturnIfAbrupt
+      } & \clink{ir}{EIsCompletion} \\
+      %
+      &&&& \mid & {
         \ir{[?} \; \expr \ir{]} \;
         \mid \; \ir{[!} \; \expr \ir{]}
-      } \\ &&&& \mid & {
-        % EPop
+      } & \clink{ir}{EReturnIfAbrupt} \\
+      %
+      &&&& \mid & {
         \ir{(pop <} \; \expr \ir{)}
         \mid \ir{(pop >} \; \expr \ir{)}
-      } \\ &&&& \mid & {
-        % EParse
+      } & \clink{ir}{EPop} \\
+      %
+      &&&& \mid & {
         \ir{(parse} \; \expr \ir{)}
-      } \\ &&&& \mid & {
-        % ENt
+      } & \clink{ir}{EParse} \\
+      %
+      &&&& \mid & {
         \ir{(nt |} x \ir{|} \; \ir{[} \bool^* \ir{]} \ir{)}
-      } \\ &&&& \mid & {
-        % ESourceText
+      } & \clink{ir}{ENt} \\
+      %
+      &&&& \mid & {
         \ir{(source-text } \; \expr \ir{)}
-      } \\ &&&& \mid & {
-        % EYet
+      } & \clink{ir}{ESourceText} \\
+      %
+      &&&& \mid & {
         \ir{(yet } \; x \ir{)}
-      } \\ &&&& \mid & {
-        % EContains
+      } & \clink{ir}{EYet} \\
+      %
+      &&&& \mid & {
         \ir{(contains } \; \expr \; \expr \ir{)}
-      } \\ &&&& \mid & {
-        % ESubstring
+      } & \clink{ir}{EContains} \\
+      %
+      &&&& \mid & {
         \ir{(substring } \; \expr \; [\expr]^? \ir{)}
-      } \\ &&&& \mid & {
-        % ETrim
+      } & \clink{ir}{ESubstring} \\
+      %
+      &&&& \mid & {
         \ir{(trim } \; \expr \ir{)}
         \mid \ir{(trim-start } \; \expr \ir{)}
         \mid \ir{(trim-end } \; \expr \ir{)}
-      } \\ &&&& \mid & {
-        % ERef
+      } & \clink{ir}{ETrim} \\
+      %
+      &&&& \mid & {
         \refer
-      } \\ &&&& \mid & {
-        % EUnary
+      } & \clink{ir}{ERef} \\
+      %
+      &&&& \mid & {
         \ir{(} \uop \; \expr \ir{)}
-      } \\ &&&& \mid & {
-        % EBinary
+      } & \clink{ir}{EUnary} \\
+      %
+      &&&& \mid & {
         \ir{(} \bop \; \expr \; \expr \ir{)}
-      } \\ &&&& \mid & {
-        % EVariadic
+      } & \clink{ir}{EBinary} \\
+      %
+      &&&& \mid & {
         \ir{(} \vop \; \expr^* \ir{)}
-      } \\ &&&& \mid & {
-        % EClamp
+      } & \clink{ir}{EVariadic} \\
+      %
+      &&&& \mid & {
         \ir{(clamp} \; \expr \; \expr \; \expr \ir{)}
-      } \\ &&&& \mid & {
-        % EMathOp
-        \ir{(} \; \mop \; \expr^* \ir{)}
-      } \\ &&&& \mid & {
-        % EConvert
-        \ir{(} \; \cop \; \expr \ir{)}
-      } \\ &&&& \mid & {
-        % ETypeOf
+      } & \clink{ir}{EClamp} \\
+      %
+      &&&& \mid & {
+        \ir{(} \mop \; \expr^* \ir{)}
+      } & \clink{ir}{EMathOp} \\
+      %
+      &&&& \mid & {
+        \ir{(} \cop \; \expr \ir{)}
+      } & \clink{ir}{EConvertd} \\
+      %
+      &&&& \mid & {
         \ir{(typeof} \; \expr \ir{)}
-      } \\ &&&& \mid & {
-        % ETypeCheck
+      } & \clink{ir}{ETypeOf} \\
+      &&&& \mid & {
         \ir{(?} \; \expr \; \ir{:} \; \ty \ir{)}
-      } \\ &&&& \mid & {
-        % EDuplicated
+      } & \clink{ir}{ETypeCheck} \\
+      &&&& \mid & {
         \ir{(duplicated} \; \expr \ir{)}
-      } \\ &&&& \mid & {
-        % EIsArrayIndex
+      } & \clink{ir}{EDuplicated} \\
+      %
+      &&&& \mid & {
         \ir{(array-index} \; \expr \ir{)}
-      } \\ &&&& \mid & {
-        % EClo
+      } & \clink{ir}{EIsArrayIndex} \\
+      &&&& \mid & {
         \ir{clo<} x \ir{, [} x\repsep{,}  \ir{]} \; \ir{>}
-      } \\ &&&& \mid & {
-        % ECont
+      } & \clink{ir}{EClo} \\
+      %
+      &&&& \mid & {
         \ir{cont<} x \ir{>}
-      } \\ &&&& \mid & {
-        % ERandom
+      } & \clink{ir}{ECont} \\
+      %
+      &&&& \mid & {
         \ir{(random)}
-      } \\ &&&& \mid & {
-        % ESyntactic <: AstExpr
+      } & \clink{ir}{ERandom} \\
+      %
+      &&&& \mid & {
         \ir{|} x \ir{|} [\ir{<} \bool^* \ir{>}]^?
-      } \\ &&&& \mid & {
-        \todo
-        % ELexical <: AstExpr
-      } \\ &&&& \mid & {
-        \todo
-        % EMap <: AllocExpr
-      } \\ &&&& \mid & {
-        \todo
-        % EList <: AllocExpr
-      } \\ &&&& \mid & {
-        \todo
-        % EListConcat <: AllocExpr
-      } \\ &&&& \mid & {
-        \todo
-        % ESymbol <: AllocExpr
-      } \\ &&&& \mid & {
-        \todo
-        % ECopy <: AllocExpr
-      } \\ &&&& \mid & {
-        \todo
-        % EKeys <: AllocExpr
-      } \\ &&&& \mid & {
-        \todo
-        % EGetChildren <: AllocExpr
-      } \\ &&&& \mid & {
-        \todo
-        % EGetItems <: AllocExpr
-      } \\ &&&& \mid & {
-        \todo
-      } \\
+      } & \clink{ir}{ESyntactic} \\
+      %
+      &&&& \mid & {
+        \ir{|} x \ir{|(} \expr \ir{)}
+      } & \clink{ir}{ELexical} \\
+      %
+      &&&& \mid & {
+        \ir{(new} \; x \ir{(}  [\expr \; \ir{\-\>} \; \expr]\repsep{,} \ir{))}
+      } & \clink{ir}{EMap} \\
+      %
+      &&&& \mid & {
+        \ir{\(new} \; \ir{[} \expr\repsep{,} \ir{])}
+      } & \clink{ir}{EList} \\
+      %
+      &&&& \mid & {
+        \ir{\(list-concat} \; \expr^* \ir{\)}
+      } & \clink{ir}{EListConcat} \\
+      %
+      &&&& \mid & {
+        \ir{(new} \; \expr \ir{)}
+      } & \clink{ir}{ESymbol} \\
+      %
+      &&&& \mid & {
+        \ir{(copy} \; \expr \ir{)}
+      } & \clink{ir}{ECopy} \\
+      %
+      &&&& \mid & {
+        \ir{(keys} \; \expr \ir{)}
+        \mid \ir{(keys-int} \; \expr \ir{)}
+      } & \clink{ir}{EKeys} \\
+      %
+      &&&& \mid & {
+        \ir{(get-children} \; \expr \ir{)}
+      } & \clink{ir}{EGetChildren} \\
+      %
+      &&&& \mid & {
+        \ir{(get-items} \; \expr \; \expr \ir{)}
+      } & \clink{ir}{EGetItems} \\
     \end{array}
   \]
   \caption{Expressions of $\ires$}
@@ -315,73 +346,211 @@
 
 \begin{figure}[H]
   \[
-    \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
+    \begin{array}{ll@{~}c@{~}l@{~}c@{~}ll}
       \text{Unary}
-      & & & \uop & ::= & {
+      &&& \uop & ::= & {
         \ir{abs}
-      } \\ &&&& \mid & {
+      } & \dlink{ir}{UOp}{Abs} \\
+      %
+      (\clink{ir}{UOp})
+      %
+      &&&& \mid & {
         \ir{floor}
-      } \\ &&&& \mid & {
-        \mid \ir{-}\!
-        \mid \ir{!}
-        \mid \ir{\~}
-        \mid
-      } \\
+      } & \dlink{ir}{UOp}{Floor} \\
+      %
+      &&&& \mid & {
+        \ir{\-}
+      } & \dlink{ir}{UOp}{Neg} \\
+      %
+      &&&& \mid & {
+        \ir{\!}
+      } & \dlink{ir}{UOp}{Not} \\
+      %
+      &&&& \mid & {
+        \ir{\~}
+      } & \dlink{ir}{UOp}{BNot} \\
 
       \text{Binary}
       & & & \bop & ::= & {
-        \ir{+}
-        \mid \ir{\-}
-        \mid \ir{\*}
-        \mid \ir{\*\*}
-        \mid \ir{\/}
-        \mid \ir{\%\%}
-        \mid \ir{\%}
-        \mid \ir{\=}
-        \mid \ir{\=\=}
-        \mid \ir{\&\&}
-        \mid \ir{\|\|}
-        \mid \ir{\^\^}
-        \mid \ir{\&}
-        \mid \ir{\|}
-        \mid \ir{\^}
-        \mid \ir{\<\<}
-        \mid \ir{\<}
-        \mid \ir{\>\>\>}
-        \mid \ir{\>\>}
-      } \\
+        \ir{\+}
+      } & \dlink{ir}{BOp}{Add} \\
+      %
+      (\clink{ir}{BOp})
+      %
+      &&&& \mid & {
+        \ir{\-}
+      } & \dlink{ir}{BOp}{Sub} \\
+      %
+      &&&& \mid & {
+        \ir{\*}
+      } & \dlink{ir}{BOp}{Mul} \\
+      %
+      &&&& \mid & {
+        \ir{\*\*}
+      } & \dlink{ir}{BOp}{Pow} \\
+      %
+      &&&& \mid & {
+        \ir{\/}
+      } & \dlink{ir}{BOp}{Div} \\
+      %
+      &&&& \mid & {
+        \ir{\%\%}
+      } & \dlink{ir}{BOp}{UMod} \\
+      %
+      &&&& \mid & {
+        \ir{\%}
+      } & \dlink{ir}{BOp}{Mod} \\
+      %
+      &&&& \mid & {
+        \ir{\=}
+      } & \dlink{ir}{BOp}{Eq} \\
+      %
+      &&&& \mid & {
+        \ir{\=\=}
+      } & \dlink{ir}{BOp}{Equal} \\
+      %
+      &&&& \mid & {
+        \ir{\&\&}
+      } & \dlink{ir}{BOp}{And} \\
+      %
+      &&&& \mid & {
+        \ir{\|\|}
+      } & \dlink{ir}{BOp}{Or} \\
+      %
+      &&&& \mid & {
+        \ir{\^\^}
+      } & \dlink{ir}{BOp}{Xor} \\
+      %
+      &&&& \mid & {
+        \ir{\&}
+      } & \dlink{ir}{BOp}{BAnd} \\
+      %
+      &&&& \mid & {
+        \ir{\|}
+      } & \dlink{ir}{BOp}{BOr} \\
+      %
+      &&&& \mid & {
+        \ir{\^}
+      } & \dlink{ir}{BOp}{BXOr} \\
+      %
+      &&&& \mid & {
+        \ir{\<\<}
+      } & \dlink{ir}{BOp}{LShift} \\
+      %
+      &&&& \mid & {
+        \ir{\<}
+      } & \dlink{ir}{BOp}{Lt} \\
+      %
+      &&&& \mid & {
+        \ir{\>\>\>}
+      } & \dlink{ir}{BOp}{URShift} \\
+      %
+      &&&& \mid & {
+        \ir{\>\>}
+      } & \dlink{ir}{BOp}{SRShift} \\
 
       \text{Variadic}
       & & & \vop & ::= & {
         \ir{min}
-        \mid \ir{max}
-        \mid \ir{concat}
-      } \\
+      } & \dlink{ir}{VOp}{min} \\
+      %
+      (\clink{ir}{VOp})
+      %
+      &&&& \mid & {
+        \ir{max}
+      } & \dlink{ir}{VOp}{max} \\
+      %
+      &&&& \mid & {
+        \ir{concat}
+      } & \dlink{ir}{VOp}{concat} \\
 
       \text{Mathematical}
       & & & \mop & ::= & {
         \ir{[math:expm1]}
-        \mid \ir{[math:log10]}
-        \mid \ir{[math:log2]}
-        \mid \ir{[math:cos]}
-        \mid \ir{[math:cbrt]}
-        \mid \ir{[math:exp]}
-        \mid \ir{[math:cosh]}
-        \mid \ir{[math:sinh]}
-        \mid \ir{[math:tanh]}
-        \mid \ir{[math:acos]}
-        \mid \ir{[math:acosh]}
-        \mid \ir{[math:asinh]}
-        \mid \ir{[math:atanh]}
-        \mid \ir{[math:asin]}
-        \mid \ir{[math:atan2]}
-        \mid \ir{[math:atan]}
-        \mid \ir{[math:log1p]}
-        \mid \ir{[math:log]}
-        \mid \ir{[math:sin]}
-        \mid \ir{[math:sqrt]}
-        \mid \ir{[math:tan]}
-      } \\
+      } & \dlink{ir}{MOp}{Expm1} \\
+      %
+      (\clink{ir}{MOp})
+      %
+      &&&& \mid & {
+        \ir{[math:log10]}
+      } & \dlink{ir}{MOp}{Log10} \\
+      %
+      &&&& \mid & {
+        \ir{[math:log2]}
+      } & \dlink{ir}{MOp}{Log2} \\
+      %
+      &&&& \mid & {
+        \ir{[math:cos]}
+      } & \dlink{ir}{MOp}{Cos} \\
+      %
+      &&&& \mid & {
+        \ir{[math:cbrt]}
+      } & \dlink{ir}{MOp}{Cbrt} \\
+      %
+      &&&& \mid & {
+        \ir{[math:exp]}
+      } & \dlink{ir}{MOp}{Exp} \\
+      %
+      &&&& \mid & {
+        \ir{[math:cosh]}
+      } & \dlink{ir}{MOp}{Cosh} \\
+      %
+      &&&& \mid & {
+        \ir{[math:sinh]}
+      } & \dlink{ir}{MOp}{Sinh} \\
+      %
+      &&&& \mid & {
+        \ir{[math:tanh]}
+      } & \dlink{ir}{MOp}{Tanh} \\
+      %
+      &&&& \mid & {
+        \ir{[math:acos]}
+      } & \dlink{ir}{MOp}{Acos} \\
+      %
+      &&&& \mid & {
+        \ir{[math:acosh]}
+      } & \dlink{ir}{MOp}{Acosh} \\
+      %
+      &&&& \mid & {
+        \ir{[math:asinh]}
+      } & \dlink{ir}{MOp}{Asinh} \\
+      %
+      &&&& \mid & {
+        \ir{[math:atanh]}
+      } & \dlink{ir}{MOp}{Atanh} \\
+      %
+      &&&& \mid & {
+        \ir{[math:asin]}
+      } & \dlink{ir}{MOp}{Asin} \\
+      %
+      &&&& \mid & {
+        \ir{[math:atan2]}
+      } & \dlink{ir}{MOp}{Atan2} \\
+      %
+      &&&& \mid & {
+        \ir{[math:atan]}
+      } & \dlink{ir}{MOp}{Atan} \\
+      %
+      &&&& \mid & {
+        \ir{[math:log1p]}
+      } & \dlink{ir}{MOp}{Log1p} \\
+      %
+      &&&& \mid & {
+        \ir{[math:log]}
+      } & \dlink{ir}{MOp}{Log} \\
+      %
+      &&&& \mid & {
+        \ir{[math:sin]}
+      } & \dlink{ir}{MOp}{Sin} \\
+      %
+      &&&& \mid & {
+        \ir{[math:sqrt]}
+      } & \dlink{ir}{MOp}{Sqrt} \\
+      %
+      &&&& \mid & {
+        \ir{[math:tan]}
+      } & \dlink{ir}{MOp}{Tan} \\
+      
     \end{array}
   \]
   \caption{Operators of $\ires$}
@@ -394,11 +563,19 @@
 
 \begin{figure}[H]
   \[
-    \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
+    \begin{array}{ll@{~}c@{~}l@{~}c@{~}ll}
       \text{References}
       & & & \refer & ::= & {
-        \todo
-      } \\
+        % TODO : Should refactor "Id" -> "Var" in impl.?
+        \var
+      } & \clink{ir}{Id} \\
+      %
+      (\clink{ir}{Ref})
+      %
+      &&&& \mid & {
+        \refer \ir{.} x
+        \mid \refer \ir{[} \expr \ir{]}
+      } & \clink{ir}{Prop} \\
 
       \text{Variables}
       & & & \var & ::= & {
