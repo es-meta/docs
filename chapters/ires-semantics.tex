@@ -18,7 +18,7 @@
       & \st & \in & \stset & = & {
         \ctxtset
         \times \callctxtset^*
-        \times \envset
+        \times \genvset
         \times \heapset
       } \\
 
@@ -26,7 +26,6 @@
       & \ctxt & \in & \ctxtset & = & {
         \funcset
         \times \envset
-        \times \tenvset
         \times \labset
       } \\
 
@@ -36,14 +35,14 @@
         \times \ctxtset
       } \\
 
-      \text{Environments}
-      & \env & \in & \envset & = & {
+      \text{Global Environments}
+      & \genv & \in & \genvset & = & {
         \identset \pto \valset
       } \\
 
-      \text{Environments for Temporal Variables}
-      & \tenv & \in & \tenvset & = & {
-        \idxset \pto \valset
+      \text{Local Environments}
+      & \env & \in & \envset & = & {
+        (\identset \uplus \idxset) \pto \valset
       } \\
 
       \text{Heaps}
@@ -52,9 +51,47 @@
         % TODO \times \idxset for `size`
       } \\
 
+      \text{Objects}
+      & \obj & \in & \objset & = & {
+        \mapobjset
+        \uplus \lstobjset
+        \uplus \symobjset
+        \uplus \yetobjset
+      } \\
+
+      \text{Map Objects}
+      & \mapobj & \in & \mapobjset & = & {
+        \todo
+      } \\
+
+      \text{List Objects}
+      & \lstobj & \in & \lstobjset & = & {
+        \todo
+      } \\
+
+      \text{Symbol Objects}
+      & \symobj & \in & \symobjset & = & {
+        \todo
+      } \\
+
+      \text{Yet Objects}
+      & \yetobj & \in & \yetobjset & = & {
+        \todo
+      } \\
+
       \text{Values}
       & \val & \in & \valset & = & {
         \todo
+      } \\
+
+      \text{Simple Values}
+      & \sval & \in & \svalset & = & {
+        \numset
+        \uplus \bigintset
+        \uplus \strset
+        \uplus \boolset
+        % TODO - remove absent value?
+        \uplus \{ \undefval, \nullval, \absent \}
       } \\
 
     \end{array}

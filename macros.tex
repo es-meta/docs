@@ -205,7 +205,7 @@
 
 % States
 \newcommand{\st}{\sigma}
-\newcommand{\stset}{\mathbb{S}}
+\newcommand{\stset}{\Sigma}
 \newcommand{\ctxt}{c}
 \newcommand{\ctxtset}{\mathbb{C}}
 \newcommand{\callctxt}{\kappa}
@@ -213,20 +213,44 @@
 \newcommand{\callctxtset}{\mathbb{K}}
 \newcommand{\env}{\rho}
 \newcommand{\envset}{\mathbb{E}}
-\newcommand{\tenv}{\env_{\idx}}
-\newcommand{\tenvset}{\envset_{\idx}}
+\newcommand{\glob}[1]{{#1}_{\mathsf{@}}}
+\newcommand{\genv}{\glob{\env}}
+\newcommand{\genvset}{\glob{\envset}}
 \newcommand{\heap}{h}
 \newcommand{\heapset}{\mathbb{H}}
+
+% Objects
+\newcommand{\obj}{o}
+\newcommand{\objset}{\mathbb{O}}
+\newcommand{\mapobj}{\obj_{\mathsf{m}}}
+\newcommand{\mapobjset}{\objset_{\mathsf{m}}}
+\newcommand{\lstobj}{\obj_{\mathsf{l}}}
+\newcommand{\lstobjset}{\objset_{\mathsf{l}}}
+\newcommand{\symobj}{\obj_{\mathsf{s}}}
+\newcommand{\symobjset}{\objset_{\mathsf{s}}}
+\newcommand{\yetobj}{\obj_{\mathsf{y}}}
+\newcommand{\yetobjset}{\objset_{\mathsf{y}}}
 
 % Values
 \newcommand{\val}{v}
 \newcommand{\valset}{\mathbb{V}}
 \newcommand{\addr}{a}
 \newcommand{\addrset}{\mathbb{A}}
-\newcommand{\obj}{o}
-\newcommand{\objset}{\mathbb{O}}
+
+% Simple Values
+\newcommand{\sval}{v_\mathsf{s}}
+\newcommand{\svalset}{\valset_\mathsf{s}}
+\newcommand{\num}{d}
+\newcommand{\numset}{\mathbb{D}}
+\newcommand{\bigint}{n}
+\newcommand{\bigintset}{\mathbb{N}}
+\newcommand{\str}{s}
+\newcommand{\strset}{\mathbb{S}}
 \newcommand{\bool}{b}
 \newcommand{\boolset}{\mathbb{B}}
+\newcommand{\undefval}{\ir{undefined}}
+\newcommand{\nullval}{\ir{null}}
+\newcommand{\absent}{\ir{absent}}
 
 % Reference Values
 \newcommand{\refval}{\psi}
