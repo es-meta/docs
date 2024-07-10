@@ -223,17 +223,30 @@ where ${
   \isem{
     \refer \; \ir{=} \; \expr
   }(\st)
-  = \todo
-  % ref, 
+  = {
+    \mathtt{update}(\st'', \refval, \val)
+  }
 \]
+where ${
+  \rsem{\refer}(\st) = (\st', \refval)
+}$ and ${
+  \esem{\expr}(\st') = (\st'', \val)
+}$
 
 \paragraph{Delete Instruction}
 \[
   \isem{
     \ir{delete} \; \refer
   }(\st)
-  = \todo
+  = ((\ctxt, \callctxts, \env, \heap[ \addr \mapsto ( \heap(\addr) \setminus \{ \pval \}) ]), \val)
 \]
+where ${
+  \st = ((\ctxt, \callctxts, \env, \heap), \val)
+}$, ${
+  \rsem{\refer}(\st) = (\st', \addr \ir{\[} \pval \ir{\]})
+}$ and ${
+  \heap(\addr) \neq \yetobj
+}$
 
 \paragraph{Push Instruction}
 \[
@@ -403,6 +416,32 @@ ${
     && \text{where} \; {
       \st = ((\func, \env, \_), \_, \genv, \_)
     } \\
+
+    \mathtt{update}(\st, \refval, \val) & = & {
+      \begin{cases}
+        \mathtt{update}(\st, \var, \val) & \text{if} \; \refval = \var \\
+        \mathtt{update}(\st, \val\ir{\[}\pval\ir{\]}, \val) & \text{if} \; \refval = \val \ir{\[} \pval \ir{\]} \\
+      \end{cases}
+    } \\
+
+    \mathtt{update}(\st, \var, \val) & = & {
+      \begin{cases}
+        ((\func, \env, \lab), \callctxts, \genv[\gvar{x} \mapsto \val], \heap) & \text{if} \; \var = \gvar{x} \land \gvar{x} \in \text{dom}(\genv) \\
+        ((\func, \env[\ident \mapsto \val], \lab), \callctxts, \genv, \heap) & \text{if} \; \var = \ident \land \ident \in \text{dom}(\env) \\
+        ((\func, \env[\tvar{\idx} \mapsto \val], \lab), \callctxts, \genv, \heap) & \text{if} \; \var = \tvar{\idx} \\
+      \end{cases}
+    } \\
+    && \text{where} \; {
+      \st = ((\func, \env, \lab), \callctxts, \genv, \heap)
+    } \\
+
+    \mathtt{update}(\st, \val \ir{\[} \pval \ir{\]}, \val) & = & {
+      \todo
+    } \\
+    && \text{where} \; {
+      \st = \todo %((\func, \env, \_), \_, \genv, \_)
+    } \\
+
 
     \mathtt{IsBuiltin}(\func) & = & {
       \todo
