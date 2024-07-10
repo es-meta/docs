@@ -81,7 +81,38 @@
 
       \text{Values}
       & \val & \in & \valset & = & {
+        \compvalset
+        \uplus \pvalset
+      } \\
+
+      \text{Completion Values}
+      & \compval & \in & \compvalset & = & {
+        \constvalset
+        \times \pvalset
+      } \\
+
+      \text{Pure Values}
+      & \pval & \in & \pvalset & = & {
+        \addrset
+        \uplus \todo %ast
+        \uplus \todo %codeunit
+        \uplus \constvalset
+        \uplus \todo %funcval
+        \uplus \{ \ir{-INF}, \ir{+INF} \}
+        \uplus \mvalset
+        \uplus \todo %nt
+        \uplus \svalset
+      } \\
+
+      \text{Address Values}
+      & \addr & \in & \addrset & = & {
         \todo
+      } \\
+
+      \text{Const Name Values}
+      & \constval & \in & \constvalset & = & {
+        \{ ''Const'' \}
+        \times \strset
       } \\
 
       \text{Simple Values}
@@ -92,6 +123,12 @@
         \uplus \boolset
         % TODO - remove absent value?
         \uplus \{ \undefval, \nullval, \absent \}
+      } \\
+
+      \text{Reference Values}
+      & \refval & \in & \refvalset & = & {
+        \todo % set of \var
+        \uplus ( \valset \times \pvalset )
       } \\
 
     \end{array}
@@ -152,6 +189,7 @@ where ${
     \refer \; \ir{=} \; \expr
   }(\st)
   = \todo
+  % ref, 
 \]
 
 \paragraph{Delete Instruction}
@@ -283,7 +321,7 @@ where ${
   \fbox{$\rsem{\refer}: \stset \to (\stset \times \todo)$}
 \]
 
-\todo
+
 
 %%% mode: latex
 %%% TeX-master: "main"
