@@ -84,23 +84,34 @@
         \compvalset
         \uplus \pvalset
       } \\
+      %
+      (\clink{state}{Value}) \\
+      %
 
       \text{Completion Values}
       & \compval & \in & \compvalset & = & {
-        \constvalset
+        \{
+          \enum{normal},
+          \enum{break},
+          \enum{continue}, 
+          \enum{return},
+          \enum{throw}
+        \}
         \times \pvalset
+        \times ( \strset \uplus \{ \enum{empty} \} )
       } \\
 
       \text{Pure Values}
       & \pval & \in & \pvalset & = & {
         \addrset
         \uplus \todo %ast
-        \uplus \todo %codeunit
-        \uplus \constvalset
-        \uplus \todo %funcval
+        \uplus \codeunitset
+        \uplus \enumvalset
+        \uplus \clovalset
+        \uplus \contvalset
         \uplus \{ \ir{-INF}, \ir{+INF} \}
         \uplus \mvalset
-        \uplus \todo %nt
+        \uplus \ntvalset
         \uplus \svalset
       } \\
 
@@ -109,10 +120,34 @@
         \todo
       } \\
 
-      \text{Const Name Values}
-      & \constval & \in & \constvalset & = & {
-        \{ ''Const'' \}
-        \times \strset
+      \text{Codeunit Values}
+      & \codeunit & \in & \codeunitset & = & {
+        \todo
+      } \\
+
+      % TODO : refactor esmeta Const -> Enum
+      \text{Enum Values}
+      & \enumval & \in & \enumvalset && \\
+
+      % Should `FuncValue` document documented?
+      \text{Closure Values}
+      & \cloval & \in & \clovalset & = & {
+        \todo
+      } \\
+
+      \text{Continuation Values}
+      & \contval & \in & \contvalset & = & {
+        \todo
+      } \\
+
+      % \text{Infinity Values}
+
+      \text{Math Values}
+      & \mval & \in & \mvalset && \\
+
+      \text{Non-Terminal Values}
+      & \ntval & \in & \ntvalset & = & {
+        \todo
       } \\
 
       \text{Simple Values}
@@ -293,7 +328,7 @@ where ${
 
 \paragraph{Syntax-Directed Operation (SDO) Call Instruction}
 \[
-  \isem{
+\isem{
     \ir{sdo-call} \; \refer \; \ir{=} \;
     \expr \ir{.} x \ir{(} \inst\repsep{,} \ir{)}
   }(\st)
@@ -318,10 +353,63 @@ where ${
 % ------------------------------------------------------------------------------
 
 \[
-  \fbox{$\rsem{\refer}: \stset \to (\stset \times \todo)$}
+  \fbox{$\rsem{\refer}: \stset \to (\stset \times \refvalset)$}
 \]
 
+\paragraph{Id Reference}
+\[
+  \rsem{
+    \var
+  }(\st)
+  = \var
+\]
 
+\paragraph{Prop Reference}
+\[
+  \rsem{
+    % What about `a.b`? Should we have "Abstract Syntax" Section?
+    \refer \ir{[} \expr \ir{]}
+  }(\st)
+  =
+  \refval[\pval]
+\]
+where
+${
+  \rsem{\refer}(\st) = (\st', \refval) 
+}$
+and
+${
+  % Should `toPureValue` be more explicit?
+  \esem{\expr}(\st') = (\st'', \pval) 
+}$
+
+% ------------------------------------------------------------------------------
+\subsection{Auxiliary Functions}
+\labsec{ires:semantics:aux}
+% ------------------------------------------------------------------------------
+
+\paragraph{State}
+\[
+  \begin{array}{c@{~}c@{~}l@{~}l}
+
+    \mathtt{lookup}(\st, \var) & = & {
+      \begin{cases}
+        \undefval & \text{if} \; \var = \gvar{x} \land \genv(\gvar{x}) = \absent \land \mathtt{IsBuiltin}(\func) \\
+        \undefval & \text{if} \; \env(\var) = \absent \land \mathtt{IsBuiltin}(\func) \\
+        \genv(\gvar{x}) & \text{if} \; \var = \gvar{x} \\
+        \env(\var) & \text{otherwise} \\
+      \end{cases}
+    } \\
+    && \text{where} \; {
+      \st = ((\func, \env, \_), \_, \genv, \_)
+    } \\
+
+    \mathtt{IsBuiltin}(\func) & = & {
+      \todo
+    } \\
+    
+  \end{array}
+\]
 
 %%% mode: latex
 %%% TeX-master: "main"
