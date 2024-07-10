@@ -238,10 +238,10 @@ where ${
   \isem{
     \ir{delete} \; \refer
   }(\st)
-  = ((\ctxt, \callctxts, \env, \heap[ \addr \mapsto ( \heap(\addr) \setminus \{ \pval \}) ]), \val)
+  = (\ctxt, \callctxts, \env, \heap[ \addr \mapsto ( \heap(\addr) \setminus \{ \pval \}) ])
 \]
 where ${
-  \st = ((\ctxt, \callctxts, \env, \heap), \val)
+  \st = (\ctxt, \callctxts, \env, \heap)
 }$, ${
   \rsem{\refer}(\st) = (\st', \addr \ir{\[} \pval \ir{\]})
 }$ and ${
