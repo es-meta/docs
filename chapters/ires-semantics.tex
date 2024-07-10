@@ -61,17 +61,21 @@
 
       \text{Map Objects}
       & \mapobj & \in & \mapobjset & = & {
-        \todo
+        \pvalset
+        % TODO : \mvalset -> \timestampset..? \intset.?
+        \pto (\valset \times \mvalset)
       } \\
 
       \text{List Objects}
       & \lstobj & \in & \lstobjset & = & {
-        \todo
+        % TODO : \pvalset -> \intset.?
+        \pvalset
+        \pto \valset
       } \\
 
       \text{Symbol Objects}
       & \symobj & \in & \symobjset & = & {
-        \todo
+        \addrset \times \strset
       } \\
 
       \text{Yet Objects}
@@ -245,7 +249,7 @@ where ${
 }$, ${
   \rsem{\refer}(\st) = (\st', \addr \ir{\[} \pval \ir{\]})
 }$ and ${
-  \heap(\addr) \neq \yetobj
+  \heap(\addr) = \mapobj
 }$
 
 \paragraph{Push Instruction}
