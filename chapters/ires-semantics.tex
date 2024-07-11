@@ -75,13 +75,12 @@
 
       \text{Symbol Objects}
       & \symobj & \in & \symobjset & = & {
-        \addrset \times \strset
+        \pvalset %\{ ``Description"\}
+        \to \pvalset
       } \\
 
       \text{Yet Objects}
-      & \yetobj & \in & \yetobjset & = & {
-        \todo
-      } \\
+      & \yetobj & \in & \yetobjset && \\
 
       \text{Values}
       & \val & \in & \valset & = & {
@@ -240,7 +239,7 @@ where ${
 \paragraph{Delete Instruction}
 \[
   \isem{
-    \ir{delete} \; \refer
+    \idelete{\refer}
   }(\st)
   = (\ctxt, \callctxts, \env, \heap[ \addr \mapsto ( \heap(\addr) \setminus \{ \pval \}) ])
 \]
@@ -253,13 +252,50 @@ where ${
 }$
 
 \paragraph{Push Instruction}
+\subparagraph{Front}
 \[
   \isem{
-    \ir{push} \; \expr \; \ir{>} \; \expr \mid
-    \ir{push} \; \expr \; \ir{<} \; \expr
+    \ipush{
+        \expr' % from
+      }{
+        \>
+      }{
+        \expr % to
+      }
   }(\st)
-  = \todo
+  = (\ctxt'', \callctxts'', \genv'', \mathtt{append}(\heap'', \addr, \pval))
 \]
+where ${
+  \esem{\expr}(\st) = (\st', \addr)
+}$ , ${
+  % NOTE : should notate unchecked abrupt explicitly?
+  \esem{\expr'}(\st') = ((\ctxt'', \callctxts'', \genv'', \heap''), \pval)
+}$ and ${
+  \heap''(\addr) = \lstobj
+}$
+
+
+\subparagraph{Back}
+\[
+  \isem{
+    \ipush{
+        \expr % to
+      }{
+        \<
+      }{
+        \expr' % from
+      }
+  }(\st)
+  = (\ctxt'', \callctxts'', \genv'', \mathtt{prepend}(\heap'', \addr, \pval))
+\]
+where ${
+  \esem{\expr}(\st) = (\st', \addr)
+}$ , ${
+  % NOTE : should notate unchecked abrupt explicitly?
+  \esem{\expr'}(\st') = ((\ctxt'', \callctxts'', \genv'', \heap''), \pval)
+}$ and ${
+  \heap''(\addr) = \lstobj
+}$
 
 \paragraph{Remove Instruction}
 \[
