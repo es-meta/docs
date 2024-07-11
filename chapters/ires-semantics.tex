@@ -244,7 +244,7 @@ where ${
   = (\ctxt, \callctxts, \env, \heap[ \addr \mapsto ( \heap(\addr) \setminus \{ \pval \}) ])
 \]
 where ${
-  \st = (\ctxt, \callctxts, \env, \heap)
+  \st = (\ctxt, \callctxts, \genv, \heap)
 }$, ${
   \rsem{\refer}(\st) = (\st', \addr \ir{\[} \pval \ir{\]})
 }$ and ${
@@ -263,7 +263,7 @@ where ${
         \expr % to
       }
   }(\st)
-  = (\ctxt'', \callctxts'', \genv'', \mathtt{append}(\heap'', \addr, \pval))
+  = (\ctxt'', \callctxts'', \genv'', \heap''[\addr \mathtt{append}(\addr, \pval)])
 \]
 where ${
   \esem{\expr}(\st) = (\st', \addr)
@@ -286,7 +286,7 @@ where ${
         \expr' % from
       }
   }(\st)
-  = (\ctxt'', \callctxts'', \genv'', \mathtt{prepend}(\heap'', \addr, \pval))
+  = (\ctxt'', \callctxts'', \genv'', \heap''[\addr \mathtt{prepend}(\addr, \pval)])
 \]
 where ${
   \esem{\expr}(\st) = (\st', \addr)
@@ -300,10 +300,18 @@ where ${
 \paragraph{Remove Instruction}
 \[
   \isem{
-    \ir{remove-elem} \; \expr \; \expr
+    \iremove \; \expr \; \expr'
   }(\st)
-  = \todo
+  = (\ctxt'', \callctxts'', \genv'', \heap''[\addr \mathtt{remove}(\addr, \pval)])
 \]
+where ${
+  \esem{\expr}(\st) = (\st', \addr)
+}$ , ${
+  % NOTE : should notate unchecked abrupt explicitly?
+  \esem{\expr'}(\st') = ((\ctxt'', \callctxts'', \genv'', \heap''), \pval)
+}$ and ${
+  \heap''(\addr) = \lstobj
+}$
 
 \paragraph{Return Instruction}
 \[
@@ -316,33 +324,51 @@ where ${
 \paragraph{Assert Instruction}
 \[
   \isem{
-    \ir{assert} \; \expr
+    \iassert{\expr}
   }(\st)
-  = \todo
+  = \st'
 \]
+where ${
+  \esem{\expr}(\st) = (\st', \ir{true})
+}$
 
 \paragraph{Print Instruction}
 \[
   \isem{
-    \ir{print} \; \expr
+    \iprint{\expr}
   }(\st)
-  = \todo
+  = \st'
 \]
+where ${
+  \esem{\expr}(\st) = (\st', v)
+}$ and $v$ is printed to \textbf{interpreter}'s console output somehow.
 
 \paragraph{No-Operation Instruction}
 \[
   \isem{
-    \ir{nop}
+    \inop
   }(\st)
-  = \todo
+  = \st
 \]
 
 \paragraph{Sequence Instruction}
 \[
   \isem{
-    \ir{\{} \; \inst^* \; \ir{\}}
+    \iseq{\inst^*}
   }(\st)
-  = \todo
+  =
+  \begin{array}{ll}
+    \begin{cases}
+      \st & \text{if} \; \inst^* = \epsilon \\
+      \isem{ \inst'^* }(\st') & \text{otherwise where} \text{
+        where ${
+          \inst^* = \inst' \; \inst'^*
+        }$ and ${
+          \isem{\iseq{\inst'}}(\st) = \st'
+        }$
+      }
+    \end{cases}
+  \end{array}
 \]
 
 \paragraph{If-Else Instruction}
