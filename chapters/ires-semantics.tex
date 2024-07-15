@@ -135,12 +135,15 @@
       % Should `FuncValue` document documented?
       \text{Closure Values}
       & \cloval & \in & \clovalset & = & {
-        \todo
+        \funcset
+        \times \envset
       } \\
 
       \text{Continuation Values}
       & \contval & \in & \contvalset & = & {
-        \todo
+        \funcset
+        \times \envset
+        \times \callctxtset^*
       } \\
 
       % \text{Infinity Values}
