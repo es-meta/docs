@@ -399,10 +399,22 @@ where ${
 \paragraph{If-Else Instruction}
 \[
   \isem{
-    \ir{if} \; \expr \; \inst \; \ir{else} \; \inst
+    \iif{\expr}{\inst}{\inst'}
   }(\st)
-  = \todo
+  =
+  \begin{array}{ll}
+    \begin{cases}
+      % NOTE : \nextOf is already handled in \isem{\inst}
+      \st'' & \text{if} \; \bool \; \text{where} \; \isem{\inst} = (\st'') \\
+      \st'' & \text{if} \; \neg \bool \; \text{where} \; \isem{\inst'} = (\st'') \\
+    \end{cases}
+  \end{array}
 \]
+where ${
+  \esem{
+    \expr
+  }(\st) = (\st', \bool)
+}$
 
 \paragraph{Loop Instruction}
 \[
