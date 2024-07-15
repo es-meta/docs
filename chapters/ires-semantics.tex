@@ -419,10 +419,23 @@ where ${
 \paragraph{Loop Instruction}
 \[
   \isem{
-    \ir{loop} \ir{[} x \ir{]} \; \expr \; \inst
+    \iloop{\ident}{\expr}{\inst}
   }(\st)
-  = \todo
+  =
+  \begin{array}{ll}
+    \begin{cases}
+      \isem{
+        \iloop{\ident}{\expr}{\inst}
+      }(\st'') & \text{if} \; \bool \; \text{where} \; \isem{\inst}(\st') = \st'' \\
+      (\nextOf(\ctxt''), \callctxts'', \genv'', \heap'') & \text{if} \; \neg \bool \; \text{where} \; \isem{\inst}(\st') = (\ctxt'', \callctxts'', \genv'', \heap'') \\
+    \end{cases}
+  \end{array}
 \]
+where ${
+  \esem{
+    \expr
+  }(\st) = (\st', \bool)
+}$
 
 \paragraph{Call Instruction}
 \[
