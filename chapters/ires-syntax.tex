@@ -192,47 +192,47 @@
     \begin{array}{ll@{~}c@{~}l@{~}c@{~}ll}
       \text{Expressions}
       & \exprset & \ni & \expr & ::= & {
-        \ir{comp\[} \expr \ir{/} \expr \ir{\]\(} \; \expr \; \ir{)}
+        \ecomp{\expr}{\expr}{\expr}
       } & \clink{ir}{EComp} \\
       %
       (\clink{ir}{Expr})
       %
       &&&& \mid & {
-        \ir{(comp?} \; \expr \ir{)}
+        \eiscomp{\expr}
       } & \clink{ir}{EIsCompletion} \\
       %
       &&&& \mid & {
-        \ir{[?} \; \expr \ir{]} \;
-        \mid \; \ir{[!} \; \expr \ir{]}
+        \ereturnifabrupt{?}{\expr}
+        \mid \ereturnifabrupt{!}{\expr}
       } & \clink{ir}{EReturnIfAbrupt} \\
       %
       &&&& \mid & {
-        \ir{(pop <} \; \expr \ir{)}
-        \mid \ir{(pop >} \; \expr \ir{)}
+        \epop{<}{\expr}
+        \mid \epop{>}{\expr}
       } & \clink{ir}{EPop} \\
       %
       &&&& \mid & {
-        \ir{(parse} \; \expr \ir{)}
+        \eparse{\expr}
       } & \clink{ir}{EParse} \\
       %
       &&&& \mid & {
-        \ir{(nt |} x \ir{|} \; \ir{[} \bool^* \ir{]} \ir{)}
+        \ent{\ident}{\bool^*}
       } & \clink{ir}{ENt} \\
       %
       &&&& \mid & {
-        \ir{(source-text } \; \expr \ir{)}
+        \esourcetext{\expr}
       } & \clink{ir}{ESourceText} \\
       %
       &&&& \mid & {
-        \ir{(yet } \; x \ir{)}
+        \eyet{\ident}
       } & \clink{ir}{EYet} \\
       %
       &&&& \mid & {
-        \ir{(contains } \; \expr \; \expr \ir{)}
+        \econtains{\expr}{\expr}
       } & \clink{ir}{EContains} \\
       %
       &&&& \mid & {
-        \ir{(substring } \; \expr \; [\expr]^? \ir{)}
+        \esubstring{\expr}{[\expr]^?}
       } & \clink{ir}{ESubstring} \\
       %
       &&&& \mid & {
@@ -246,94 +246,167 @@
       } & \clink{ir}{ERef} \\
       %
       &&&& \mid & {
-        \ir{(} \uop \; \expr \ir{)}
+        \eunary{\uop}{\expr}
       } & \clink{ir}{EUnary} \\
       %
       &&&& \mid & {
-        \ir{(} \bop \; \expr \; \expr \ir{)}
+        \ebinary{\bop}{\expr}{\expr}
       } & \clink{ir}{EBinary} \\
       %
       &&&& \mid & {
-        \ir{(} \vop \; \expr^* \ir{)}
+        \evariadic{\vop}{\expr^*}
       } & \clink{ir}{EVariadic} \\
       %
       &&&& \mid & {
-        \ir{(clamp} \; \expr \; \expr \; \expr \ir{)}
+        \eclamp{\expr}{\expr}{\expr}
       } & \clink{ir}{EClamp} \\
       %
       &&&& \mid & {
-        \ir{(} \mop \; \expr^* \ir{)}
+        \emathop{\mop}{\expr^*}
       } & \clink{ir}{EMathOp} \\
       %
       &&&& \mid & {
-        \ir{(} \cop \; \expr \ir{)}
+        \econverted{\cop}{\expr}
       } & \clink{ir}{EConvertd} \\
       %
       &&&& \mid & {
-        \ir{(typeof} \; \expr \ir{)}
+        \etypeof{\expr}
       } & \clink{ir}{ETypeOf} \\
       &&&& \mid & {
-        \ir{(?} \; \expr \; \ir{:} \; \ty \ir{)}
+        \etypecheck{\expr}{\ty}
       } & \clink{ir}{ETypeCheck} \\
       &&&& \mid & {
-        \ir{(duplicated} \; \expr \ir{)}
+        \eduplicated{\expr}
       } & \clink{ir}{EDuplicated} \\
       %
       &&&& \mid & {
-        \ir{(array-index} \; \expr \ir{)}
+        \eisarrayindex{\expr}
       } & \clink{ir}{EIsArrayIndex} \\
       &&&& \mid & {
-        \ir{clo<} x \ir{, [} x\repsep{,}  \ir{]} \; \ir{>}
+        \eclo{\ident}{\ident\repsep{,}}
       } & \clink{ir}{EClo} \\
       %
       &&&& \mid & {
-        \ir{cont<} x \ir{>}
+        \econt{\ident}
       } & \clink{ir}{ECont} \\
+      %
+      &&&& \mid & {
+        \edebug{\expr}
+      } & \clink{ir}{EDebug} \\
       %
       &&&& \mid & {
         \ir{(random)}
       } & \clink{ir}{ERandom} \\
       %
       &&&& \mid & {
-        \ir{|} x \ir{|} [\ir{<} \bool^* \ir{>}]^?
+        \astexpr
+      } & \clink{ir}{AstExpr} \\
+      %
+      &&&& \mid & {
+        \allocexpr
+      } & \clink{ir}{AllocExpr} \\
+      %
+      &&&& \mid & {
+        \litexpr
+      } & \clink{ir}{LiteralExpr} \\
+
+      \text{AST Expressions}
+      &&& \astexpr & \mid & {
+        \esyntactic{\ident}{\expr}
       } & \clink{ir}{ESyntactic} \\
       %
-      &&&& \mid & {
-        \ir{|} x \ir{|(} \expr \ir{)}
-      } & \clink{ir}{ELexical} \\
+      (\clink{ir}{AstExpr})
       %
       &&&& \mid & {
-        \ir{(new} \; x \ir{(}  [\expr \; \ir{\-\>} \; \expr]\repsep{,} \ir{))}
+        \elexical{\ident}{\expr}
+        \refer
+      } & \clink{ir}{ELexical} \\
+      
+      \text{Allocate Expressions}
+      &&& \allocexpr & \mid & {
+        \emap{\ident}{ [\pair{\expr}{\expr}]\repsep{,} }
       } & \clink{ir}{EMap} \\
       %
+      (\clink{ir}{AllocExpr})
+      %
       &&&& \mid & {
-        \ir{\(new} \; \ir{[} \expr\repsep{,} \ir{])}
+        \elist{\expr\repsep{,}}
       } & \clink{ir}{EList} \\
       %
       &&&& \mid & {
-        \ir{\(list-concat} \; \expr^* \ir{\)}
+        \elistconcat{\expr^*}
       } & \clink{ir}{EListConcat} \\
       %
       &&&& \mid & {
-        \ir{(new} \; \expr \ir{)}
+        \esymbol{\expr}
       } & \clink{ir}{ESymbol} \\
       %
       &&&& \mid & {
-        \ir{(copy} \; \expr \ir{)}
+        \ecopy{\expr}
       } & \clink{ir}{ECopy} \\
       %
       &&&& \mid & {
-        \ir{(keys} \; \expr \ir{)}
-        \mid \ir{(keys-int} \; \expr \ir{)}
+        \ekeys{\expr}
+        \mid \ekeys[-int]{\expr}
       } & \clink{ir}{EKeys} \\
       %
       &&&& \mid & {
-        \ir{(get-children} \; \expr \ir{)}
+        \egetchildren{\expr}
       } & \clink{ir}{EGetChildren} \\
       %
       &&&& \mid & {
-        \ir{(get-items} \; \expr \; \expr \ir{)}
+        \egetitems{\expr}{\expr}
       } & \clink{ir}{EGetItems} \\
+      
+      \text{Literal Expressions}
+      &&& \litexpr & ::= & {
+        \mval
+      } & \clink{ir}{EMath} \\
+      %
+      (\clink{ir}{LiteralExpr})
+      %
+      &&&& \mid & {
+        \einfinity{+}
+        \mid \einfinity{-}
+      } & \clink{ir}{EInfinity} \\
+      %
+      &&&& \mid & {
+        \num
+      } & \clink{ir}{ENumber} \\
+      %
+      &&&& \mid & {
+        \bigint
+      } & \clink{ir}{EBigInt} \\
+      %
+      &&&& \mid & {
+        % NOTE : should we expose string normalizing?
+        ``\str''
+      } & \clink{ir}{EStr} \\
+      %
+      &&&& \mid & {
+        \bool
+      } & \clink{ir}{EBool} \\
+      %
+      &&&& \mid & {
+        \eundef
+      } & \clink{ir}{EUndef} \\
+      %
+      &&&& \mid & {
+        \enull
+      } & \clink{ir}{ENull} \\
+      %
+      &&&& \mid & {
+        \eabsent
+      } & \clink{ir}{EAbsent} \\
+      %
+      &&&& \mid & {
+        \econst{\ident}
+      } & \clink{ir}{EConst} \\
+      %
+      &&&& \mid & {
+        \ecodeunit{\idx}
+      } & \clink{ir}{ECodeUnit} \\
+
     \end{array}
   \]
   \caption{Expressions of $\ires$}
@@ -636,11 +709,11 @@
       %
       &&&& \mid & {
         \ir{Nil}
-        \mid \ir{List}[\ir{\[} \ty_{Value} \ir{\]}]^?
+        \mid \ir{List}[\ir{[} \ty_{Value} \ir{]}]^?
       } & \clink{ty}{ListTy} \\
       %
       &&&& \mid & {
-        \ir{Math} [ \ir{\[} \bigint\repsep{,} \ir{\]} ]^?
+        \ir{Math} [ \ir{[} \bigint\repsep{,} \ir{]} ]^?
         \mid \ir{Int}
         \mid \ir{NonPosInt}
         \mid \ir{NonNegInt}
@@ -654,7 +727,7 @@
       } & \clink{ty}{NameTy} \\
       %
       &&&& \mid & {
-        \ir{Number} [ \ir{\[} \num\repsep{,} \ir{\]} ]^?
+        \ir{Number} [ \ir{[} \num\repsep{,} \ir{]} ]^?
         \mid \ir{NumberInt}
       } & \clink{ty}{NumberTy} \\
       %
@@ -664,7 +737,7 @@
       %
       &&&& \mid & {
         \ir{AnyRecord}
-        \mid \ir{\{} [ \ir{\[\[} x \ir{\]\]} [\ir{:} \; \ty_{Value} ]^? ]\repsep{,} \ir{\}}
+        \mid \ir{\{} [ \ir{[[} x \ir{]]} [\ir{:} \; \ty_{Value} ]^? ]\repsep{,} \ir{\}}
       } & \clink{ty}{RecordTy} \\
       %
       &&&& \mid & {
