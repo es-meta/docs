@@ -731,7 +731,7 @@ where ${
 % ------------------------------------------------------------------------------
 
 \[
-  \fbox{$\rsem{\refer}: \stset \to (\stset \times \refvalset)$}
+  \fbox{$\rsem{\refer}: \stset \to (\heapset \times \refvalset)$}
 \]
 
 \paragraph{Id Reference}
@@ -739,8 +739,11 @@ where ${
   \rsem{
     \var
   }(\st)
-  = \var
+  = (\heap ,\var)
 \]
+where ${
+  \st = (\_, \_, \_, \heap)
+}$
 
 \paragraph{Prop Reference}
 \[
@@ -749,16 +752,15 @@ where ${
     \refer \ir{[} \expr \ir{]}
   }(\st)
   =
-  \refval[\pval]
+  (\heap'', \refval[\pval])
 \]
-where
-${
-  \rsem{\refer}(\st) = (\st', \refval) 
-}$
-and
-${
-  % Should `toPureValue` be more explicit?
-  \esem{\expr}(\st') = (\st'', \pval) 
+where ${
+  \st = (\ctxt, \callctxts, \genv, \heap)
+}$ , \; ${
+  \rsem{\refer}(\st) = (\heap', \refval)
+}$ and ${
+  % NOTE : ESMeta use `toPureValue` to assert its type. Should this behaviour be more explicit?
+  \esem{\expr}(\ctxt, \callctxts, \genv, \heap') = (\heap'', \pval)
 }$
 
 % ------------------------------------------------------------------------------
