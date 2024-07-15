@@ -320,8 +320,25 @@ where ${
   \isem{
     \ir{return} \; \expr
   }(\st)
-  = \todo
+  =
+  \begin{array}{llll}
+    \begin{cases}
+      (\ctxt'', \callctxts'', \genv''[RESULT \mapsto \val'], \heap'') & \text{if} \; \callctxts'' = \epsilon \\
+      (\nextOf((\func''', \env'''[\idx \mapsto \val'], \lab''')), \callctxts''', \genv'', \heap'') & \text{otherwise where} \;
+        % NOTE : Can we use :: as operator here?
+        \callctxts'' = (\tvar{\idx}, \ctxt''') :: \callctxts''' \text{,} \;
+        \ctxt''' = (\func''', \env''', \lab''')
+    \end{cases}
+  \end{array}
 \]
+where ${
+  \esem{\expr}(\st) = (\st', \val)
+}$ and ${
+  % setReturn: (1) set `Typemap' (to track its constructor)
+  % (2) implicit conversion to completion, if needed
+  % (3) set ExitCursor
+  \mathtt{setReturn}(\st') = ((\ctxt'', \callctxts'', \genv'', \heap''), \val')
+}$
 
 \paragraph{Assert Instruction}
 \[
@@ -518,6 +535,10 @@ ${
 
 
     \mathtt{IsBuiltin}(\func) & = & {
+      \todo
+    } \\
+
+    \mathtt{setReturn}(\todo) & = & {
       \todo
     } \\
     
