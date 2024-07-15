@@ -405,8 +405,8 @@ where ${
   \begin{array}{ll}
     \begin{cases}
       % NOTE : \nextOf is already handled in \isem{\inst}
-      \st'' & \text{if} \; \bool \; \text{where} \; \isem{\inst} = (\st'') \\
-      \st'' & \text{if} \; \neg \bool \; \text{where} \; \isem{\inst'} = (\st'') \\
+      \st'' & \text{if} \; \bool \; \text{where} \; \isem{\inst}(\st') = (\st'') \\
+      \st'' & \text{if} \; \neg \bool \; \text{where} \; \isem{\inst'}(\st') = (\st'') \\
     \end{cases}
   \end{array}
 \]
