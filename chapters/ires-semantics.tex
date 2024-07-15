@@ -337,8 +337,9 @@ where ${
 where ${
   \esem{\expr}(\st) = (\st', \val)
 }$ and ${
-  % setReturn: (1) set `Typemap' (to track its constructor)
-  % (2) implicit conversion to completion, if needed
+  % setReturn
+  % (1) set `Typemap' (to track its constructor) : 
+  % (2) implicit conversion to completion, if needed -- -여기부터
   % (3) set ExitCursor
   \mathtt{setReturn}(\st') = ((\ctxt'', \callctxts'', \genv'', \heap''), \val')
 }$
@@ -443,11 +444,26 @@ where ${
 \paragraph{Call Instruction}
 \[
   \isem{
-    \ir{call} \; \refer \; \ir{=} \;
-    \expr \ir{(} \inst\repsep{,} \ir{)}
+    \icall{\refer}{\expr}{\expr\repsep{,}}
   }(\st)
-  = \todo
+  =
+  \begin{array}{ll}
+    \begin{cases}
+
+      \todo
+      & \text{if} \; \val = \cloval \text{,} \; \cloval = (\func, \env) \;
+      \text{where} \; 
+      \mathtt{getLocals}()
+      \\
+
+      \todo
+
+    \end{cases}
+  \end{array}
 \]
+where ${
+  \esem{\expr}(\st) = (\st', \val)
+}$
 
 \paragraph{Method Call Instruction}
 \[
@@ -477,7 +493,237 @@ where ${
   \fbox{$\esem{\expr}: \stset \to (\stset \times \valset)$}
 \]
 
-\todo
+\paragraph{Completion Expression}
+\[
+  \esem{
+    \todo
+  }(\st)
+  = \todo
+\]
+
+\paragraph{IsCompletion Expression}
+\[
+  \esem{
+    \todo
+  }(\st)
+  = \todo
+\]
+
+\paragraph{ReturnIfAbrupt Expression}
+\[
+  \esem{
+    \todo
+  }(\st)
+  = \todo
+\]
+
+\paragraph{Pop Expression}
+\[
+  \esem{
+    \todo
+  }(\st)
+  = \todo
+\]
+
+\paragraph{Parse Expression}
+\[
+  \esem{
+    \todo
+  }(\st)
+  = \todo
+\]
+
+\paragraph{Non-Terminal Expression}
+\[
+  \esem{
+    \todo
+  }(\st)
+  = \todo
+\]
+
+\paragraph{SourceText Expression}
+\[
+  \esem{
+    \todo
+  }(\st)
+  = \todo
+\]
+
+\paragraph{Yet Expression}
+\[
+  \esem{
+    \todo
+  }(\st)
+  = \todo
+\]
+
+\paragraph{Contains Expression}
+\[
+  \esem{
+    \todo
+  }(\st)
+  = \todo
+\]
+
+\paragraph{Substring Expression}
+\[
+  \esem{
+    \todo
+  }(\st)
+  = \todo
+\]
+
+\paragraph{Trim Expression}
+\[
+  \esem{
+    \todo
+  }(\st)
+  = \todo
+\]
+
+\paragraph{Reference Expression}
+\[
+  \esem{
+    \todo
+  }(\st)
+  = \todo
+\]
+
+\paragraph{Unary Expression}
+\[
+  \esem{
+    \todo
+  }(\st)
+  = \todo
+\]
+
+\paragraph{Binary Expression}
+\[
+  \esem{
+    \todo
+  }(\st)
+  = \todo
+\]
+
+\paragraph{Variadic Expression}
+\[
+  \esem{
+    \todo
+  }(\st)
+  = \todo
+\]
+
+\paragraph{Clamp Expression}
+\[
+  \esem{
+    \todo
+  }(\st)
+  = \todo
+\]
+
+\paragraph{Mathematical Expression}
+\[
+  \esem{
+    \todo
+  }(\st)
+  = \todo
+\]
+
+\paragraph{Convert Expression}
+\[
+  \esem{
+    \todo
+  }(\st)
+  = \todo
+\]
+
+\paragraph{TypeOf Expression}
+\[
+  \esem{
+    \todo
+  }(\st)
+  = \todo
+\]
+
+\paragraph{TypeCheck Expression}
+\[
+  \esem{
+    \todo
+  }(\st)
+  = \todo
+\]
+
+\paragraph{Duplicate Expression}
+\[
+  \esem{
+    \todo
+  }(\st)
+  = \todo
+\]
+
+\paragraph{IsArrayIndex Expression}
+\[
+  \esem{
+    \todo
+  }(\st)
+  = \todo
+\]
+
+\paragraph{Closure Expression}
+\[
+  \esem{
+    \todo
+  }(\st)
+  = \todo
+\]
+
+\paragraph{Continuation Expression}
+\[
+  \esem{
+    \todo
+  }(\st)
+  = \todo
+\]
+
+\paragraph{Random Expression}
+\[
+  \esem{
+    \todo
+  }(\st)
+  = \todo
+\]
+
+\paragraph{Syntactic Expression}
+\[
+  \esem{
+    \todo
+  }(\st)
+  = \todo
+\]
+
+\paragraph{Lexical Expression}
+\[
+  \esem{
+    \todo
+  }(\st)
+  = \todo
+\]
+
+\paragraph{Allocation Expression}
+\[
+  \esem{
+    \todo
+  }(\st)
+  = \todo
+\]
+
+\paragraph{Literal Expression}
+\[
+  \esem{
+    \todo
+  }(\st)
+  = \todo
+\]
 
 % ------------------------------------------------------------------------------
 \subsection{Semantics of References}
