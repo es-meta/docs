@@ -204,41 +204,48 @@
     \expr
   }(\st)
   = {
-    (\nextOf(\ctxt), \callctxts, \env, \heap)
+    (\nextOf(\ctxt), \callctxts, \genv, \heap')
   }
 \]
 where ${
-  \esem{\expr}(\st) = ((\ctxt, \callctxts, \env, \heap), \val)
+  \st = (\ctxt, \callctxts, \genv, \heap)
+}$ and ${
+  \esem{\expr}(\st) = (\heap', \val)
 }$
 
 \paragraph{Let-Binding Instruction}
 \[
   \isem{
-    \ilet{x}{\expr}
+    \ilet{\ident}{\expr}
   }(\st)
   = {
-    (\nextOf(\ctxt), \callctxts, \env[x \mapsto \val], \heap)
+    (\nextOf(\func, \env[\ident \mapsto \val], \lab) , \callctxts, \env, \heap')
   }
 \]
 where ${
-  \esem{\expr}(\st) = ((\ctxt, \callctxts, \env, \heap), \val)
-}$
+  \st = (\ctxt, \callctxts, \genv, \heap)
+}$ and ${
+  \esem{\expr}(\st) = (\heap', \val)
+}$. \\
+Note that Let-Binding only allows ${\ident}$ (not ${\var}$) for left-hand side.
 
 \paragraph{Assignment Instruction}
 \[
   \isem{
-    \refer \; \ir{=} \; \expr
+    \iassign{\refer}{\expr}
   }(\st)
   = {
-    (\nextOf(\ctxt'''), \callctxts''', \env''', \heap''')
+    (\nextOf(\ctxt'), \callctxts, \genv', \heap'')
   }
 \]
 where ${
-  \rsem{\refer}(\st) = (\st', \refval)
-}$, ${
-  \esem{\expr}(\st') = (\st'', \val)
+  \st = (\ctxt, \callctxts, \genv, \heap)
+}$ , ${
+  \rsem{\refer}(\st) = (\heap', \refval)
+}$ , ${
+  \esem{\expr}((\ctxt, \callctxts, \genv, \heap')) = (\heap'', \val)
 }$ and ${
-  \mathtt{update}(\st'', \refval, \val) = (\ctxt''', \callctxts''', \env''', \heap''')
+  \mathtt{update}((\ctxt, \callctxts, \genv, \heap''), \refval, \val) = (\ctxt', \callctxts, \genv', \heap'')
 }$
 
 \paragraph{Delete Instruction}
@@ -246,18 +253,17 @@ where ${
   \isem{
     \idelete{\refer}
   }(\st)
-  = (\nextOf(\ctxt), \callctxts, \env, \heap[ \addr \mapsto ( \heap(\addr) \setminus \{ \pval \}) ])
+  = (\nextOf(\ctxt), \callctxts, \genv, \heap'[ \addr \mapsto ( \heap(\addr) \setminus \{ \pval \}) ])
 \]
 where ${
   \st = (\ctxt, \callctxts, \genv, \heap)
-}$, ${
-  \rsem{\refer}(\st) = (\st', \addr \ir{\[} \pval \ir{\]})
-}$ append ${
-  \heap(\addr) = \mapobj
+}$ , ${
+  \rsem{\refer}(\st) = (\heap', \addr \ir{\[} \pval \ir{\]})
+}$ and ${
+  \heap'(\addr) = \mapobj
 }$
 
 \paragraph{Push Instruction}
-\subparagraph{Front}
 \[
   \isem{
     \ipush{
@@ -278,9 +284,6 @@ where ${
 }$ and ${
   \heap''(\addr) = \lstobj
 }$
-
-
-\subparagraph{Back}
 \[
   \isem{
     \ipush{
@@ -326,22 +329,28 @@ where ${
   =
   \begin{array}{llll}
     \begin{cases}
+
       (\ctxt'', \callctxts'', \genv''[RESULT \mapsto \val'], \heap'') & \text{if} \; \callctxts'' = \epsilon \\
-      (\nextOf((\func''', \env'''[\idx \mapsto \val'], \lab''')), \callctxts''', \genv'', \heap'') & \text{otherwise where} \;
+
+      (\nextOf((\func''', \env'''[\idx \mapsto \val'], \lab''')), \callctxts''', \genv'', \heap'') & \text{otherwise} \; \text{where} \;
         % NOTE : Can we use :: as operator here?
-        \callctxts'' = (\tvar{\idx}, \ctxt''') :: \callctxts''' \text{,} \;
+        \callctxts'' = (\tvar{\idx}, \ctxt''') :: \callctxts''' \; \text{and} \;
         \ctxt''' = (\func''', \env''', \lab''')
+
     \end{cases}
   \end{array}
 \]
 where ${
-  \esem{\expr}(\st) = (\st', \val)
+  \esem{\expr}(\st) = (\heap', \val)
+}$ , ${
+  \st' := (\ctxt, \callctxts, \genv, \heap')
 }$ and ${
   % setReturn
   % (1) set `Typemap' (to track its constructor) : 
   % (2) implicit conversion to completion, if needed -- -여기부터
   % (3) set ExitCursor
-  \mathtt{setReturn}(\st') = ((\ctxt'', \callctxts'', \genv'', \heap''), \val')
+  % TODO : check next line..
+  \mathtt{setReturn}(\st', \val) = ((\ctxt'', \callctxts'', \genv'', \heap''), \val')
 }$
 
 \paragraph{Assert Instruction}
@@ -349,12 +358,12 @@ where ${
   \isem{
     \iassert{\expr}
   }(\st)
-  = (\nextOf(\ctxt'), \callctxts', \genv', \heap')
+  = (\nextOf(\ctxt), \callctxts, \genv, \heap')
 \]
 where ${
-  \esem{\expr}(\st) = (\st', \ir{true})
+  \st = (\ctxt, \callctxts, \genv, \heap)
 }$ and ${
-  \st' = (\ctxt', \callctxts', \genv', \heap')
+  \esem{\expr}(\st) = (\heap', \ir{true})
 }$
 
 \paragraph{Print Instruction}
@@ -362,20 +371,20 @@ where ${
   \isem{
     \iprint{\expr}
   }(\st)
-  = (\nextOf(\ctxt'), \callctxts', \genv', \heap')
+  = (\nextOf(\ctxt), \callctxts, \genv, \heap')
 \]
 where ${
-  \esem{\expr}(\st) = (\st', v)
-}$, and ${
-  \st' = (\ctxt', \callctxts', \genv', \heap')
-}$ and $v$ is printed to \textbf{interpreter}'s console output somehow.
+  \st = (\ctxt, \callctxts, \genv, \heap)
+}$ and ${
+  \esem{\expr}(\st) = (\heap', \val)
+}$ and $\val$ is printed to \textbf{interpreter}'s console output using $\elink{state}{State}{getString}{45e}$.
 
 \paragraph{No-Operation Instruction}
 \[
   \isem{
     \inop
   }(\st)
-  = (\nextOf(\ctxt'), \callctxts', \genv', \heap')
+  = (\nextOf(\ctxt'), \callctxts, \genv, \heap)
 \]
 where ${
   \st = (\ctxt, \callctxts, \genv, \heap)
@@ -389,10 +398,15 @@ where ${
   =
   \begin{array}{ll}
     \begin{cases}
-      (\nextOf(\ctxt), \callctxts, \genv, \heap) & \text{if} \; \inst^* = \epsilon \\
-      \isem{ \inst'^* }(\st') & \text{otherwise where} \;
+
+      (\nextOf(\ctxt), \callctxts, \genv, \heap)
+      & \text{if} \; \inst^* = \epsilon \\
+
+      \isem{ \inst'^* }(\st')
+      & \text{otherwise where} \;
         \inst^* = \inst' \; \inst'^* \text{and}
         \isem{\iseq{\inst'}}(\st) = \st' \\
+
     \end{cases}
   \end{array}
 \]
@@ -417,7 +431,9 @@ where ${
 where ${
   \esem{
     \expr
-  }(\st) = (\st', \bool)
+  }(\st) = (\heap', \bool)
+}$ and ${
+  \st' := (\ctxt, \callctxts, \genv, \heap')
 }$
 
 \paragraph{Loop Instruction}
@@ -438,7 +454,9 @@ where ${
 where ${
   \esem{
     \expr
-  }(\st) = (\st', \bool)
+  }(\st) = (\heap', \bool)
+}$ and ${
+  \st' := (\ctxt, \callctxts, \genv, \heap')
 }$
 
 \paragraph{Call Instruction}
@@ -462,7 +480,7 @@ where ${
   \end{array}
 \]
 where ${
-  \esem{\expr}(\st) = (\st', \val)
+  \esem{\expr}(\st) = (\heap', \val)
 }$
 
 \paragraph{Method Call Instruction}
