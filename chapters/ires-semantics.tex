@@ -227,13 +227,15 @@ where ${
     \refer \; \ir{=} \; \expr
   }(\st)
   = {
-    \mathtt{update}(\st'', \refval, \val)
+    (\nextOf(\ctxt'''), \callctxts''', \env''', \heap''')
   }
 \]
 where ${
   \rsem{\refer}(\st) = (\st', \refval)
-}$ and ${
+}$, ${
   \esem{\expr}(\st') = (\st'', \val)
+}$ and ${
+  \mathtt{update}(\st'', \refval, \val) = (\ctxt''', \callctxts''', \env''', \heap''')
 }$
 
 \paragraph{Delete Instruction}
@@ -241,13 +243,13 @@ where ${
   \isem{
     \idelete{\refer}
   }(\st)
-  = (\ctxt, \callctxts, \env, \heap[ \addr \mapsto ( \heap(\addr) \setminus \{ \pval \}) ])
+  = (\nextOf(\ctxt), \callctxts, \env, \heap[ \addr \mapsto ( \heap(\addr) \setminus \{ \pval \}) ])
 \]
 where ${
   \st = (\ctxt, \callctxts, \genv, \heap)
 }$, ${
   \rsem{\refer}(\st) = (\st', \addr \ir{\[} \pval \ir{\]})
-}$ and ${
+}$ append ${
   \heap(\addr) = \mapobj
 }$
 
@@ -263,7 +265,7 @@ where ${
         \expr % to
       }
   }(\st)
-  = (\ctxt'', \callctxts'', \genv'', \heap''[\addr \mathtt{append}(\addr, \pval)])
+  = (\nextOf(\ctxt''), \callctxts'', \genv'', \heap''[\addr \mapsto \mathtt{append}(\addr, \pval)])
 \]
 where ${
   \esem{\expr}(\st) = (\st', \addr)
@@ -286,7 +288,7 @@ where ${
         \expr' % from
       }
   }(\st)
-  = (\ctxt'', \callctxts'', \genv'', \heap''[\addr \mathtt{prepend}(\addr, \pval)])
+  = (\nextOf(\ctxt''), \callctxts'', \genv'', \heap''[\addr \mapsto \mathtt{prepend}(\addr, \pval)])
 \]
 where ${
   \esem{\expr}(\st) = (\st', \addr)
@@ -302,7 +304,7 @@ where ${
   \isem{
     \iremove \; \expr \; \expr'
   }(\st)
-  = (\ctxt'', \callctxts'', \genv'', \heap''[\addr \mathtt{remove}(\addr, \pval)])
+  = (\nextOf(\ctxt''), \callctxts'', \genv'', \heap''[\addr \mathtt{remove}(\addr, \pval)])
 \]
 where ${
   \esem{\expr}(\st) = (\st', \addr)
@@ -326,10 +328,12 @@ where ${
   \isem{
     \iassert{\expr}
   }(\st)
-  = \st'
+  = (\nextOf(\ctxt'), \callctxts', \genv', \heap')
 \]
 where ${
   \esem{\expr}(\st) = (\st', \ir{true})
+}$ and ${
+  \st' = (\ctxt', \callctxts', \genv', \heap')
 }$
 
 \paragraph{Print Instruction}
@@ -337,10 +341,12 @@ where ${
   \isem{
     \iprint{\expr}
   }(\st)
-  = \st'
+  = (\nextOf(\ctxt'), \callctxts', \genv', \heap')
 \]
 where ${
   \esem{\expr}(\st) = (\st', v)
+}$, and ${
+  \st' = (\ctxt', \callctxts', \genv', \heap')
 }$ and $v$ is printed to \textbf{interpreter}'s console output somehow.
 
 \paragraph{No-Operation Instruction}
@@ -348,8 +354,11 @@ where ${
   \isem{
     \inop
   }(\st)
-  = \st
+  = (\nextOf(\ctxt'), \callctxts', \genv', \heap')
 \]
+where ${
+  \st = (\ctxt, \callctxts, \genv, \heap)
+}$
 
 \paragraph{Sequence Instruction}
 \[
@@ -359,17 +368,16 @@ where ${
   =
   \begin{array}{ll}
     \begin{cases}
-      \st & \text{if} \; \inst^* = \epsilon \\
-      \isem{ \inst'^* }(\st') & \text{otherwise where} \text{
-        where ${
-          \inst^* = \inst' \; \inst'^*
-        }$ and ${
-          \isem{\iseq{\inst'}}(\st) = \st'
-        }$
-      }
+      (\nextOf(\ctxt), \callctxts, \genv, \heap) & \text{if} \; \inst^* = \epsilon \\
+      \isem{ \inst'^* }(\st') & \text{otherwise where} \;
+        \inst^* = \inst' \; \inst'^* \text{and}
+        \isem{\iseq{\inst'}}(\st) = \st' \\
     \end{cases}
   \end{array}
 \]
+where ${
+  \st = (\ctxt, \callctxts, \genv, \heap)
+}$
 
 \paragraph{If-Else Instruction}
 \[
