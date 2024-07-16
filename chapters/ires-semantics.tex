@@ -515,23 +515,47 @@ where ${
 \paragraph{Completion Expression}
 \[
   \esem{
-    \todo
+    \ecomp{\expr}{\expr'}{\expr''}
   }(\st)
-  = \todo
+  =
+  \begin{cases}
+    (\heap''', (\enumval, \pval, \str)) & \text{if} \; \val = \enumval \land \val' = \str \\
+    (\heap''', (\enumval, \pval, \enum{empty})) & \text{if} \; \val = \enumval \land \val' = \enum{empty} \\
+  \end{cases}
 \]
+where ${
+  \st = (\ctxt, \callctxts, \genv, \heap) \text{, }
+  \esem{\expr}((\ctxt, \callctxts, \genv, \heap)) = (\heap', \val) \text{, }
+  \esem{\expr}((\ctxt, \callctxts, \genv, \heap')) = (\heap'', \val') \text{ and }
+  \esem{\expr}((\ctxt, \callctxts, \genv, \heap'')) = (\heap''', \pval)
+}$
 
 \paragraph{IsCompletion Expression}
 \[
   \esem{
-    \todo
+    \eiscomp{\expr}
   }(\st)
-  = \todo
+  =
+  \begin{cases}
+    (\heap', \true) & \text{if} \; \val = \compval \\
+    (\heap', \false) & \text{otherwise}
+  \end{cases}
 \]
+where ${
+  \esem{\expr}(\st) = (\heap', \val)
+}$
 
 \paragraph{ReturnIfAbrupt Expression}
 \[
   \esem{
-    \todo
+    \ereturnifabrupt{?}{\expr}
+  }(\st)
+  = \todo
+\]
+
+\[
+  \esem{
+    \ereturnifabrupt{!}{\expr}
   }(\st)
   = \todo
 \]
