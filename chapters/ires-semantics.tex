@@ -653,12 +653,12 @@ where ${
   \esem{
     \todo
   }(\st)
-  = \todo
+  = \val
 \]
 where ${
   \rsem{\refer}(\st) = (\heap', \refval)
 }$ and ${
-  \todo
+  \aux{lookup}(\st, \refval) = \val
 }$
 
 \paragraph{Unary Expression}
@@ -1019,6 +1019,13 @@ where ${
 \[
   \begin{array}{c@{~}c@{~}l@{~}l}
 
+    \aux{lookup}(\st, \refval) & = & {
+      \begin{cases}
+        \aux{lookup}(\st, \var) & \text{if} \; \refval = \var \\
+        \aux{lookup}(\st, \refpropval{\val}{\pval}) & \text{if} \; \refval = \val \\
+      \end{cases}
+    } \\
+
     \aux{lookup}(\st, \var) & = & {
       \begin{cases}
         \undefval & \text{if} \; \var = \gvar{x} \land \genv(\gvar{x}) = \absent \land \aux{IsBuiltin}(\func) \\
@@ -1029,6 +1036,15 @@ where ${
     } \\
     && \text{where} \; {
       \st = ((\func, \env, \_), \_, \genv, \_)
+    } \\
+
+    \aux{lookup}(\st, \refpropval{\val}{\pval}) & = & {
+      \begin{cases}
+        \todo & \text{if} \; \val = \compval \\
+        \todo & \text{if} \; \val = \addr \\
+        \todo & \text{if} \; \val = \todo \\ % \astval \\
+        \todo & \text{if} \; \val = \str \\
+      \end{cases}
     } \\
 
     \aux{update}(\st, \refval, \val) & = & {
@@ -1049,7 +1065,7 @@ where ${
       \st = ((\func, \env, \lab), \callctxts, \genv, \heap)
     } \\
 
-    \aux{update}(\st, \val \ir{\[} \pval \ir{\]}, \val) & = & {
+    \aux{update}(\st, \refpropval{\val}{\pval}, \val) & = & {
       \todo
     } \\
     && \text{where} \; {
