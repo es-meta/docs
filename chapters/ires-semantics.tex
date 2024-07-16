@@ -546,6 +546,9 @@ where ${
 }$
 
 \paragraph{ReturnIfAbrupt Expression}
+% NOTE : Current impl. of returnIfAbrupt can modify calling context (not just heap). possible solutions:
+% 1: Use \state -> \state * \val signature for \esem
+% 2: Refactor ESMeta impl.
 \[
   \esem{
     \ereturnifabrupt{?}{\expr}
