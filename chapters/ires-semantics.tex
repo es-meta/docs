@@ -539,10 +539,31 @@ where ${
 \paragraph{Pop Expression}
 \[
   \esem{
-    \todo
+    \epop{<}{\expr}
   }(\st)
-  = \todo
+  = (\ctxt, \callctxts, \genv, \heap'[\addr \mapsto \aux{pop}_\aux{front}(\lstobj)])
 \]
+where ${
+  \st = (\ctxt, \callctxts, \genv, \heap)
+}$ , ${
+  \esem{\expr}(\st) = (\heap', \addr)
+}$ , ${
+  \heap'(\addr) = \lstobj
+}$
+
+\[
+  \esem{
+    \epop{>}{\expr}
+  }(\st)
+  = (\ctxt, \callctxts, \genv, \heap'[\addr \mapsto \aux{pop}_\aux{back}(\lstobj)])
+\]
+where ${
+  \st = (\ctxt, \callctxts, \genv, \heap)
+}$ , ${
+  \esem{\expr}(\st) = (\heap', \addr)
+}$ , ${
+  \heap'(\addr) = \lstobj
+}$
 
 \paragraph{Parse Expression}
 \[
