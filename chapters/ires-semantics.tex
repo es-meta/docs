@@ -677,8 +677,9 @@ where ${
 \]
 where ${
   \esem{\expr}(\st) = (\heap', \val) \text{,}
-  \esem{\expr'}(\st') = (\heap'', \val')
-  \esem{\expr''}(\st'') = (\heap''', \val'')
+  \esem{\expr'}(\st') = (\heap'', \val') \text{,}
+  \esem{\expr''}(\st'') = (\heap''', \val'') \text{,}
+  \todo
 }$
 
 \paragraph{Mathematical Expression}
@@ -768,6 +769,7 @@ where ${
 }$ and ${
   \st' := (\ctxt, \callctxts, \genv, \heap')
 }$.
+Note that interpreter will print `.toString()' of $\val$ when debug expression is evaluated.
 
 \paragraph{Syntactic Expression}
 \[
@@ -788,10 +790,17 @@ where ${
 \paragraph{Allocation Expression}
 \[
   \esem{
-    \todo
+    \ecopy{\expr}
   }(\st)
-  = \todo
+  = (\ctxt, \callctxt, \genv, \heap'[\addr' \mapsto \obj])
 \]
+where ${
+  \esem{\expr}(\st) = (\heap', \addr)
+}$ , ${
+  \heap'(\addr) = \obj
+}$ and ${
+  \mathtt{Alloc}(\heap') = \addr'
+}$
 
 \paragraph{Literal Expression}
 \[
