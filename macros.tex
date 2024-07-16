@@ -194,7 +194,7 @@
 \newcommand{\etrim}[1]{\ir{(trim} \; #1 \ir{)}}
 \newcommand{\etrimstart}[1]{\ir{(trim-start} \; #1 \ir{)}}
 \newcommand{\etrimend}[1]{\ir{(trim-end} \; #1 \ir{)}}
-% eref - use \refer instead
+\newcommand{\eref}{\refer}
 \newcommand{\eunary}[2]{\ir{(} #1 \; #2 \ir{)}}
 \newcommand{\ebinary}[3]{\ir{(} #1 \; #2 \; #3 \ir{)}}
 \newcommand{\evariadic}[2]{\ir{(} #1 \; #2 \ir{)}}
@@ -226,17 +226,17 @@
 \newcommand{\egetitems}[2]{\ir{(get-items} \; #1 \; #2 \ir{)}}
 
 \newcommand{\litexpr}{e_{lit}}
-% emath - use \mval instead
+\newcommand{\emath}{\mval}
 \newcommand{\einfinity}[1]{\ir{#1INF}}
-% enumber - use \num instead
-% ebigint - use \bigint instead
-% estr - use \str instead
-% ebool - use \bool instead
+\newcommand{\enumber}{\num}
+\newcommand{\ebigint}{\bigint}
+\newcommand{\estr}{\str}
+\newcommand{\ebool}{\bool}
 \newcommand{\eundef}{\ir{undefined}}
 \newcommand{\enull}{\ir{null}}
 \newcommand{\eabsent}{\ir{absent}}
 % TODO : refactor const -> enum
-\newcommand{\econst}[1]{\ir{\~}#1\ir{\~}}
+\newcommand{\eenum}[1]{\ir{\~}#1\ir{\~}}
 \newcommand{\ecodeunit}[1]{#1\ir{cu}}
 
 % Operators

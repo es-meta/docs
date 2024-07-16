@@ -457,7 +457,8 @@ where ${
   }(\st) = (\heap', \bool)
 }$ and ${
   \st' := (\ctxt, \callctxts, \genv, \heap')
-}$
+}$. \\
+Note that $\ident$ indicates where this loop comes from (e.g., while, for each, etc.). It does not affect the semantics and is there for debugging purposes.
 
 \paragraph{Call Instruction}
 \[
@@ -606,13 +607,49 @@ where ${
   }(\st)
   = \todo
 \]
+where ${
+  \rsem{\refer}(\st) = (\heap', \refval)
+}$ and ${
+  \todo
+}$
 
 \paragraph{Unary Expression}
 \[
   \esem{
-    \todo
+    \eunary{
+      \uop
+    }{\expr}
   }(\st)
-  = \todo
+  = {
+    (\heap', \val')
+  } \\
+\]
+where ${
+  \esem{\expr}(\st) = (\heap', \val)
+}$, ${
+  \mathtt{Unary}(\uop, \val) = \val'
+}$ and ${\mathtt{Unary}}$ is defined as following.
+
+\subsubsection{Auxiliary Function for Unary Expression}
+\[
+  \mathtt{Unary}(\uop, \val)
+  =
+  \begin{array}{ll}
+    \begin{cases}
+
+      |\mval| & \text{if} \; (\uopabs, \mval) \\
+      \lfloor\mval\rfloor & \text{if} \; (\uopfloor, \mval) \\
+
+      -\mval & \text{if} \; (\uop, \val) = (\uopneg, \num) \\
+      -\mval & \text{if} \; (\uop, \val) = (\uopneg, \mval) \\
+      -\mval & \text{if} \; (\uop, \val) = (\uopneg, \bigint) \\
+
+      \neg\bool & \text{if} \; (\uop, \val) = (\uopnot, \bool) \\
+
+      \todo & \text{if} \; (\uop, \val) = (\uopbnot, \mval)
+
+    \end{cases}
+  \end{array}
 \]
 
 \paragraph{Binary Expression}
@@ -634,10 +671,15 @@ where ${
 \paragraph{Clamp Expression}
 \[
   \esem{
-    \todo
+    \eclamp{\expr}{\expr'}{\expr''}
   }(\st)
   = \todo
 \]
+where ${
+  \esem{\expr}(\st) = (\heap', \val) \text{,}
+  \esem{\expr'}(\st') = (\heap'', \val')
+  \esem{\expr''}(\st'') = (\heap''', \val'')
+}$
 
 \paragraph{Mathematical Expression}
 \[
@@ -706,10 +748,26 @@ where ${
 \paragraph{Random Expression}
 \[
   \esem{
-    \todo
+    \erandom
   }(\st)
-  = \todo
+  = (\heap, \num)
 \]
+where ${
+  \st = (\_, \_, \_, \heap)
+}$ and $\num$ is a random number in [0.0, 1.0).
+
+\paragraph{Debug Expression}
+\[
+  \esem{
+    \edebug{\expr}
+  }(\st)
+  = \st'
+\]
+where ${
+  \esem{\expr}(\st) = (\heap', \val)
+}$ and ${
+  \st' := (\ctxt, \callctxts, \genv, \heap')
+}$.
 
 \paragraph{Syntactic Expression}
 \[
@@ -738,10 +796,124 @@ where ${
 \paragraph{Literal Expression}
 \[
   \esem{
-    \todo
+    \emath
   }(\st)
-  = \todo
+  = (\heap, \mval)
 \]
+where ${
+  \st = (\_, \_, \_, \heap)
+}$
+
+\[
+  \esem{
+    \einfinity{+}
+  }(\st)
+  = (\heap, \ir{+INF})
+\]
+where ${
+  \st = (\_, \_, \_, \heap)
+}$
+
+\[
+  \esem{
+    \einfinity{-}
+  }(\st)
+  = (\heap, \ir{-INF})
+\]
+where ${
+  \st = (\_, \_, \_, \heap)
+}$
+
+\[
+  \esem{
+    \enumber
+  }(\st)
+  = (\heap, \num)
+\]
+where ${
+  \st = (\_, \_, \_, \heap)
+}$
+
+\[
+  \esem{
+    \ebigint
+  }(\st)
+  = (\heap, \bigint)
+\]
+where ${
+  \st = (\_, \_, \_, \heap)
+}$
+
+\[
+  \esem{
+    \estr
+  }(\st)
+  = (\heap, \str)
+\]
+where ${
+  \st = (\_, \_, \_, \heap)
+}$
+
+\[
+  \esem{
+    \ebool
+  }(\st)
+  = (\heap, \bool)
+\]
+where ${
+  \st = (\_, \_, \_, \heap)
+}$
+
+\[
+  \esem{
+    \eundef
+  }(\st)
+  = (\heap, \undefval)
+\]
+where ${
+  \st = (\_, \_, \_, \heap)
+}$
+
+\[
+  \esem{
+    \enull
+  }(\st)
+  = (\heap, \nullval)
+\]
+where ${
+  \st = (\_, \_, \_, \heap)
+}$
+
+\[
+  \esem{
+    \eabsent
+  }(\st)
+  = (\heap, \absent)
+\]
+where ${
+  \st = (\_, \_, \_, \heap)
+}$
+
+\[
+  \esem{
+    \eenum{\str}
+  }(\st)
+  % Can't use \enum in next line due to \ir{.}
+  = (\heap, \eenum{\str})
+\]
+where ${
+  \st = (\_, \_, \_, \heap)
+}$
+
+\[
+  \esem{
+    \ecodeunit{\idx}
+  }(\st)
+  = (\heap, \codeunit)
+\]
+where ${
+  \st = (\_, \_, \_, \heap)
+}$ and $\codeunit$ is a character whose code point is $\idx$.
 
 % ------------------------------------------------------------------------------
 \subsection{Semantics of References}
@@ -778,7 +950,7 @@ where ${
   \rsem{\refer}(\st) = (\heap', \refval)
 }$ and ${
   % NOTE : ESMeta use `toPureValue` to assert its type. Should this behaviour be more explicit?
-  \esem{\expr}(\ctxt, \callctxts, \genv, \heap') = (\heap'', \pval)
+  \esem{\expr}((\ctxt, \callctxts, \genv, \heap')) = (\heap'', \pval)
 }$
 
 % ------------------------------------------------------------------------------
