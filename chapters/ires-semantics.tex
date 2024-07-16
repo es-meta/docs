@@ -721,13 +721,23 @@ where ${
   \esem{
     \eclamp{\expr}{\expr'}{\expr''}
   }(\st)
-  = \todo
+  =
+  \begin{cases}
+
+    (\heap''', \mval') & \text{if} \; (\val, \val', \val'') = (\mval, \mval', \mval'') \land \mval < \mval' \\
+    (\heap''', \mval'') & \text{if} \; (\val, \val', \val'') = (\mval, \mval', \mval'') \land \mval > \mval'' \\
+    (\heap''', \mval) & \text{if} \; (\val, \val', \val'') = (\mval, \mval', \mval'') \land \mval' \le \mval \le \mval'' \\
+
+    (\heap''', \mval'') & \text{if} \; (\val, \val', \val'') = (\infval{+}, \mval', \mval'') \\
+    (\heap''', \mval') & \text{if} \; (\val, \val', \val'') = (\infval{-}, \mval', \mval'') \\
+    
+  \end{cases}
 \]
 where ${
-  \esem{\expr}(\st) = (\heap', \val) \text{,}
-  \esem{\expr'}(\st') = (\heap'', \val') \text{,}
-  \esem{\expr''}(\st'') = (\heap''', \val'') \text{,}
-  \todo
+  \st = (\ctxt, \callctxts, \genv, \heap) \text{, }
+  \esem{\expr}((\ctxt, \callctxts, \genv, \heap)) = (\heap', \val) \text{, }
+  \esem{\expr'}((\ctxt, \callctxts, \genv, \heap')) = (\heap'', \val') \text{ and }
+  \esem{\expr''}((\ctxt, \callctxts, \genv, \heap'')) = (\heap''', \val'')
 }$
 
 \paragraph{Mathematical Expression}
