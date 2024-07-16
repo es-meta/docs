@@ -422,206 +422,206 @@
     \begin{array}{ll@{~}c@{~}l@{~}c@{~}ll}
       \text{Unary}
       &&& \uop & ::= & {
-        \ir{abs}
+        \uopabs
       } & \dlink{ir}{UOp}{Abs} \\
       %
       (\clink{ir}{UOp})
       %
       &&&& \mid & {
-        \ir{floor}
+        \uopfloor
       } & \dlink{ir}{UOp}{Floor} \\
       %
       &&&& \mid & {
-        \ir{\-}
+        \uopneg
       } & \dlink{ir}{UOp}{Neg} \\
       %
       &&&& \mid & {
-        \ir{\!}
+        \uopnot
       } & \dlink{ir}{UOp}{Not} \\
       %
       &&&& \mid & {
-        \ir{\~}
+        \uopbnot
       } & \dlink{ir}{UOp}{BNot} \\
 
       \text{Binary}
       & & & \bop & ::= & {
-        \ir{\+}
+        \bopadd
       } & \dlink{ir}{BOp}{Add} \\
       %
       (\clink{ir}{BOp})
       %
       &&&& \mid & {
-        \ir{\-}
+        \bopsub
       } & \dlink{ir}{BOp}{Sub} \\
       %
       &&&& \mid & {
-        \ir{\*}
+        \bopmul
       } & \dlink{ir}{BOp}{Mul} \\
       %
       &&&& \mid & {
-        \ir{\*\*}
+        \boppow
       } & \dlink{ir}{BOp}{Pow} \\
       %
       &&&& \mid & {
-        \ir{\/}
+        \bopdiv
       } & \dlink{ir}{BOp}{Div} \\
       %
       &&&& \mid & {
-        \ir{\%\%}
+        \bopumod
       } & \dlink{ir}{BOp}{UMod} \\
       %
       &&&& \mid & {
-        \ir{\%}
+        \bopmod
       } & \dlink{ir}{BOp}{Mod} \\
       %
       &&&& \mid & {
-        \ir{\=}
+        \bopeq
       } & \dlink{ir}{BOp}{Eq} \\
       %
       &&&& \mid & {
-        \ir{\=\=}
+        \bopequal
       } & \dlink{ir}{BOp}{Equal} \\
       %
       &&&& \mid & {
-        \ir{\&\&}
+        \bopand
       } & \dlink{ir}{BOp}{And} \\
       %
       &&&& \mid & {
-        \ir{\|\|}
+        \bopor
       } & \dlink{ir}{BOp}{Or} \\
       %
       &&&& \mid & {
-        \ir{\^\^}
+        \bopxor
       } & \dlink{ir}{BOp}{Xor} \\
       %
       &&&& \mid & {
-        \ir{\&}
+        \bopband
       } & \dlink{ir}{BOp}{BAnd} \\
       %
       &&&& \mid & {
-        \ir{\|}
+        \bopbor
       } & \dlink{ir}{BOp}{BOr} \\
       %
       &&&& \mid & {
-        \ir{\^}
+        \bopbxor
       } & \dlink{ir}{BOp}{BXOr} \\
       %
       &&&& \mid & {
-        \ir{\<\<}
+        \boplshift
       } & \dlink{ir}{BOp}{LShift} \\
       %
       &&&& \mid & {
-        \ir{\<}
+        \boplt
       } & \dlink{ir}{BOp}{Lt} \\
       %
       &&&& \mid & {
-        \ir{\>\>\>}
+        \bopurshift
       } & \dlink{ir}{BOp}{URShift} \\
       %
       &&&& \mid & {
-        \ir{\>\>}
+        \bopsrshift
       } & \dlink{ir}{BOp}{SRShift} \\
 
       \text{Variadic}
       & & & \vop & ::= & {
-        \ir{min}
+        \vopmin
       } & \dlink{ir}{VOp}{min} \\
       %
       (\clink{ir}{VOp})
       %
       &&&& \mid & {
-        \ir{max}
+        \vopmax
       } & \dlink{ir}{VOp}{max} \\
       %
       &&&& \mid & {
-        \ir{concat}
+        \vopconcat
       } & \dlink{ir}{VOp}{concat} \\
 
       \text{Mathematical}
       & & & \mop & ::= & {
-        \ir{[math:expm1]}
+        \mopexpmone
       } & \dlink{ir}{MOp}{Expm1} \\
       %
       (\clink{ir}{MOp})
       %
       &&&& \mid & {
-        \ir{[math:log10]}
+        \moplogten
       } & \dlink{ir}{MOp}{Log10} \\
       %
       &&&& \mid & {
-        \ir{[math:log2]}
+        \moplogtwo
       } & \dlink{ir}{MOp}{Log2} \\
       %
       &&&& \mid & {
-        \ir{[math:cos]}
+        \mopcos
       } & \dlink{ir}{MOp}{Cos} \\
       %
       &&&& \mid & {
-        \ir{[math:cbrt]}
+        \mopcbrt
       } & \dlink{ir}{MOp}{Cbrt} \\
       %
       &&&& \mid & {
-        \ir{[math:exp]}
+        \mopexp
       } & \dlink{ir}{MOp}{Exp} \\
       %
       &&&& \mid & {
-        \ir{[math:cosh]}
+        \mopcosh
       } & \dlink{ir}{MOp}{Cosh} \\
       %
       &&&& \mid & {
-        \ir{[math:sinh]}
+        \mopsinh
       } & \dlink{ir}{MOp}{Sinh} \\
       %
       &&&& \mid & {
-        \ir{[math:tanh]}
+        \moptanh
       } & \dlink{ir}{MOp}{Tanh} \\
       %
       &&&& \mid & {
-        \ir{[math:acos]}
+        \mopacos
       } & \dlink{ir}{MOp}{Acos} \\
       %
       &&&& \mid & {
-        \ir{[math:acosh]}
+        \mopacosh
       } & \dlink{ir}{MOp}{Acosh} \\
       %
       &&&& \mid & {
-        \ir{[math:asinh]}
+        \mopasinh
       } & \dlink{ir}{MOp}{Asinh} \\
       %
       &&&& \mid & {
-        \ir{[math:atanh]}
+        \mopatanh
       } & \dlink{ir}{MOp}{Atanh} \\
       %
       &&&& \mid & {
-        \ir{[math:asin]}
+        \mopasin
       } & \dlink{ir}{MOp}{Asin} \\
       %
       &&&& \mid & {
-        \ir{[math:atan2]}
+        \mopatantwo
       } & \dlink{ir}{MOp}{Atan2} \\
       %
       &&&& \mid & {
-        \ir{[math:atan]}
+        \mopatan
       } & \dlink{ir}{MOp}{Atan} \\
       %
       &&&& \mid & {
-        \ir{[math:log1p]}
+        \moplogonep
       } & \dlink{ir}{MOp}{Log1p} \\
       %
       &&&& \mid & {
-        \ir{[math:log]}
+        \moplog
       } & \dlink{ir}{MOp}{Log} \\
       %
       &&&& \mid & {
-        \ir{[math:sin]}
+        \mopsin
       } & \dlink{ir}{MOp}{Sin} \\
       %
       &&&& \mid & {
-        \ir{[math:sqrt]}
+        \mopsqrt
       } & \dlink{ir}{MOp}{Sqrt} \\
       %
       &&&& \mid & {
-        \ir{[math:tan]}
+        \moptan
       } & \dlink{ir}{MOp}{Tan} \\
       
     \end{array}
