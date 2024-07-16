@@ -799,7 +799,7 @@ where ${
 }$ , ${
   \heap'(\addr) = \obj
 }$ and ${
-  \mathtt{Alloc}(\heap') = \addr'
+  \mathtt{alloc}(\heap') = \addr'
 }$
 
 \paragraph{Literal Expression}
@@ -992,8 +992,8 @@ where ${
 
     \mathtt{update}(\st, \var, \val) & = & {
       \begin{cases}
-        ((\func, \env, \lab), \callctxts, \genv[\gvar{x} \mapsto \val], \heap) & \text{if} \; \var = \gvar{x} \land \gvar{x} \in \text{dom}(\genv) \\
-        ((\func, \env[\ident \mapsto \val], \lab), \callctxts, \genv, \heap) & \text{if} \; \var = \ident \land \ident \in \text{dom}(\env) \\
+        ((\func, \env, \lab), \callctxts, \genv[\gvar{x} \mapsto \val], \heap) & \text{if} \; \var = \gvar{x} \land \gvar{x} \in \domOf{\genv} \\
+        ((\func, \env[\ident \mapsto \val], \lab), \callctxts, \genv, \heap) & \text{if} \; \var = \ident \land \ident \in \domOf{\env} \\
         ((\func, \env[\tvar{\idx} \mapsto \val], \lab), \callctxts, \genv, \heap) & \text{if} \; \var = \tvar{\idx} \\
       \end{cases}
     } \\
@@ -1015,6 +1015,13 @@ where ${
 
     \mathtt{setReturn}(\todo) & = & {
       \todo
+    } \\
+
+    \mathtt{alloc}(\heap) & = & {
+      \addr
+    } \\
+    && \text{where} \; {
+      \addr \not\in \domOf{\heap}
     } \\
     
   \end{array}
