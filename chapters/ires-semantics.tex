@@ -245,7 +245,7 @@ where ${
 }$ , ${
   \esem{\expr}((\ctxt, \callctxts, \genv, \heap')) = (\heap'', \val)
 }$ and ${
-  \mathtt{update}((\ctxt, \callctxts, \genv, \heap''), \refval, \val) = (\ctxt', \callctxts, \genv', \heap'')
+  \aux{update}((\ctxt, \callctxts, \genv, \heap''), \refval, \val) = (\ctxt', \callctxts, \genv', \heap'')
 }$
 
 \paragraph{Delete Instruction}
@@ -274,7 +274,7 @@ where ${
         \expr % to
       }
   }(\st)
-  = (\nextOf(\ctxt''), \callctxts'', \genv'', \heap''[\addr \mapsto \mathtt{append}(\addr, \pval)])
+  = (\nextOf(\ctxt''), \callctxts'', \genv'', \heap''[\addr \mapsto \aux{append}(\addr, \pval)])
 \]
 where ${
   \esem{\expr}(\st) = (\st', \addr)
@@ -294,7 +294,7 @@ where ${
         \expr' % from
       }
   }(\st)
-  = (\nextOf(\ctxt''), \callctxts'', \genv'', \heap''[\addr \mapsto \mathtt{prepend}(\addr, \pval)])
+  = (\nextOf(\ctxt''), \callctxts'', \genv'', \heap''[\addr \mapsto \aux{prepend}(\addr, \pval)])
 \]
 where ${
   \esem{\expr}(\st) = (\st', \addr)
@@ -310,7 +310,7 @@ where ${
   \isem{
     \iremove \; \expr \; \expr'
   }(\st)
-  = (\nextOf(\ctxt''), \callctxts'', \genv'', \heap''[\addr \mathtt{remove}(\addr, \pval)])
+  = (\nextOf(\ctxt''), \callctxts'', \genv'', \heap''[\addr \aux{remove}(\addr, \pval)])
 \]
 where ${
   \esem{\expr}(\st) = (\st', \addr)
@@ -350,7 +350,7 @@ where ${
   % (2) implicit conversion to completion, if needed -- -여기부터
   % (3) set ExitCursor
   % TODO : check next line..
-  \mathtt{setReturn}(\st', \val) = ((\ctxt'', \callctxts'', \genv'', \heap''), \val')
+  \aux{setReturn}(\st', \val) = ((\ctxt'', \callctxts'', \genv'', \heap''), \val')
 }$
 
 \paragraph{Assert Instruction}
@@ -472,7 +472,7 @@ Note that $\ident$ indicates where this loop comes from (e.g., while, for each, 
       \todo
       & \text{if} \; \val = \cloval \text{,} \; \cloval = (\func, \env) \;
       \text{where} \; 
-      \mathtt{getLocals}()
+      \aux{getLocals}()
       \\
 
       \todo
@@ -627,12 +627,12 @@ where ${
 where ${
   \esem{\expr}(\st) = (\heap', \val)
 }$, ${
-  \mathtt{Unary}(\uop, \val) = \val'
-}$ and ${\mathtt{Unary}}$ is defined as following.
+  \aux{Unary}(\uop, \val) = \val'
+}$ and ${\aux{Unary}}$ is defined as following.
 
 \subsubsection{Auxiliary Function for Unary Expression}
 \[
-  \mathtt{Unary}(\uop, \val)
+  \aux{Unary}(\uop, \val)
   =
   \begin{array}{ll}
     \begin{cases}
@@ -799,7 +799,7 @@ where ${
 }$ , ${
   \heap'(\addr) = \obj
 }$ and ${
-  \mathtt{alloc}(\heap') = \addr'
+  \aux{alloc}(\heap') = \addr'
 }$
 
 \paragraph{Literal Expression}
@@ -971,10 +971,10 @@ where ${
 \[
   \begin{array}{c@{~}c@{~}l@{~}l}
 
-    \mathtt{lookup}(\st, \var) & = & {
+    \aux{lookup}(\st, \var) & = & {
       \begin{cases}
-        \undefval & \text{if} \; \var = \gvar{x} \land \genv(\gvar{x}) = \absent \land \mathtt{IsBuiltin}(\func) \\
-        \undefval & \text{if} \; \env(\var) = \absent \land \mathtt{IsBuiltin}(\func) \\
+        \undefval & \text{if} \; \var = \gvar{x} \land \genv(\gvar{x}) = \absent \land \aux{IsBuiltin}(\func) \\
+        \undefval & \text{if} \; \env(\var) = \absent \land \aux{IsBuiltin}(\func) \\
         \genv(\gvar{x}) & \text{if} \; \var = \gvar{x} \\
         \env(\var) & \text{otherwise} \\
       \end{cases}
@@ -983,14 +983,14 @@ where ${
       \st = ((\func, \env, \_), \_, \genv, \_)
     } \\
 
-    \mathtt{update}(\st, \refval, \val) & = & {
+    \aux{update}(\st, \refval, \val) & = & {
       \begin{cases}
-        \mathtt{update}(\st, \var, \val) & \text{if} \; \refval = \var \\
-        \mathtt{update}(\st, \val\ir{\[}\pval\ir{\]}, \val) & \text{if} \; \refval = \val \ir{\[} \pval \ir{\]} \\
+        \aux{update}(\st, \var, \val) & \text{if} \; \refval = \var \\
+        \aux{update}(\st, \val\ir{\[}\pval\ir{\]}, \val) & \text{if} \; \refval = \val \ir{\[} \pval \ir{\]} \\
       \end{cases}
     } \\
 
-    \mathtt{update}(\st, \var, \val) & = & {
+    \aux{update}(\st, \var, \val) & = & {
       \begin{cases}
         ((\func, \env, \lab), \callctxts, \genv[\gvar{x} \mapsto \val], \heap) & \text{if} \; \var = \gvar{x} \land \gvar{x} \in \domOf{\genv} \\
         ((\func, \env[\ident \mapsto \val], \lab), \callctxts, \genv, \heap) & \text{if} \; \var = \ident \land \ident \in \domOf{\env} \\
@@ -1001,7 +1001,7 @@ where ${
       \st = ((\func, \env, \lab), \callctxts, \genv, \heap)
     } \\
 
-    \mathtt{update}(\st, \val \ir{\[} \pval \ir{\]}, \val) & = & {
+    \aux{update}(\st, \val \ir{\[} \pval \ir{\]}, \val) & = & {
       \todo
     } \\
     && \text{where} \; {
@@ -1009,15 +1009,15 @@ where ${
     } \\
 
 
-    \mathtt{IsBuiltin}(\func) & = & {
+    \aux{IsBuiltin}(\func) & = & {
       \todo
     } \\
 
-    \mathtt{setReturn}(\todo) & = & {
+    \aux{setReturn}(\todo) & = & {
       \todo
     } \\
 
-    \mathtt{alloc}(\heap) & = & {
+    \aux{alloc}(\heap) & = & {
       \addr
     } \\
     && \text{where} \; {
