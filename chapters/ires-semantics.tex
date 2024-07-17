@@ -313,7 +313,7 @@ where ${
   \isem{
     \iremove \; \expr \; \expr'
   }(\st)
-  = (\nextOf(\ctxt''), \callctxts'', \genv'', \heap''[\addr \aux{remove}(\addr, \pval)])
+  = (\nextOf(\ctxt''), \callctxts'', \genv'', \heap''[\addr \mapsto \aux{remove}(\addr, \pval)])
 \]
 where ${
   \esem{\expr}(\st) = (\semsucc, \heap', \addr)
