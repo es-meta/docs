@@ -1940,6 +1940,28 @@ Note that ${\refer\ir{.}\ident}$ is just a pretty-print for ${\refer\ir{[}\expr\
 \labsec{ires:semantics:aux}
 % ------------------------------------------------------------------------------
 
+\paragraph{Expression Sequence Evaluation}
+\[
+  \auxdef{chainEval}(\st, \expr^*)
+  =
+  \begin{cases}
+
+    (\semsucc, \heap, \epsilon)
+    & \text{if} \; \expr^* = \epsilon \\
+
+    (\semsucc, \heap'', \val \; \val^*)
+    & \text{if} \; \expr^* = \expr' \; \expr'^*
+    \land \esem{\expr'}(\st) = (\semsucc, \heap', \val)
+    \\ & \text{where} \;
+    \aux{chainEval}(\stwith{\heap'}) = (\semsucc, \heap'', \val^*)
+
+  \end{cases}
+\]
+where ${
+  \st = (\_, \_, \_, \heap)
+}$ \\
+${\aux{chainEval}}$ is a helper to evaluate common pattern ${\expr^*}$. It evaluates expression sequence in order, and returns value sequence as result. ${\semfail}$-propagation also works similar with ${\aux{chainEval}}$.
+
 \paragraph{State}
 \[
   \begin{array}{c@{~}c@{~}l@{~}l}
