@@ -325,6 +325,14 @@
 \newcommand{\mopsqrt}{\moptemplate{sqrt}}
 \newcommand{\moptan}{\moptemplate{tan}}
 
+\newcommand{\mathfunc}[2][]{
+  \if\relax\detokenize{#1}\relax
+    \text{#2}
+  \else
+    \text{#2}_\text{#1}
+  \fi
+}
+
 % Convert Operators
 \newcommand{\coptemplate}[1]{\ir{[}#1\ir{]}}
 \newcommand{\coptoapproxnumber}{\coptemplate{\ir{approx-number}}}

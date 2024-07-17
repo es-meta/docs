@@ -1255,20 +1255,14 @@ where ${
 \[
   \esem{
     \emathop{
-      \moptemplate
-    }{\expr^*}
-  }(\st)
-  = \todo
-\]
-
-\[
-  \esem{
-    \emathop{
       \mopexpmone
     }{\expr^*}
   }(\st)
-  = \todo
+  = (\semsucc, \heap', \mathfunc{exp}(\mval) - 1)
 \]
+where ${
+  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+}$
 
 \[
   \esem{
@@ -1276,8 +1270,11 @@ where ${
       \moplogten
     }{\expr^*}
   }(\st)
-  = \todo
+  = (\semsucc, \heap', \mathfunc[10]{log}(\mval))
 \]
+where ${
+  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+}$
 
 \[
   \esem{
@@ -1285,8 +1282,11 @@ where ${
       \moplogtwo
     }{\expr^*}
   }(\st)
-  = \todo
+  = (\semsucc, \heap', \mathfunc[2]{log}(\mval) - 1)
 \]
+where ${
+  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+}$
 
 \[
   \esem{
@@ -1294,8 +1294,11 @@ where ${
       \mopcos
     }{\expr^*}
   }(\st)
-  = \todo
+  = (\semsucc, \heap', \mathfunc[2]{log}(\mval) - 1)
 \]
+where ${
+  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+}$
 
 \[
   \esem{
@@ -1303,8 +1306,12 @@ where ${
       \mopcbrt
     }{\expr^*}
   }(\st)
-  = \todo
+  = (\semsucc, \heap', \sqrt[3](\mval))
 \]
+where ${
+  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+}$
+  
 
 \[
   \esem{
@@ -1312,8 +1319,11 @@ where ${
       \mopexp
     }{\expr^*}
   }(\st)
-  = \todo
+  = (\semsucc, \heap', \mathfunc{exp}(\mval))
 \]
+where ${
+  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+}$
 
 \[
   \esem{
@@ -1321,8 +1331,11 @@ where ${
       \mopcosh
     }{\expr^*}
   }(\st)
-  = \todo
+  = (\semsucc, \heap', \mathfunc{cosh}(\mval))
 \]
+where ${
+  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+}$
 
 \[
   \esem{
@@ -1330,8 +1343,11 @@ where ${
       \mopsinh
     }{\expr^*}
   }(\st)
-  = \todo
+  = (\semsucc, \heap', \mathfunc{sinh}(\mval))
 \]
+where ${
+  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+}$
 
 \[
   \esem{
@@ -1339,8 +1355,11 @@ where ${
       \moptanh
     }{\expr^*}
   }(\st)
-  = \todo
+  = (\semsucc, \heap', \mathfunc{tanh}(\mval))
 \]
+where ${
+  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+}$
 
 \[
   \esem{
@@ -1348,17 +1367,13 @@ where ${
       \mopacos
     }{\expr^*}
   }(\st)
-  = \todo
+  = \esem{
+    \eyet{\_}
+  }(\stwith{\heap'})
 \]
-
-\[
-  \esem{
-    \emathop{
-      \mopacosh
-    }{\expr^*}
-  }(\st)
-  = \todo
-\]
+where ${
+  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+}$
 
 \[
   \esem{
@@ -1366,8 +1381,14 @@ where ${
       \mopasinh
     }{\expr^*}
   }(\st)
-  = \todo
+  = \esem{
+    \eyet{\_}
+  }(\stwith{\heap'})
 \]
+where ${
+  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+}$
+
 
 \[
   \esem{
@@ -1375,8 +1396,13 @@ where ${
       \mopatanh
     }{\expr^*}
   }(\st)
-  = \todo
+  = \esem{
+    \eyet{\_}
+  }(\stwith{\heap'})
 \]
+where ${
+  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+}$
 
 \[
   \esem{
@@ -1384,8 +1410,11 @@ where ${
       \mopasin
     }{\expr^*}
   }(\st)
-  = \todo
+  = (\semsucc, \heap', \mathfunc{asin}(\mval))
 \]
+where ${
+  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+}$
 
 \[
   \esem{
@@ -1393,8 +1422,13 @@ where ${
       \mopatantwo
     }{\expr^*}
   }(\st)
-  = \todo
+  = (\semsucc, \heap', \mval'')
 \]
+where ${
+  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval \mval') \text{ and }
+  \mval''
+}$ is the ${\theta}$ component of the point ${(r, \theta)}$ in polar coordinates
+that corresponds to the point ${(\mval, \mval')}$ in Cartesian coordinates
 
 \[
   \esem{
@@ -1402,8 +1436,11 @@ where ${
       \mopatan
     }{\expr^*}
   }(\st)
-  = \todo
+  = (\semsucc, \heap', \mathfunc{atan}(\mval))
 \]
+where ${
+  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+}$
 
 \[
   \esem{
@@ -1411,17 +1448,22 @@ where ${
       \moplogonep
     }{\expr^*}
   }(\st)
-  = \todo
+  = (\semsucc, \heap', \mathfunc{ln}(\mval + 1))
 \]
-
+where ${
+  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+}$
 \[
   \esem{
     \emathop{
       \moplog
     }{\expr^*}
   }(\st)
-  = \todo
+  = (\semsucc, \heap', \mathfunc{ln}(\mval))
 \]
+where ${
+  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+}$
 
 \[
   \esem{
@@ -1429,8 +1471,11 @@ where ${
       \mopsin
     }{\expr^*}
   }(\st)
-  = \todo
+  = (\semsucc, \heap', \mathfunc{sin}(\mval))
 \]
+where ${
+  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+}$
 
 \[
   \esem{
@@ -1438,8 +1483,11 @@ where ${
       \mopsqrt
     }{\expr^*}
   }(\st)
-  = \todo
+  = (\semsucc, \heap', \sqrt(\mval))
 \]
+where ${
+  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+}$
 
 \[
   \esem{
@@ -1447,8 +1495,11 @@ where ${
       \moptan
     }{\expr^*}
   }(\st)
-  = \todo
+  = (\semsucc, \heap', \mathfunc{tan}(\mval))
 \]
+where ${
+  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+}$
 
 \paragraph{Convert Expression}
 \[
