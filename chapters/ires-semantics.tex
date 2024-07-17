@@ -748,6 +748,53 @@ where ${
 }$
 
 \paragraph{Binary Expression}
+\subparagraph{Binary Expression with Short-Circuit}
+\[
+  \esem{
+    \ebinary{\bopand}{\expr}{\expr'}
+  }(\st)
+  =
+  \begin{cases}
+    
+    \false
+    & \text{if} \; \val = \false
+    \\
+
+    \bool \land \bool'
+    & \text{if} \; \val = \bool
+    \; \text{where} \;
+    \esem{\expr'}(\stwith{\heap'}) = (\semsucc, \heap'', \bool')
+    \\
+
+  \end{cases}
+\]
+where ${
+  \esem{\expr}(\st) = (\semsucc, \heap', \val)
+}$ \\
+
+\[
+  \esem{
+    \ebinary{\bopor}{\expr}{\expr'}
+  }(\st)
+  =
+  \begin{cases}
+
+    \true
+    & \text{if} \; \val = \true
+    \\
+
+    \bool \lor \bool'
+    & \text{if} \; \val = \bool
+    \; \text{where} \;
+    \esem{\expr'}(\stwith{\heap'}) = (\semsucc, \heap'', \bool')
+    \\
+
+  \end{cases}
+\]
+where ${
+  \esem{\expr}(\st) = (\semsucc, \heap', \val)
+}$ \\
+
 \[
   \esem{
     \todo
