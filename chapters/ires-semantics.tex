@@ -668,40 +668,84 @@ where ${
 \[
   \esem{
     \eunary{
-      \uop
+      \uopabs
     }{\expr}
   }(\st)
   = {
-    (\semsucc, \heap', \val')
+    (\semsucc, \heap', |\mval|)
+  } \\
+\]
+where ${
+  \esem{\expr}(\st) = (\semsucc, \heap', \mval)
+}$
+
+\[
+  \esem{
+    \eunary{
+      \uopfloor
+    }{\expr}
+  }(\st)
+  = {
+    (\semsucc, \heap', \lfloor\mval\rfloor)
+  } \\
+\]
+where ${
+  \esem{\expr}(\st) = (\semsucc, \heap', \mval)
+}$
+
+\[
+  \esem{
+    \eunary{
+      \uopneg
+    }{\expr}
+  }(\st)
+  =
+  \begin{cases}
+
+    (\semsucc, \heap', -\mval)
+    & \text{if} \; \val = \mval \\
+
+    (\semsucc, \heap', -\num)
+    & \text{if} \; \val = \num \\
+
+    (\semsucc, \heap', -\bigint)
+    & \text{if} \; \val = \bigint \\
+
+  \end{cases} \\
+\]
+where ${
+  \esem{\expr}(\st) = (\semsucc, \heap', \val)
+}$
+
+\[
+  \esem{
+    \eunary{
+      \uopnot
+    }{\expr}
+  }(\st)
+  = {
+    (\semsucc, \heap', \neg\bool)
+  } \\
+\]
+where ${
+  \esem{\expr}(\st) = (\semsucc, \heap', \bool)
+}$
+
+\[
+  \esem{
+    \eunary{
+      \uopbnot
+    }{\expr}
+  }(\st)
+  = {
+    \begin{cases}
+      \todo
+    \end{cases} \\
   } \\
 \]
 where ${
   \esem{\expr}(\st) = (\semsucc, \heap', \val)
-}$, ${
-  \aux{Unary}(\uop, \val) = \val'
-}$ and ${\aux{Unary}}$ is defined as following.
-
-\subsubsection{Auxiliary Function for Unary Expression}
-\[
-  \aux{Unary}(\uop, \val)
-  =
-  \begin{array}{ll}
-    \begin{cases}
-
-      |\mval| & \text{if} \; (\uopabs, \mval) \\
-      \lfloor\mval\rfloor & \text{if} \; (\uopfloor, \mval) \\
-
-      -\mval & \text{if} \; (\uop, \val) = (\uopneg, \num) \\
-      -\mval & \text{if} \; (\uop, \val) = (\uopneg, \mval) \\
-      -\mval & \text{if} \; (\uop, \val) = (\uopneg, \bigint) \\
-
-      \neg\bool & \text{if} \; (\uop, \val) = (\uopnot, \bool) \\
-
-      \todo & \text{if} \; (\uop, \val) = (\uopbnot, \mval)
-
-    \end{cases}
-  \end{array}
-\]
+}$
 
 \paragraph{Binary Expression}
 \[
