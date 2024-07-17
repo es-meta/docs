@@ -630,7 +630,34 @@
       &&&& \mid & {
         \moptan
       } & \dlink{ir}{MOp}{Tan} \\
-      
+
+      \text{Convert}
+      & & & \cop & ::= & {
+        \coptoapproxnumber
+      } & \dlink{ir}{COp}{ToApproxNumber} \\
+      %
+      (\clink{ir}{Cop})
+      %
+      &&&& \mid & {
+        \coptonumber
+      } & \dlink{ir}{Cop}{ToNumber} \\
+      %
+      &&&& \mid & {
+        \vopconcat
+      } & \dlink{ir}{COp}{ToBigInt} \\
+      %
+      &&&& \mid & {
+        \coptobigint
+      } & \dlink{ir}{COp}{ToBigInt} \\
+      %
+      &&&& \mid & {
+        \coptomath
+      } & \dlink{ir}{COp}{ToMath} \\
+      %
+      &&&& \mid & {
+        \coptostr[[\expr]^*]
+      } & \dlink{ir}{COp}{ToStr} \\
+
     \end{array}
   \]
   \caption{Operators of $\ires$}
