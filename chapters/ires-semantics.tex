@@ -1223,10 +1223,81 @@ where ${
 \paragraph{Variadic Expression}
 \[
   \esem{
-    \todo
+    \evariadic{
+      \vopmin
+    }{\expr^*}
   }(\st)
-  = \todo
+  =
+  \begin{cases}
+
+    (\semsucc, \heap', \infval{-})
+    & \text{if} \infval{-} \in \pval^* \\
+
+    (\semsucc, \heap', \infval{+})
+    & \text{if} \infval{-} \not\in \pval^*
+    \land \aux{filterOut}(\pval^*, \infval{+}) = \epsilon \\
+
+    (\semsucc, \heap', \mval')
+    & \text{if} \infval{-} \not\in \pval^*
+    \land \aux{filterOut}(\pval^*, \infval{+}) \neq \epsilon
+    \land \aux{filterOut}(\pval^*, \infval{+}) = \mval^*
+    \; \text{where} \; \mval' \; \text{is minimal value of} \mval^* \\
+
+  \end{cases}
 \]
+where ${
+  \aux{chainEval}(\st, \expr^*) = (\heap', \pval^*) \text{ and }
+  \pval^* \neq \epsilon
+}$ \\
+Note that ${\vopmin}$ notnot limited to sequences consisting solely of ${\mvalset \uplus \{ \infval{+}, \infval{-} \}}$. It will also work with such sequence: ${\infval{-}}$ and ${\str}$.
+
+\paragraph{Variadic Expression}
+\[
+  \esem{
+    \evariadic{
+      \vopmax
+    }{\expr^*}
+  }(\st)
+  =
+  \begin{cases}
+
+    (\semsucc, \heap', \infval{+})
+    & \text{if} \infval{+} \in \pval^* \\
+
+    (\semsucc, \heap', \infval{-})
+    & \text{if} \infval{+} \not\in \pval^*
+    \land \aux{filterOut}(\pval^*, \infval{-}) = \epsilon \\
+
+    (\semsucc, \heap', \mval')
+    & \text{if} \infval{+} \not\in \pval^*
+    \land \aux{filterOut}(\pval^*, \infval{-}) \neq \epsilon
+    \land \aux{filterOut}(\pval^*, \infval{-}) = \mval^*
+    \; \text{where} \; \mval' \; \text{is maximal value of} \mval^* \\
+
+  \end{cases}
+\]
+where ${
+  \aux{chainEval}(\st, \expr^*) = (\heap', \pval^*) \text{ and }
+  \pval^* \neq \epsilon
+}$ \\
+Note that ${\vopmax}$ notnot limited to sequences consisting solely of ${\mvalset \uplus \{ \infval{+}, \infval{-} \}}$. It will also work with such sequence: ${\infval{+}}$ and ${\str}$.
+
+\paragraph{Variadic Expression}
+\[
+  \esem{
+    \evariadic{
+      \vopconcat
+    }{\expr^*}
+  }(\st)
+  =
+  \begin{cases}
+    \todo
+  \end{cases}
+\]
+where ${
+  \aux{chainEval}(\st, \expr^*) = (\heap', \pval^*) \text{ and }
+  \pval^* \neq \epsilon
+}$
 
 \paragraph{Clamp Expression}
 \[
