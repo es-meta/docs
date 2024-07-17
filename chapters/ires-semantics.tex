@@ -1940,7 +1940,7 @@ Note that ${\refer\ir{.}\ident}$ is just a pretty-print for ${\refer\ir{[}\expr\
 \labsec{ires:semantics:aux}
 % ------------------------------------------------------------------------------
 
-\paragraph{Expression Sequence Evaluation}
+\paragraph{Dealing with sequences}
 \[
   \auxdef{chainEval}(\st, \expr^*)
   =
@@ -1960,7 +1960,27 @@ Note that ${\refer\ir{.}\ident}$ is just a pretty-print for ${\refer\ir{[}\expr\
 where ${
   \st = (\_, \_, \_, \heap)
 }$ \\
-${\aux{chainEval}}$ is a helper to evaluate common pattern ${\expr^*}$. It evaluates expression sequence in order, and returns value sequence as result. ${\semfail}$-propagation also works similar with ${\aux{chainEval}}$.
+${\aux{chainEval}}$ is a helper to evaluate common pattern ${\expr^*}$. It evaluates expression sequence in order, and returns value sequence as result. ${\aux{chainEval}}$ operates in a manner similar to ${\esem{\cdot}}$ when handling ${\semfail}$-propagation.
+
+\[
+  % Retrict to \pval to use well-behaved = (equivalence)
+  \auxdef[\pval]{filterOut}(\val^*, \pval)
+  =
+  \begin{cases}
+
+    \epsilon
+    & \text{if} \; \val^* = \epsilon \\
+
+    \val' \; \aux{filterOut}(\val'^*, \pval)
+    & \text{if} \; \val^* = \val' \; \val'^*
+    \land \val' \neq \pval \\
+
+    \aux{filterOut}(\val'^*, \pval)
+    & \text{if} \; \val^* = \val' \; \val'^*
+    \land \val' = \pval \\
+
+  \end{cases}
+\]
 
 \paragraph{State}
 \[
