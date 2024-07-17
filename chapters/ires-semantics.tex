@@ -622,8 +622,8 @@ where ${
   }}
   = \emptyset
 \]
-Note that evaluation of yet expression is an immediate fail (of entire interpreter),
-and this is DIFFERENT from cases where result of evaluation is ${(\semfail, \_, \_)}$.
+Note that evaluation of yet expression is an \textbf{immediate fail} (of entire interpreter),
+and this is \textbf{different} from cases where result of evaluation is ${(\semfail, \heap, \val)}$, where ${\val}$ is propagated up as return.
 
 \paragraph{Contains Expression}
 \[
