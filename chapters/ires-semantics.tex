@@ -567,28 +567,28 @@ where ${
   \esem{
     \epop{<}{\expr}
   }(\st)
-  = (\semsucc, \stwith{\heap'[\addr \mapsto \val]},  \val)
+  = (\semsucc, \heap'[\addr \mapsto \val],  \val)
 \]
 where ${
   \esem{\expr}(\st) = (\semsucc, \heap', \addr)
 }$ , ${
   \heap'(\addr) = \lstobj
 }$ and ${
-  \aux{popfront}(\lstobj) = \val
+  \aux[front]{pop}(\lstobj) = \val
 }$
 
 \[
   \esem{
     \epop{>}{\expr}
   }(\st)
-  = (\semsucc, \stwith{\heap'[\addr \mapsto \val]},  \val)
+  = (\semsucc, \heap'[\addr \mapsto \val],  \val)
 \]
 where ${
   \esem{\expr}(\st) = (\semsucc, \heap', \addr)
 }$ , ${
   \heap'(\addr) = \lstobj
 }$ and ${
-  \aux{popback}(\lstobj) = \val
+  \aux[back]{pop}(\lstobj) = \val
 }$
 
 \paragraph{Parse Expression}
@@ -760,11 +760,11 @@ where ${
   =
   \begin{cases}
     
-    \false
+    (\semsucc, \heap', \false)
     & \text{if} \; \val = \false
     \\
 
-    \bool \land \bool'
+    (\semsucc, \heap', \bool \land \bool')
     & \text{if} \; \val = \bool
     \; \text{where} \;
     \esem{\expr'}(\stwith{\heap'}) = (\semsucc, \heap'', \bool')
@@ -783,11 +783,11 @@ where ${
   =
   \begin{cases}
 
-    \true
+    (\semsucc, \heap' \true)
     & \text{if} \; \val = \true
     \\
 
-    \bool \lor \bool'
+    (\semsucc, \heap', \bool \lor \bool')
     & \text{if} \; \val = \bool
     \; \text{where} \;
     \esem{\expr'}(\stwith{\heap'}) = (\semsucc, \heap'', \bool')
@@ -818,29 +818,29 @@ where ${
   =
   \begin{cases}
 
-    \num +_\num \num'
+    (\semsucc, \heap', \num +_\num \num')
     & \text{if} \; \val = \num \land \val' = \num'
     \\
 
-    \mval +_\mval \mval'
+    (\semsucc, \heap', \mval +_\mval \mval')
     & \text{if} \; \val = \mval \land \val' = \mval'
     \\
 
-    \infval{+}
+    (\semsucc, \heap', \infval{+})
     & \text{if} \;
     \val = \mval \land \val' = \infval{+} \lor
     \val = \infval{+} \land \val' = \mval \lor
     \val = \infval{+} \land \val' = \infval{+}
     \\
 
-    \infval{-}
+    (\semsucc, \heap', \infval{-})
     & \text{if} \;
     \val = \mval \land \val' = \infval{-} \lor
     \val = \infval{-} \land \val' = \mval \lor
     \val = \infval{-} \land \val' = \infval{-}
     \\
 
-    \bigint +_\bigint \bigint'
+    (\semsucc, \heap', \bigint +_\bigint \bigint')
     & \text{if} \; \val = \bigint \land \val' = \bigint'
     \\
 
@@ -860,29 +860,29 @@ where ${
   =
   \begin{cases}
 
-    \num -_\num \num'
+    (\semsucc, \heap', \num -_\num \num')
     & \text{if} \; \val = \num \land \val' = \num'
     \\
 
-    \mval -_\mval \mval'
+    (\semsucc, \heap', \mval -_\mval \mval')
     & \text{if} \; \val = \mval \land \val' = \mval'
     \\
 
-    \infval{+}
+    (\semsucc, \heap', \infval{+})
     & \text{if} \;
     \val = \mval \land \val' = \infval{-} \lor
     \val = \infval{+} \land \val' = \mval \lor
     \val = \infval{+} \land \val' = \infval{-}
     \\
 
-    \infval{-}
+    (\semsucc, \heap', \infval{-})
     & \text{if} \;
     \val = \mval \land \val' = \infval{+} \lor
     \val = \infval{-} \land \val' = \mval \lor
     \val = \infval{-} \land \val' = \infval{+}
     \\
 
-    \bigint -_\bigint \bigint'
+    (\semsucc, \heap', \bigint -_\bigint \bigint')
     & \text{if} \; \val = \bigint \land \val' = \bigint'
     \\
 
@@ -903,15 +903,15 @@ where ${
   =
   \begin{cases}
 
-    \num *_\num \num'
+    (\semsucc, \heap', \num *_\num \num')
     & \text{if} \; \val = \num \land \val' = \num'
     \\
 
-    \mval *_\mval \mval'
+    (\semsucc, \heap', \mval *_\mval \mval')
     & \text{if} \; \val = \mval \land \val' = \mval'
     \\
 
-    \infval{+}
+    (\semsucc, \heap', \infval{+})
     & \text{if} \;
     \val = \mval \land \mval > 0_\mval \land \val' = \infval{+} \lor
     \val = \infval{+} \land \val' = \mval \land \mval > 0_\mval \lor
@@ -921,7 +921,7 @@ where ${
     \val = \infval{-} \land \val' = \infval{-}
     \\
 
-    \infval{-}
+    (\semsucc, \heap', \infval{-})
     & \text{if} \;
     \val = \mval \land \mval > 0_\mval \land \val' = \infval{-} \lor
     \val = \infval{-} \land \val' = \mval \land \mval > 0_\mval \lor
@@ -931,7 +931,7 @@ where ${
     \val = \infval{+} \land \val' = \infval{-}
     \\
 
-    \bigint *_\bigint \bigint'
+    (\semsucc, \heap', \bigint *_\bigint \bigint')
     & \text{if} \; \val = \bigint \land \val' = \bigint'
     \\
 
@@ -951,33 +951,33 @@ where ${
   =
   \begin{cases}
 
-    \true
+    (\semsucc, \heap', \true)
     & \text{if} \; \val = \num \land \val' = \num' \land \num = \ir{-0.} \land \num' = \ir{+0.}
     \\
 
-    \num <_\num \num'
+    (\semsucc, \heap', \num <_\num \num')
     & \text{if} \; \val = \num \land \val' = \num' \land (\num \neq \ir{-0.} \lor \num' \neq \ir{+0.})
     \\
 
-    \mval <_\mval \mval'
+    (\semsucc, \heap', \mval <_\mval \mval')
     & \text{if} \; \val = \mval \land \val' = \mval'
     \\
 
-    \false
+    (\semsucc, \heap', \false)
     & \text{if} \;
     \val = \mval \land \val' = \infval{-} \lor
     \val = \infval{+} \land \val' = \mval \lor
     \val = \infval{+} \land \val' = \infval{-}
     \\
 
-    \true
+    (\semsucc, \heap', \true)
     & \text{if} \;
     \val = \mval \land \val' = \infval{+} \lor
     \val = \infval{-} \land \val' = \mval \lor
     \val = \infval{-} \land \val' = \infval{+}
     \\
 
-    \bigint <_\bigint \bigint'
+    (\semsucc, \heap', \bigint <_\bigint \bigint')
     & \text{if} \; \val = \bigint \land \val' = \bigint'
     \\
 
@@ -997,15 +997,15 @@ where ${
   =
   \begin{cases}
 
-    \num /_\num \num'
+    (\semsucc, \heap', \num /_\num \num')
     & \text{if} \; \val = \num \land \val' = \num'
     \\
 
-    \mval /_\mval \mval'
+    (\semsucc, \heap', \mval /_\mval \mval')
     & \text{if} \; \val = \mval \land \val' = \mval'
     \\
 
-    \bigint /_\bigint \bigint'
+    (\semsucc, \heap', \bigint /_\bigint \bigint')
     & \text{if} \; \val = \bigint \land \val' = \bigint'
     \\
 
@@ -1025,15 +1025,15 @@ where ${
   =
   \begin{cases}
 
-    \num \; \ir{mod}_\num \; \num'
+    (\semsucc, \heap', \num \; \ir{mod}_\num \; \num')
     & \text{if} \; \val = \num \land \val' = \num'
     \\
 
-    \mval \; \ir{mod}_\mval \; \mval'
+    (\semsucc, \heap', \mval \; \ir{mod}_\mval \; \mval')
     & \text{if} \; \val = \mval \land \val' = \mval'
     \\
 
-    \bigint \; \ir{mod}_\bigint \; \bigint'
+    (\semsucc, \heap', \bigint \; \ir{mod}_\bigint \; \bigint')
     & \text{if} \; \val = \bigint \land \val' = \bigint'
     \\
 
@@ -1054,15 +1054,15 @@ Note that result of \ir{mod} might be negative.
   =
   \begin{cases}
 
-    \num \; \ir{umod}_\num \; \num'
+    (\semsucc, \heap', \num \; \ir{umod}_\num \; \num')
     & \text{if} \; \val = \num \land \val' = \num'
     \\
 
-    \mval \; \ir{umod}_\mval \; \mval'
+    (\semsucc, \heap', \mval \; \ir{umod}_\mval \; \mval')
     & \text{if} \; \val = \mval \land \val' = \mval'
     \\
 
-    \bigint \; \ir{umod}_\bigint \; \bigint'
+    (\semsucc, \heap', \bigint \; \ir{umod}_\bigint \; \bigint')
     & \text{if} \; \val = \bigint \land \val' = \bigint'
     \\
 
@@ -1083,15 +1083,15 @@ Note that result of \ir{umod} is always zero or positive.
   =
   \begin{cases}
 
-    \num^{\num'}
+    (\semsucc, \heap', \num^{\num'})
     & \text{if} \; \val = \num \land \val' = \num'
     \\
 
-    \mval''
+    (\semsucc, \heap', \mval'')
     & \text{if} \; \val = \mval \land \val' = \mval' \land \mval'' \approx \mval^{\mval'}
     \\
 
-    \bigint''
+    (\semsucc, \heap', \bigint'')
     & \text{if} \; \val = \bigint \land \val' = \bigint' \land \bigint'' \approx \bigint^{\bigint'}
     \\
 
@@ -1320,7 +1320,7 @@ where ${
   \esem{
     \erandom
   }(\st)
-  = (\heap, \num)
+  = (\semsucc, \heap, \num)
 \]
 where ${
   \st = (\_, \_, \_, \heap)
@@ -1331,12 +1331,9 @@ where ${
   \esem{
     \edebug{\expr}
   }(\st)
-  = \stwith{\heap'}
+  = \esem{\expr}(\st)
 \]
-where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \val)
-}$ \\
-Note that interpreter will print `.toString()' of $\val$ when debug expression is evaluated.
+Note that interpreter will print `.toString()' of ${\val}$ where ${\esem{\expr}(\st) = (\semsucc, \_, \val)}$ when debug expression is evaluated.
 
 \paragraph{Syntactic Expression}
 \[
@@ -1359,7 +1356,7 @@ Note that interpreter will print `.toString()' of $\val$ when debug expression i
   \esem{
     \ecopy{\expr}
   }(\st)
-  = (\semsucc, \stwith{\heap'[\addr' \mapsto \obj]}, \addr')
+  = (\semsucc, \heap'[\addr' \mapsto \obj], \addr')
 \]
 where ${
   \esem{\expr}(\st) = (\heap', \addr)
