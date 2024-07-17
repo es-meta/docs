@@ -148,8 +148,20 @@
 \newcommand{\iracc}[2]{{#1} \ir{.} {#2}}
 
 \newcommand{\domOf}[1]{\text{dom}(#1)}
-\newcommand{\aux}[2][]{\hyperlink{aux-#2-#1}{\mathtt{#2}}}
-\newcommand{\auxdef}[3][]{\hypertarget{aux-#2-#1}{#3}}
+\newcommand{\aux}[2][]{
+  \if\relax\detokenize{#1}\relax
+    \hyperlink{aux-#2}{\mathtt{#2}}
+  \else
+    \hyperlink{aux-#2-#1}{\mathtt{#2}_\mathtt{#1}}
+  \fi
+}
+\newcommand{\auxdef}[2][]{
+  \if\relax\detokenize{#1}\relax
+    \hypertarget{aux-#2}{\mathtt{#2}_\mathtt{#1}}
+  \else
+    \hypertarget{aux-#2-#1}{\mathtt{#2}_\mathtt{#1}}
+  \fi
+}
 
 % Programs and Functions
 \newcommand{\prog}{P}
@@ -259,30 +271,30 @@
 % Unary Operators
 \newcommand{\uopabs}{{\ir{abs}}}
 \newcommand{\uopfloor}{{\ir{floor}}}
-\newcommand{\uopneg}{{\ir{\-}}}
+\newcommand{\uopneg}{{\ir{-}}}
 \newcommand{\uopnot}{{\ir{\!}}}
 \newcommand{\uopbnot}{{\ir{\~}}}
 
 % Binary Operators
 \newcommand{\bopadd}{\ir{+}}
 \newcommand{\bopsub}{\ir{-}}
-\newcommand{\bopmul}{\ir{\*}}
-\newcommand{\boppow}{\ir{\*\*}}
-\newcommand{\bopdiv}{\ir{\/}}
+\newcommand{\bopmul}{\ir{*}}
+\newcommand{\boppow}{\ir{**}}
+\newcommand{\bopdiv}{\ir{/}}
 \newcommand{\bopumod}{\ir{\%\%}}
 \newcommand{\bopmod}{\ir{\%}}
-\newcommand{\bopeq}{\ir{\=}}
-\newcommand{\bopequal}{\ir{\=\=}}
+\newcommand{\bopeq}{\ir{=}}
+\newcommand{\bopequal}{\ir{==}}
 \newcommand{\bopand}{\ir{\&\&}}
-\newcommand{\bopor}{\ir{\|\|}}
+\newcommand{\bopor}{\ir{||}}
 \newcommand{\bopxor}{\ir{\^\^}}
-\newcommand{\bopband}{\ir{\&}}
-\newcommand{\bopbor}{\ir{\|}}
+\newcommand{\bopband}{\ir{&}}
+\newcommand{\bopbor}{\ir{|}}
 \newcommand{\bopbxor}{\ir{\^}}
-\newcommand{\boplshift}{\ir{\<\<}}
-\newcommand{\boplt}{\ir{\<}}
-\newcommand{\bopurshift}{\ir{\>\>\>}}
-\newcommand{\bopsrshift}{\ir{\>\>}}
+\newcommand{\boplshift}{\ir{<<}}
+\newcommand{\boplt}{\ir{<}}
+\newcommand{\bopurshift}{\ir{>>>}}
+\newcommand{\bopsrshift}{\ir{>>}}
 
 % Variadic Operators
 \newcommand{\vopmin}{\ir{min}}
