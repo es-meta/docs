@@ -711,6 +711,12 @@ where ${
     (\semsucc, \heap', -\bigint)
     & \text{if} \; \val = \bigint \\
 
+    (\semsucc, \heap', \infval{-})
+    & \text{if} \; \val = \infval{+} \\
+
+    (\semsucc, \heap', \infval{+})
+    & \text{if} \; \val = \infval{-} \\
+
   \end{cases} \\
 \]
 where ${
@@ -795,12 +801,426 @@ where ${
   \esem{\expr}(\st) = (\semsucc, \heap', \val)
 }$ \\
 
+\subparagraph{Binary Expression with Special Subexpression Evaluation}
 \[
   \esem{
-    \todo
+    \ebinary{\bopeq}{\eref}{\absent}
+  }(\st)
+  =
+  \todo
+\]
+
+\subparagraph{Binary Expression with Full Evaluation}
+\[
+  \esem{
+    \ebinary{
+      \bopadd
+    }{\expr}{\expr'}
+  }(\st)
+  =
+  \begin{cases}
+
+    \num +_\num \num'
+    & \text{if} \; \val = \num \land \val' = \num'
+    \\
+
+    \mval +_\mval \mval'
+    & \text{if} \; \val = \mval \land \val' = \mval'
+    \\
+
+    \infval{+}
+    & \text{if} \;
+    \val = \mval \land \val' = \infval{+} \lor
+    \val = \infval{+} \land \val' = \mval \lor
+    \val = \infval{+} \land \val' = \infval{+}
+    \\
+
+    \infval{-}
+    & \text{if} \;
+    \val = \mval \land \val' = \infval{-} \lor
+    \val = \infval{-} \land \val' = \mval \lor
+    \val = \infval{-} \land \val' = \infval{-}
+    \\
+
+    \bigint +_\bigint \bigint'
+    & \text{if} \; \val = \bigint \land \val' = \bigint'
+    \\
+
+  \end{cases}
+\]
+where ${
+  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+}$
+
+\[
+  \esem{
+    \ebinary{
+      \bopsub
+    }{\expr}{\expr'}
+  }(\st)
+  =
+  \begin{cases}
+
+    \num -_\num \num'
+    & \text{if} \; \val = \num \land \val' = \num'
+    \\
+
+    \mval -_\mval \mval'
+    & \text{if} \; \val = \mval \land \val' = \mval'
+    \\
+
+    \infval{+}
+    & \text{if} \;
+    \val = \mval \land \val' = \infval{-} \lor
+    \val = \infval{+} \land \val' = \mval \lor
+    \val = \infval{+} \land \val' = \infval{-}
+    \\
+
+    \infval{-}
+    & \text{if} \;
+    \val = \mval \land \val' = \infval{+} \lor
+    \val = \infval{-} \land \val' = \mval \lor
+    \val = \infval{-} \land \val' = \infval{+}
+    \\
+
+    \bigint -_\bigint \bigint'
+    & \text{if} \; \val = \bigint \land \val' = \bigint'
+    \\
+
+  \end{cases}
+\]
+where ${
+  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+}$
+
+
+\[
+  \esem{
+    \ebinary{
+      \bopmul
+    }{\expr}{\expr'}
+  }(\st)
+  =
+  \begin{cases}
+
+    \num *_\num \num'
+    & \text{if} \; \val = \num \land \val' = \num'
+    \\
+
+    \mval *_\mval \mval'
+    & \text{if} \; \val = \mval \land \val' = \mval'
+    \\
+
+    \infval{+}
+    & \text{if} \;
+    \val = \mval \land \mval > 0_\mval \land \val' = \infval{+} \lor
+    \val = \infval{+} \land \val' = \mval \land \mval > 0_\mval \lor
+    \val = \mval \land \mval < 0_\mval \land \val' = \infval{-} \lor
+    \\ & \val = \infval{-} \land \val' = \mval \land \mval < 0_\mval \lor
+    \val = \infval{+} \land \val' = \infval{+} \lor
+    \val = \infval{-} \land \val' = \infval{-}
+    \\
+
+    \infval{-}
+    & \text{if} \;
+    \val = \mval \land \mval > 0_\mval \land \val' = \infval{-} \lor
+    \val = \infval{-} \land \val' = \mval \land \mval > 0_\mval \lor
+    \val = \mval \land \mval < 0_\mval \land \val' = \infval{+} \lor
+    \\ & \val = \infval{+} \land \val' = \mval \land \mval < 0_\mval \lor
+    \val = \infval{-} \land \val' = \infval{+} \lor
+    \val = \infval{+} \land \val' = \infval{-}
+    \\
+
+    \bigint *_\bigint \bigint'
+    & \text{if} \; \val = \bigint \land \val' = \bigint'
+    \\
+
+  \end{cases}
+\]
+where ${
+  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+}$
+
+\[
+  \esem{
+    \ebinary{
+      \boplt
+    }{\expr}{\expr'}
+  }(\st)
+  =
+  \begin{cases}
+
+    \true
+    & \text{if} \; \val = \num \land \val' = \num' \land \num = \ir{-0.} \land \num' = \ir{+0.}
+    \\
+
+    \num <_\num \num'
+    & \text{if} \; \val = \num \land \val' = \num' \land (\num \neq \ir{-0.} \lor \num' \neq \ir{+0.})
+    \\
+
+    \mval <_\mval \mval'
+    & \text{if} \; \val = \mval \land \val' = \mval'
+    \\
+
+    \false
+    & \text{if} \;
+    \val = \mval \land \val' = \infval{-} \lor
+    \val = \infval{+} \land \val' = \mval \lor
+    \val = \infval{+} \land \val' = \infval{-}
+    \\
+
+    \true
+    & \text{if} \;
+    \val = \mval \land \val' = \infval{+} \lor
+    \val = \infval{-} \land \val' = \mval \lor
+    \val = \infval{-} \land \val' = \infval{+}
+    \\
+
+    \bigint <_\bigint \bigint'
+    & \text{if} \; \val = \bigint \land \val' = \bigint'
+    \\
+
+  \end{cases}
+\]
+where ${
+  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+}$
+
+\[
+  \esem{
+    \ebinary{
+      \bopdiv
+    }{\expr}{\expr'}
+  }(\st)
+  =
+  \begin{cases}
+
+    \num /_\num \num'
+    & \text{if} \; \val = \num \land \val' = \num'
+    \\
+
+    \mval /_\mval \mval'
+    & \text{if} \; \val = \mval \land \val' = \mval'
+    \\
+
+    \bigint /_\bigint \bigint'
+    & \text{if} \; \val = \bigint \land \val' = \bigint'
+    \\
+
+  \end{cases}
+\]
+where ${
+  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+}$
+
+\[
+  \esem{
+    \ebinary{
+      \bopmod
+    }{\expr}{\expr'}
+  }(\st)
+  =
+  \begin{cases}
+
+    \num \; \ir{mod}_\num \; \num'
+    & \text{if} \; \val = \num \land \val' = \num'
+    \\
+
+    \mval \; \ir{mod}_\mval \; \mval'
+    & \text{if} \; \val = \mval \land \val' = \mval'
+    \\
+
+    \bigint \; \ir{mod}_\bigint \; \bigint'
+    & \text{if} \; \val = \bigint \land \val' = \bigint'
+    \\
+
+  \end{cases}
+\]
+where ${
+  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+}$ \\
+Note that result of \ir{mod} might be negative.
+
+\[
+  \esem{
+    \ebinary{
+      \bopumod
+    }{\expr}{\expr'}
+  }(\st)
+  =
+  \begin{cases}
+
+    \num \; \ir{umod}_\num \; \num'
+    & \text{if} \; \val = \num \land \val' = \num'
+    \\
+
+    \mval \; \ir{umod}_\mval \; \mval'
+    & \text{if} \; \val = \mval \land \val' = \mval'
+    \\
+
+    \bigint \; \ir{umod}_\bigint \; \bigint'
+    & \text{if} \; \val = \bigint \land \val' = \bigint'
+    \\
+
+  \end{cases}
+\]
+where ${
+  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+}$ \\
+Note that result of \ir{umod} is always zero or positive.
+
+\[
+  \esem{
+    \ebinary{
+      \boppow
+    }{\expr}{\expr'}
+  }(\st)
+  =
+  \begin{cases}
+
+    \num^{\num'}
+    & \text{if} \; \val = \num \land \val' = \num'
+    \\
+
+    \mval''
+    & \text{if} \; \val = \mval \land \val' = \mval' \land \mval'' \approx \mval^{\mval'}
+    \\
+
+    \bigint''
+    & \text{if} \; \val = \bigint \land \val' = \bigint' \land \bigint'' \approx \bigint^{\bigint'}
+    \\
+
+  \end{cases}
+\]
+where ${
+  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+}$ \\
+Note that ${\boppow}$ does not preserve the strictness of the ${\mvalset}$ and ${\bigintset}$, and may not be defined for some (very large) ${\mval}$ and ${\bigint}$.
+
+\[
+  \esem{
+    \ebinary{
+      \bopeq
+    }{\expr}{\expr'}
   }(\st)
   = \todo
 \]
+where ${
+  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+}$
+
+\[
+  \esem{
+    \ebinary{
+      \bopequal
+    }{\expr}{\expr'}
+  }(\st)
+  = \todo
+\]
+where ${
+  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+}$
+
+\[
+  \esem{
+    \ebinary{
+      \bopxor
+    }{\expr}{\expr'}
+  }(\st)
+  = \todo
+\]
+where ${
+  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+}$
+
+\[
+  \esem{
+    \ebinary{
+      \bopband
+    }{\expr}{\expr'}
+  }(\st)
+  = \todo
+\]
+where ${
+  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+}$
+
+\[
+  \esem{
+    \ebinary{
+      \bopbor
+    }{\expr}{\expr'}
+  }(\st)
+  = \todo
+\]
+where ${
+  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+}$
+
+\[
+  \esem{
+    \ebinary{
+      \bopbxor
+    }{\expr}{\expr'}
+  }(\st)
+  = \todo
+\]
+where ${
+  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+}$
+
+\[
+  \esem{
+    \ebinary{
+      \boplshift
+    }{\expr}{\expr'}
+  }(\st)
+  = \todo
+\]
+where ${
+  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+}$
+
+\[
+  \esem{
+    \ebinary{
+      \bopurshift
+    }{\expr}{\expr'}
+  }(\st)
+  = \todo
+\]
+where ${
+  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+}$
+
+\[
+  \esem{
+    \ebinary{
+      \bopsrshift
+    }{\expr}{\expr'}
+  }(\st)
+  = \todo
+\]
+where ${
+  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+}$
 
 \paragraph{Variadic Expression}
 \[
@@ -828,10 +1248,9 @@ where ${
   \end{cases}
 \]
 where ${
-  \st = (\ctxt, \callctxts, \genv, \heap) \text{, }
-  \esem{\expr}((\ctxt, \callctxts, \genv, \heap)) = (\semsucc, \heap', \val) \text{, }
-  \esem{\expr'}((\ctxt, \callctxts, \genv, \heap')) = (\semsucc, \heap'', \val') \text{ and }
-  \esem{\expr''}((\ctxt, \callctxts, \genv, \heap'')) = (\semsucc, \heap''', \val'')
+  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{, }
+  \esem{\expr'}(\stwith{\heap'}) = (\semsucc, \heap'', \val') \text{ and }
+  \esem{\expr''}(\stwith{\heap''}) = (\semsucc, \heap''', \val'')
 }$
 
 \paragraph{Mathematical Expression}
