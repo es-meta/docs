@@ -210,7 +210,7 @@
 where ${
   \st = (\ctxt, \callctxts, \genv, \heap)
 }$ and ${
-  \esem{\expr}(\st) = (\heap', \val)
+  \esem{\expr}(\st) = (\semsucc, \heap', \val)
 }$
 
 \paragraph{Let-Binding Instruction}
@@ -225,7 +225,7 @@ where ${
 where ${
   \st = (\ctxt, \callctxts, \genv, \heap)
 }$ and ${
-  \esem{\expr}(\st) = (\heap', \val)
+  \esem{\expr}(\st) = (\semsucc, \heap', \val)
 }$. \\
 Note that Let-Binding only allows ${\ident}$ (not ${\var}$) for left-hand side.
 
@@ -239,13 +239,11 @@ Note that Let-Binding only allows ${\ident}$ (not ${\var}$) for left-hand side.
   }
 \]
 where ${
-  \st = (\ctxt, \callctxts, \genv, \heap)
+  \rsem{\refer}(\st) = (\semsucc, \heap', \refval)
 }$ , ${
-  \rsem{\refer}(\st) = (\heap', \refval)
-}$ , ${
-  \esem{\expr}((\ctxt, \callctxts, \genv, \heap')) = (\heap'', \val)
+  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val)
 }$ and ${
-  \aux{update}((\ctxt, \callctxts, \genv, \heap''), \refval, \val) = (\ctxt', \callctxts, \genv', \heap'')
+  \aux{update}(\stwith{\heap''}, \refval, \val) = (\ctxt', \callctxts, \genv', \heap'')
 }$
 
 \paragraph{Delete Instruction}
@@ -258,7 +256,7 @@ where ${
 where ${
   \st = (\ctxt, \callctxts, \genv, \heap)
 }$ , ${
-  \rsem{\refer}(\st) = (\heap', \addr \ir{\[} \pval \ir{\]})
+  \rsem{\refer}(\st) = (\semsucc, \heap', \addr \ir{\[} \pval \ir{\]})
 }$ and ${
   \heap'(\addr) = \mapobj
 }$
@@ -274,16 +272,19 @@ where ${
         \expr % to
       }
   }(\st)
-  = (\nextOf(\ctxt''), \callctxts'', \genv'', \heap''[\addr \mapsto \aux{append}(\addr, \pval)])
+  = (\nextOf(\ctxt), \callctxts, \genv, \heap[\addr \mapsto \aux{append}(\addr, \pval)])
 \]
 where ${
-  \esem{\expr}(\st) = (\st', \addr)
+  \st = (\ctxt, \callctxts, \genv, \heap)
+}$ , ${
+  \esem{\expr}(\st) = (\semsucc, \heap', \addr)
 }$ , ${
   % NOTE : should notate unchecked abrupt explicitly?
-  \esem{\expr'}(\st') = ((\ctxt'', \callctxts'', \genv'', \heap''), \pval)
+  \esem{\expr'}(\stwith{\heap'}) = (\semsucc, \heap'', \pval)
 }$ and ${
   \heap''(\addr) = \lstobj
 }$
+
 \[
   \isem{
     \ipush{
@@ -294,13 +295,15 @@ where ${
         \expr' % from
       }
   }(\st)
-  = (\nextOf(\ctxt''), \callctxts'', \genv'', \heap''[\addr \mapsto \aux{prepend}(\addr, \pval)])
+  = (\nextOf(\ctxt), \callctxts, \genv, \heap''[\addr \mapsto \aux{prepend}(\addr, \pval)])
 \]
 where ${
-  \esem{\expr}(\st) = (\st', \addr)
+  \st = (\ctxt, \callctxts, \genv, \heap)
+}$ , ${
+  \esem{\expr}(\st) = (\semsucc, \heap', \addr)
 }$ , ${
   % NOTE : should notate unchecked abrupt explicitly?
-  \esem{\expr'}(\st') = ((\ctxt'', \callctxts'', \genv'', \heap''), \pval)
+  \esem{\expr'}(\stwith{\heap'}) = (\semsucc, \heap'', \pval)
 }$ and ${
   \heap''(\addr) = \lstobj
 }$
@@ -313,10 +316,10 @@ where ${
   = (\nextOf(\ctxt''), \callctxts'', \genv'', \heap''[\addr \aux{remove}(\addr, \pval)])
 \]
 where ${
-  \esem{\expr}(\st) = (\st', \addr)
+  \esem{\expr}(\st) = (\semsucc, \heap', \addr)
 }$ , ${
   % NOTE : should notate unchecked abrupt explicitly?
-  \esem{\expr'}(\st') = ((\ctxt'', \callctxts'', \genv'', \heap''), \pval)
+  \esem{\expr'}(\stwith{\heap'}) = (\semsucc, \heap'', \pval)
 }$ and ${
   \heap''(\addr) = \lstobj
 }$
@@ -330,27 +333,28 @@ where ${
   \begin{array}{llll}
     \begin{cases}
 
-      (\ctxt'', \callctxts'', \genv''[RESULT \mapsto \val'], \heap'') & \text{if} \; \callctxts'' = \epsilon \\
+      \with{\st''}{\genv''[RESULT \mapsto \val']}
+      & \text{if} \; \callctxts'' = \epsilon \\
 
-      (\nextOf((\func''', \env'''[\idx \mapsto \val'], \lab''')), \callctxts''', \genv'', \heap'') & \text{otherwise} \; \text{where} \;
+      \with{\st''}{\nextOf((\func''', \env'''[\idx \mapsto \val'], \lab''')), \callctxts'''}
+      & \text{otherwise} \; \text{where} \;
         % NOTE : Can we use :: as operator here?
-        \callctxts'' = (\tvar{\idx}, \ctxt''') :: \callctxts''' \; \text{and} \;
-        \ctxt''' = (\func''', \env''', \lab''')
+        \callctxts'' = (\tvar{\idx}, (\func''', \env''', \lab''')) :: \callctxts''' \; \text{and} \;
 
     \end{cases}
   \end{array}
 \]
 where ${
-  \esem{\expr}(\st) = (\heap', \val)
+  \esem{\expr}(\st) = (\semsucc, \heap', \val)
 }$ , ${
-  \st' := (\ctxt, \callctxts, \genv, \heap')
-}$ and ${
   % setReturn
   % (1) set `Typemap' (to track its constructor) : 
   % (2) implicit conversion to completion, if needed -- -여기부터
   % (3) set ExitCursor
   % TODO : check next line..
-  \aux{setReturn}(\st', \val) = ((\ctxt'', \callctxts'', \genv'', \heap''), \val')
+  \aux{setReturn}(\stwith{\heap'}, \val) = (\st'', \val')
+}$ and ${
+  \st'' = (\ctxt'', \callctxts'', \genv'', \heap'')
 }$
 
 \paragraph{Assert Instruction}
@@ -363,7 +367,7 @@ where ${
 where ${
   \st = (\ctxt, \callctxts, \genv, \heap)
 }$ and ${
-  \esem{\expr}(\st) = (\heap', \ir{true})
+  \esem{\expr}(\st) = (\semsucc, \heap', \ir{true})
 }$
 
 \paragraph{Print Instruction}
@@ -376,7 +380,7 @@ where ${
 where ${
   \st = (\ctxt, \callctxts, \genv, \heap)
 }$ and ${
-  \esem{\expr}(\st) = (\heap', \val)
+  \esem{\expr}(\st) = (\semsucc, \heap', \val)
 }$ and $\val$ is printed to \textbf{interpreter}'s console output using $\elink{state}{State}{getString}{45e}$.
 
 \paragraph{No-Operation Instruction}
@@ -431,7 +435,7 @@ where ${
 where ${
   \esem{
     \expr
-  }(\st) = (\heap', \bool)
+  }(\st) = (\semsucc, \heap', \bool)
 }$ and ${
   \st' := (\ctxt, \callctxts, \genv, \heap')
 }$
@@ -454,7 +458,7 @@ where ${
 where ${
   \esem{
     \expr
-  }(\st) = (\heap', \bool)
+  }(\st) = (\semsucc, \heap', \bool)
 }$ and ${
   \st' := (\ctxt, \callctxts, \genv, \heap')
 }$. \\
@@ -481,7 +485,7 @@ Note that $\ident$ indicates where this loop comes from (e.g., while, for each, 
   \end{array}
 \]
 where ${
-  \esem{\expr}(\st) = (\heap', \val)
+  \esem{\expr}(\st) = (\semsucc, \heap', \val)
 }$
 
 \paragraph{Method Call Instruction}
@@ -509,7 +513,7 @@ where ${
 % ------------------------------------------------------------------------------
 
 \[
-  \fbox{$\esem{\expr}: \stset \to (\heapset \times \valset)$}
+  \fbox{$\esem{\expr}: \stset \to (\{ \semsucc, \semfail \} \times \heapset \times \valset)$}
 \]
 
 \paragraph{Completion Expression}
@@ -519,15 +523,14 @@ where ${
   }(\st)
   =
   \begin{cases}
-    (\heap''', (\enumval, \pval, \str)) & \text{if} \; \val = \enumval \land \val' = \str \\
-    (\heap''', (\enumval, \pval, \enum{empty})) & \text{if} \; \val = \enumval \land \val' = \enum{empty} \\
+    (\semsucc, \heap''', (\enumval, \pval, \str)) & \text{if} \; \val = \enumval \land \val' = \str \\
+    (\semsucc, \heap''', (\enumval, \pval, \enum{empty})) & \text{if} \; \val = \enumval \land \val' = \enum{empty} \\
   \end{cases}
 \]
 where ${
-  \st = (\ctxt, \callctxts, \genv, \heap) \text{, }
-  \esem{\expr}((\ctxt, \callctxts, \genv, \heap)) = (\heap', \val) \text{, }
-  \esem{\expr}((\ctxt, \callctxts, \genv, \heap')) = (\heap'', \val') \text{ and }
-  \esem{\expr}((\ctxt, \callctxts, \genv, \heap'')) = (\heap''', \pval)
+  \esem{\expr}(\stwith{\heap}) = (\semsucc, \heap', \val) \text{, }
+  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val') \text{ and }
+  \esem{\expr}(\stwith{\heap''}) = (\semsucc, \heap''', \pval)
 }$
 
 \paragraph{IsCompletion Expression}
@@ -537,12 +540,12 @@ where ${
   }(\st)
   =
   \begin{cases}
-    (\heap', \true) & \text{if} \; \val = \compval \\
-    (\heap', \false) & \text{otherwise}
+    (\semsucc, \heap', \true) & \text{if} \; \val = \compval \\
+    (\semsucc, \heap', \false) & \text{otherwise}
   \end{cases}
 \]
 where ${
-  \esem{\expr}(\st) = (\heap', \val)
+  \esem{\expr}(\st) = (\semsucc, \heap', \val)
 }$
 
 \paragraph{ReturnIfAbrupt Expression}
@@ -568,28 +571,28 @@ where ${
   \esem{
     \epop{<}{\expr}
   }(\st)
-  = (\ctxt, \callctxts, \genv, \heap'[\addr \mapsto \aux{pop}_\aux{front}(\lstobj)])
+  = (\semsucc, \stwith{\heap'[\addr \mapsto \val]},  \val)
 \]
 where ${
-  \st = (\ctxt, \callctxts, \genv, \heap)
-}$ , ${
-  \esem{\expr}(\st) = (\heap', \addr)
+  \esem{\expr}(\st) = (\semsucc, \heap', \addr)
 }$ , ${
   \heap'(\addr) = \lstobj
+}$ and ${
+  \val := \aux{popfront}(\lstobj)
 }$
 
 \[
   \esem{
     \epop{>}{\expr}
   }(\st)
-  = (\ctxt, \callctxts, \genv, \heap'[\addr \mapsto \aux{pop}_\aux{back}(\lstobj)])
+  = (\semsucc, \stwith{\heap'[\addr \mapsto \val]},  \val)
 \]
 where ${
-  \st = (\ctxt, \callctxts, \genv, \heap)
-}$ , ${
-  \esem{\expr}(\st) = (\heap', \addr)
+  \esem{\expr}(\st) = (\semsucc, \heap', \addr)
 }$ , ${
   \heap'(\addr) = \lstobj
+}$ and ${
+  \val := \aux{popback}(\lstobj)
 }$
 
 \paragraph{Parse Expression}
@@ -653,10 +656,10 @@ where ${
   \esem{
     \eref
   }(\st)
-  = \val
+  = (\semsucc, \heap', \val)
 \]
 where ${
-  \rsem{\refer}(\st) = (\heap', \refval)
+  \rsem{\refer}(\st) = (\semsucc, \heap', \refval)
 }$ and ${
   \aux{lookup}(\st, \refval) = \val
 }$
@@ -669,11 +672,11 @@ where ${
     }{\expr}
   }(\st)
   = {
-    (\heap', \val')
+    (\semsucc, \heap', \val')
   } \\
 \]
 where ${
-  \esem{\expr}(\st) = (\heap', \val)
+  \esem{\expr}(\st) = (\semsucc, \heap', \val)
 }$, ${
   \aux{Unary}(\uop, \val) = \val'
 }$ and ${\aux{Unary}}$ is defined as following.
@@ -724,20 +727,20 @@ where ${
   =
   \begin{cases}
 
-    (\heap''', \mval') & \text{if} \; (\val, \val', \val'') = (\mval, \mval', \mval'') \land \mval < \mval' \\
-    (\heap''', \mval'') & \text{if} \; (\val, \val', \val'') = (\mval, \mval', \mval'') \land \mval > \mval'' \\
-    (\heap''', \mval) & \text{if} \; (\val, \val', \val'') = (\mval, \mval', \mval'') \land \mval' \le \mval \le \mval'' \\
+    (\semsucc, \heap''', \mval') & \text{if} \; (\val, \val', \val'') = (\mval, \mval', \mval'') \land \mval < \mval' \\
+    (\semsucc, \heap''', \mval'') & \text{if} \; (\val, \val', \val'') = (\mval, \mval', \mval'') \land \mval > \mval'' \\
+    (\semsucc, \heap''', \mval) & \text{if} \; (\val, \val', \val'') = (\mval, \mval', \mval'') \land \mval' \le \mval \le \mval'' \\
 
-    (\heap''', \mval'') & \text{if} \; (\val, \val', \val'') = (\infval{+}, \mval', \mval'') \\
-    (\heap''', \mval') & \text{if} \; (\val, \val', \val'') = (\infval{-}, \mval', \mval'') \\
+    (\semsucc, \heap''', \mval'') & \text{if} \; (\val, \val', \val'') = (\infval{+}, \mval', \mval'') \\
+    (\semsucc, \heap''', \mval') & \text{if} \; (\val, \val', \val'') = (\infval{-}, \mval', \mval'') \\
     
   \end{cases}
 \]
 where ${
   \st = (\ctxt, \callctxts, \genv, \heap) \text{, }
-  \esem{\expr}((\ctxt, \callctxts, \genv, \heap)) = (\heap', \val) \text{, }
-  \esem{\expr'}((\ctxt, \callctxts, \genv, \heap')) = (\heap'', \val') \text{ and }
-  \esem{\expr''}((\ctxt, \callctxts, \genv, \heap'')) = (\heap''', \val'')
+  \esem{\expr}((\ctxt, \callctxts, \genv, \heap)) = (\semsucc, \heap', \val) \text{, }
+  \esem{\expr'}((\ctxt, \callctxts, \genv, \heap')) = (\semsucc, \heap'', \val') \text{ and }
+  \esem{\expr''}((\ctxt, \callctxts, \genv, \heap'')) = (\semsucc, \heap''', \val'')
 }$
 
 \paragraph{Mathematical Expression}
@@ -823,7 +826,7 @@ where ${
   = \st'
 \]
 where ${
-  \esem{\expr}(\st) = (\heap', \val)
+  \esem{\expr}(\st) = (\semsucc, \heap', \val)
 }$ and ${
   \st' := (\ctxt, \callctxts, \genv, \heap')
 }$.
@@ -850,7 +853,7 @@ Note that interpreter will print `.toString()' of $\val$ when debug expression i
   \esem{
     \ecopy{\expr}
   }(\st)
-  = (\ctxt, \callctxt, \genv, \heap'[\addr' \mapsto \obj])
+  = (\semsucc, \stwith{\heap'[\addr' \mapsto \obj]}, \addr')
 \]
 where ${
   \esem{\expr}(\st) = (\heap', \addr)
@@ -865,7 +868,7 @@ where ${
   \esem{
     \emath
   }(\st)
-  = (\heap, \mval)
+  = (\semsucc, \heap, \mval)
 \]
 where ${
   \st = (\_, \_, \_, \heap)
@@ -875,7 +878,7 @@ where ${
   \esem{
     \einfinity{+}
   }(\st)
-  = (\heap, \ir{+INF})
+  = (\semsucc, \heap, \ir{+INF})
 \]
 where ${
   \st = (\_, \_, \_, \heap)
@@ -885,7 +888,7 @@ where ${
   \esem{
     \einfinity{-}
   }(\st)
-  = (\heap, \ir{-INF})
+  = (\semsucc, \heap, \ir{-INF})
 \]
 where ${
   \st = (\_, \_, \_, \heap)
@@ -895,7 +898,7 @@ where ${
   \esem{
     \enumber
   }(\st)
-  = (\heap, \num)
+  = (\semsucc, \heap, \num)
 \]
 where ${
   \st = (\_, \_, \_, \heap)
@@ -905,7 +908,7 @@ where ${
   \esem{
     \ebigint
   }(\st)
-  = (\heap, \bigint)
+  = (\semsucc, \heap, \bigint)
 \]
 where ${
   \st = (\_, \_, \_, \heap)
@@ -915,7 +918,7 @@ where ${
   \esem{
     \estr
   }(\st)
-  = (\heap, \str)
+  = (\semsucc, \heap, \str)
 \]
 where ${
   \st = (\_, \_, \_, \heap)
@@ -925,7 +928,7 @@ where ${
   \esem{
     \ebool
   }(\st)
-  = (\heap, \bool)
+  = (\semsucc, \heap, \bool)
 \]
 where ${
   \st = (\_, \_, \_, \heap)
@@ -935,7 +938,7 @@ where ${
   \esem{
     \eundef
   }(\st)
-  = (\heap, \undefval)
+  = (\semsucc, \heap, \undefval)
 \]
 where ${
   \st = (\_, \_, \_, \heap)
@@ -945,7 +948,7 @@ where ${
   \esem{
     \enull
   }(\st)
-  = (\heap, \nullval)
+  = (\semsucc, \heap, \nullval)
 \]
 where ${
   \st = (\_, \_, \_, \heap)
@@ -955,7 +958,7 @@ where ${
   \esem{
     \eabsent
   }(\st)
-  = (\heap, \absent)
+  = (\semsucc, \heap, \absent)
 \]
 where ${
   \st = (\_, \_, \_, \heap)
@@ -966,7 +969,7 @@ where ${
     \eenum{\str}
   }(\st)
   % Can't use \enum in next line due to \ir{.}
-  = (\heap, \eenum{\str})
+  = (\semsucc, \heap, \eenum{\str})
 \]
 where ${
   \st = (\_, \_, \_, \heap)
@@ -976,7 +979,7 @@ where ${
   \esem{
     \ecodeunit{\idx}
   }(\st)
-  = (\heap, \codeunit)
+  = (\semsucc, \heap, \codeunit)
 \]
 where ${
   \st = (\_, \_, \_, \heap)
@@ -988,7 +991,7 @@ where ${
 % ------------------------------------------------------------------------------
 
 \[
-  \fbox{$\rsem{\refer}: \stset \to (\heapset \times \refvalset)$}
+  \fbox{$\rsem{\refer}: \stset \to (\{ \semsucc, \semfail \} \times \heapset \times \refvalset)$}
 \]
 
 \paragraph{Id Reference}
@@ -996,7 +999,7 @@ where ${
   \rsem{
     \var
   }(\st)
-  = (\heap ,\var)
+  = (\semsucc, \heap ,\var)
 \]
 where ${
   \st = (\_, \_, \_, \heap)
@@ -1009,15 +1012,15 @@ where ${
     \refer \ir{[} \expr \ir{]}
   }(\st)
   =
-  (\heap'', \refval[\pval])
+  (\semsucc, \heap'', \refval[\pval])
 \]
 where ${
   \st = (\ctxt, \callctxts, \genv, \heap)
 }$ , \; ${
-  \rsem{\refer}(\st) = (\heap', \refval)
+  \rsem{\refer}(\st) = (\semsucc, \heap', \refval)
 }$ and ${
   % NOTE : ESMeta use `toPureValue` to assert its type. Should this behaviour be more explicit?
-  \esem{\expr}((\ctxt, \callctxts, \genv, \heap')) = (\heap'', \pval)
+  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \pval)
 }$
 
 % ------------------------------------------------------------------------------
@@ -1041,7 +1044,7 @@ where ${
         \undefval & \text{if} \; \var = \gvar{x} \land \genv(\gvar{x}) = \absent \land \aux{IsBuiltin}(\func) \\
         \undefval & \text{if} \; \env(\var) = \absent \land \aux{IsBuiltin}(\func) \\
         \genv(\gvar{x}) & \text{if} \; \var = \gvar{x} \\
-        \env(\var) & \text{otherwise} \\
+        \env(\var) & \text{otherwise}
       \end{cases}
     } \\
     && \text{where} \; {
