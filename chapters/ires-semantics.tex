@@ -1453,10 +1453,176 @@ where ${
 \paragraph{Convert Expression}
 \[
   \esem{
-    \todo
+    \econverted{
+      \coptoapproxnumber
+    }{\expr}
   }(\st)
-  = \todo
+  =
+  \begin{cases}
+    (\semsucc, \heap', \num)
+    & \text{where} \;
+    \num \approx \mval \\
+  \end{cases}
 \]
+where ${
+  \esem{\expr}(\st) = (\semsucc, \heap', \mval)
+}$
+
+\[
+  \esem{
+    \econverted{
+      \coptonumber
+    }{\expr}
+  }(\st)
+  =
+  \begin{cases}
+
+    (\semsucc, \heap', \num)
+    & \text{if} \;
+    \val = \num \\
+
+    (\semsucc, \heap', \num_{+\infty})
+    & \text{if} \;
+    \val = \infval{+} \\
+
+    (\semsucc, \heap', \num_{-\infty})
+    & \text{if} \;
+    \val = \infval{-} \\
+
+    (\semsucc, \heap', \num)
+    & \text{if} \;
+    \val = \mval
+    \; \text{where} \;
+    \num \approx \mval \\
+
+    (\semsucc, \heap', \num)
+    & \text{if} \;
+    \val = \str
+    \; \text{where} \;
+    \num = \todo(\str) \\
+
+  \end{cases}
+\]
+where ${
+  \esem{\expr}(\st) = (\semsucc, \heap', \val)
+}$ \\
+Note that ${\bigint}$ is not directly convertable to ${\num}$. It needs to be converted to ${\mval}$ first.
+
+\[
+  \esem{
+    \econverted{
+      \coptobigint
+    }{\expr}
+  }(\st)
+  =
+  \begin{cases}
+
+    (\semsucc, \heap', \bigint)
+    & \text{if} \;
+    \val = \bigint \\
+
+    (\semsucc, \heap', \bigint)
+    & \text{if} \;
+    \val = \num
+    \; \text{where} \;
+    \bigint \approx \num \\
+
+    (\semsucc, \heap', \bigint)
+    & \text{if} \;
+    \val = \mval
+    \; \text{where} \;
+    \bigint \approx \mval \\
+
+    (\semsucc, \heap', \bigint)
+    & \text{if} \;
+    \val = \str
+    \; \text{where} \;
+    \bigint = \todo(\str) \\
+
+  \end{cases}
+\]
+where ${
+  \esem{\expr}(\st) = (\semsucc, \heap', \val)
+}$
+
+\[
+  \esem{
+    \econverted{
+      \coptomath
+    }{\expr}
+  }(\st)
+  =
+  \begin{cases}
+
+    (\semsucc, \heap', \mval)
+    & \text{if} \;
+    \val = \mval \\
+
+    (\semsucc, \heap', \mval)
+    & \text{if} \;
+    \val = \codeunit
+    \; \text{where} \;
+    \mval = \text{code point of } \codeunit \\
+
+    (\semsucc, \heap', \mval)
+    & \text{if} \;
+    \val = \bigint
+    \; \text{where} \;
+    \mval \approx \bigint \\
+
+    (\semsucc, \heap', \mval)
+    & \text{if} \;
+    \val = \num
+    \; \text{where} \;
+    \mval \approx \num \\
+
+  \end{cases}
+\]
+where ${
+  \esem{\expr}(\st) = (\semsucc, \heap', \val)
+}$ \\
+Note that ${\bigint}$ can be converted to an exact same ${\mval}$ if it is in range of IEEE binary128 numbers. More details are on \href{https://www.scala-lang.org/api/current/scala/math/BigDecimal.html}{Scala offical docs}
+
+\[
+  \esem{
+    \econverted{
+      \coptostr[[\expr']^?]
+    }{\expr}
+  }(\st)
+  =
+  \begin{cases}
+
+    (\semsucc, \heap', \str)
+    & \text{if} \;
+    \val = \str \\
+
+    (\semsucc, \heap'', \str)
+    & \text{if} \;
+    \expr' \; \text{is present}
+    \land \\ & \esem{\expr}(\stwith(\heap')) = (\semsucc, \heap'', \val')
+    \land \\ & (\val' = \mval \lor \val' = \bigint)
+    \land \\ & \val' \; \text{is in range of impl. defined 32-bit integer}
+    \\ & \text{where} \;
+    \val'' = \todo(\val') \;
+    \text{and} \; \str \text{ is base-}\val'' \; \text{representation of} \; \val' \\
+
+    (\semsucc, \heap'', \str)
+    & \text{if} \;
+    \expr' \; \text{is not present}
+    \\ & \text{where} \;
+    \str \; \text{is decimal representation of} \; \val' \\
+
+    (\semsucc, \heap', \mval)
+    & \text{if} \;
+    \val = \bigint
+    \; \text{where} \;
+    \mval \approx \bigint \\
+
+  \end{cases}
+\]
+where ${
+  \esem{\expr}(\st) = (\semsucc, \heap', \val)
+}$ \\
 
 \paragraph{TypeOf Expression}
 \[
