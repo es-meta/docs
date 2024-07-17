@@ -14,6 +14,7 @@
 \usepackage{stmaryrd}
 \usepackage{subcaption}
 \usepackage{xcolor}
+\usepackage{hyperref}
 
 % colors
 \definecolor{dkgreen}{rgb}{0,0.5,0}
@@ -147,7 +148,8 @@
 \newcommand{\iracc}[2]{{#1} \ir{.} {#2}}
 
 \newcommand{\domOf}[1]{\text{dom}(#1)}
-\newcommand{\aux}[1]{\mathtt{#1}}
+\newcommand{\aux}[2][]{\hyperlink{aux-#2-#1}{\mathtt{#2}}}
+\newcommand{\auxdef}[3][]{\hypertarget{aux-#2-#1}{#3}}
 
 % Programs and Functions
 \newcommand{\prog}{P}
@@ -337,6 +339,9 @@
 \newcommand{\heap}{h}
 \newcommand{\heapset}{\mathbb{H}}
 
+\newcommand{\with}[2]{#1[#2]}
+\newcommand{\stwith}[1]{\with{\st}{#1}}
+
 % Objects
 \newcommand{\obj}{o}
 \newcommand{\objset}{\mathbb{O}}
@@ -419,6 +424,9 @@
 \newcommand{\isem}[1]{\sem{#1}_{\inst}}
 \newcommand{\esem}[1]{\sem{#1}_{\expr}}
 \newcommand{\rsem}[1]{\sem{#1}_{\refer}}
+
+\newcommand{\semsucc}{\top}
+\newcommand{\semfail}{\bot}
 
 % ------------------------------------------------------------------------------
 % Scala Code
