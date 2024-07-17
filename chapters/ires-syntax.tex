@@ -242,7 +242,7 @@
       } & \clink{ir}{ETrim} \\
       %
       &&&& \mid & {
-        \refer
+        \eref
       } & \clink{ir}{ERef} \\
       %
       &&&& \mid & {
@@ -311,7 +311,7 @@
       } & \clink{ir}{LiteralExpr} \\
 
       \text{AST Expressions}
-      &&& \astexpr & \mid & {
+      &&& \astexpr & ::= & {
         \esyntactic{\ident}{\expr}
       } & \clink{ir}{ESyntactic} \\
       %
@@ -321,9 +321,16 @@
         \elexical{\ident}{\expr}
         \refer
       } & \clink{ir}{ELexical} \\
+
+      \text{Reference Expression}
+      &&& \eref & ::= & {
+        \refer
+      } & \clink{ir}{Reference} \\
+      %
+      (\clink{ir}{ERef}) \\
       
       \text{Allocate Expressions}
-      &&& \allocexpr & \mid & {
+      &&& \allocexpr & ::= & {
         \emap{\ident}{ [\pair{\expr}{\expr}]\repsep{,} }
       } & \clink{ir}{EMap} \\
       %

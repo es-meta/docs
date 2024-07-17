@@ -195,7 +195,7 @@
 % ------------------------------------------------------------------------------
 
 \[
-  \fbox{$\isem{\inst}: \stset \to \stset$}
+  \fbox{$\isem{\inst}: \stset \pto \stset$}
 \]
 
 \paragraph{Expression Instruction}
@@ -513,7 +513,7 @@ where ${
 % ------------------------------------------------------------------------------
 
 \[
-  \fbox{$\esem{\expr}: \stset \to (\{ \semsucc, \semfail \} \times \heapset \times \valset)$}
+  \fbox{$\esem{\expr}: \stset \pto (\{ \semsucc, \semfail \} \times \heapset \times \valset)$}
 \]
 
 \paragraph{Completion Expression}
@@ -621,11 +621,13 @@ where ${
 
 \paragraph{Yet Expression}
 \[
-  \esem{
-    \todo
-  }(\st)
-  = \todo
+  \domOf{\esem{
+    \eyet{\str}
+  }}
+  = \emptyset
 \]
+Note that evaluation of yet expression is an immediate fail (of entire interpreter),
+and this is DIFFERENT from cases where result of evaluation is ${(\semfail, \_, \_)}$.
 
 \paragraph{Contains Expression}
 \[
@@ -1501,7 +1503,7 @@ where ${
 % ------------------------------------------------------------------------------
 
 \[
-  \fbox{$\rsem{\refer}: \stset \to (\{ \semsucc, \semfail \} \times \heapset \times \refvalset)$}
+  \fbox{$\rsem{\refer}: \stset \pto (\{ \semsucc, \semfail \} \times \heapset \times \refvalset)$}
 \]
 
 \paragraph{Id Reference}
@@ -1531,7 +1533,8 @@ where ${
 }$ and ${
   % NOTE : ESMeta use `toPureValue` to assert its type. Should this behaviour be more explicit?
   \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \pval)
-}$
+}$ \\
+Note that ${\refer\ir{.}\ident}$ is just a pretty-print for ${\refer\ir{[}\expr\ir{]}}$ when ${\expr = \str = \ident}$. All semantics works same for these two cases.
 
 % ------------------------------------------------------------------------------
 \subsection{Auxiliary Functions}
