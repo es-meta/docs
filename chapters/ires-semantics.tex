@@ -427,8 +427,8 @@ where ${
   \begin{array}{ll}
     \begin{cases}
       % NOTE : \nextOf is already handled in \isem{\inst}
-      \st'' & \text{if} \; \bool \; \text{where} \; \isem{\inst}(\st') = (\st'') \\
-      \st'' & \text{if} \; \neg \bool \; \text{where} \; \isem{\inst'}(\st') = (\st'') \\
+      \st'' & \text{if} \; \bool \; \text{where} \; \isem{\inst}(\stwith{\heap'}) = (\st'') \\
+      \st'' & \text{if} \; \neg \bool \; \text{where} \; \isem{\inst'}(\stwith{\heap'}) = (\st'') \\
     \end{cases}
   \end{array}
 \]
@@ -436,8 +436,6 @@ where ${
   \esem{
     \expr
   }(\st) = (\semsucc, \heap', \bool)
-}$ and ${
-  \st' := (\ctxt, \callctxts, \genv, \heap')
 }$
 
 \paragraph{Loop Instruction}
@@ -450,8 +448,8 @@ where ${
     \begin{cases}
       \isem{
         \iloop{\ident}{\expr}{\inst}
-      }(\st'') & \text{if} \; \bool \; \text{where} \; \isem{\inst}(\st') = \st'' \\
-      (\nextOf(\ctxt''), \callctxts'', \genv'', \heap'') & \text{if} \; \neg \bool \; \text{where} \; \isem{\inst}(\st') = (\ctxt'', \callctxts'', \genv'', \heap'') \\
+      }(\st'') & \text{if} \; \bool \; \text{where} \; \isem{\inst}(\stwith{\heap'}) = \st'' \\
+      (\nextOf(\ctxt''), \callctxts'', \genv'', \heap'') & \text{if} \; \neg \bool \; \text{where} \; \isem{\inst}(\stwith{\heap'}) = (\ctxt'', \callctxts'', \genv'', \heap'') \\
     \end{cases}
   \end{array}
 \]
@@ -459,9 +457,7 @@ where ${
   \esem{
     \expr
   }(\st) = (\semsucc, \heap', \bool)
-}$ and ${
-  \st' := (\ctxt, \callctxts, \genv, \heap')
-}$. \\
+}$ \\
 Note that $\ident$ indicates where this loop comes from (e.g., while, for each, etc.). It does not affect the semantics and is there for debugging purposes.
 
 \paragraph{Call Instruction}
@@ -578,7 +574,7 @@ where ${
 }$ , ${
   \heap'(\addr) = \lstobj
 }$ and ${
-  \val := \aux{popfront}(\lstobj)
+  \aux{popfront}(\lstobj) = \val
 }$
 
 \[
@@ -592,7 +588,7 @@ where ${
 }$ , ${
   \heap'(\addr) = \lstobj
 }$ and ${
-  \val := \aux{popback}(\lstobj)
+  \aux{popback}(\lstobj) = \val
 }$
 
 \paragraph{Parse Expression}
@@ -1335,13 +1331,11 @@ where ${
   \esem{
     \edebug{\expr}
   }(\st)
-  = \st'
+  = \stwith{\heap'}
 \]
 where ${
   \esem{\expr}(\st) = (\semsucc, \heap', \val)
-}$ and ${
-  \st' := (\ctxt, \callctxts, \genv, \heap')
-}$.
+}$ \\
 Note that interpreter will print `.toString()' of $\val$ when debug expression is evaluated.
 
 \paragraph{Syntactic Expression}
