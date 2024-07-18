@@ -5,12 +5,99 @@
 \labsec{ires:semantics}
 % ==============================================================================
 
+In this section, we formally define the semantics of $\ires$ programs.
+
+
+\paragraph{Labels}
+% ------------------------------------------------------------------------------
+First, we introduce labels $\labset$ to represent the control flow of $\ires$
+programs.
+%
+A \I{label} $\lab \in \labset$ is a unique identifier for each instruction
+in a program, and we assume that the following helper functions are defined
+according to the given $\ires$ program:
+%
+\[
+  \begin{array}{lcl}
+    \instOf &:& \labset \to \instset \\
+  \end{array}
+  \qquad
+  \begin{array}{lcl}
+    \nextOf &:& \labset \pto \labset \\
+  \end{array}
+\]
+%
+where $A \pto B$ denotes a partial function from $A$ to $B$.
+%
+The $\instOf$ function maps a label to the corresponding instruction, and
+the $\nextOf$ function maps a label to the next label in the program.
+%
+Note that $\nextOf$ is a partial function because some labels do not have next
+labels (e.g., labels for $\ir{return}$ instructions).
+
+
+\paragraph{State Transition System}
+% ------------------------------------------------------------------------------
+Then, we represent a program semantics as a \I{state transition system}
+$(\stset, \trans)$ where 1)$\stset$ is a set of states and 2) $\trans$ is a
+transition relation between states.
+%
+A \I{state} $\st \in \stset$ represents the current status of the program,
+including the current context, calling contexts, global environment, heap, etc
+(see \refsec{ires:semantics:st}).
+%
+A \I{transition relation} $\trans \subseteq \stset \times \stset$ describes how
+states are transformed to other states by executing each instruction:
+\[
+  \st \trans \st' \iff \isem{\instOf(\lab)}(\st) = \st'
+\]
+where $\isem{-}$ is the semantics of instructions
+(\refsec{ires:semantics:inst}), and $\lab$ is the current label in the state
+$\st$.
+
+\paragraph{Collecting Semantics}
+% ------------------------------------------------------------------------------
+We define the \I{collecting semantics} $\sem{\prog}: \partsof{\stset} \to
+\partsof{\stset}$ of a program $\prog$ as a function that computes the set of
+reachable states from a given set of initial states $S \subseteq \stset$ as
+follows:
+\[
+  \sem{\prog}(S) = \{
+    \st' \in \stset \mid
+    \exists \st \in S \land
+    \st \transrep \st'
+  \}
+\]
+where $\transrep$ denotes the reflexive-transitive closure (zero or more
+repetitions) of $\trans$.
+
+
+In the rest of this section, we define the states $\stset$ in
+\refsec{ires:semantics:st} and define the semantics of instructions,
+expressions, and references in the following form:
+\begin{itemize}
+  \item (\refsec{ires:semantics:inst})
+    $\isem{\inst}: \stset \pto \stset$ for an instruction $\inst \in \instset$
+  \item (\refsec{ires:semantics:expr})
+    $\esem{\expr}: \stset \pto (\heapset \times \valset)$ for an expression
+    $\expr \in \exprset$
+  \item (\refsec{ires:semantics:refer})
+    $\rsem{\refer}: \stset \pto (\heapset \times \refvalset)$ for a reference
+    $\refer \in \referset$
+\end{itemize}
+
+% TODO - IReturnIfAbrupt instead of EReturnIfAbrupt
+
+
+
+
 % ------------------------------------------------------------------------------
 \subsection{States}
 \labsec{ires:semantics:st}
 % ------------------------------------------------------------------------------
 
 \begin{figure}[H]
+  \vspace*{-2em}
   \[
     \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
 
@@ -175,24 +262,19 @@
     \end{array}
   \]
   \caption{States of $\ires$}
+  \vspace*{-2em}
 \end{figure}
+%
 
-\[
-  \begin{array}{lcl}
-    \funcOf &:& \labset \to \funcset \\
-    \exitOf &:& \funcset \to \labset \\
-    \instOf &:& \labset \pto \instset \\
-    \nextOf &:& \labset \pto \labset \\
-  \end{array}
-\]
 
-% instOf - partial because some labels denote exit points of functions
-% nextOf - partial
+
 
 % ------------------------------------------------------------------------------
 \subsection{Semantics of Instructions}
 \labsec{ires:semantics:inst}
 % ------------------------------------------------------------------------------
+
+To explain the semantics of instructions, 
 
 \[
   \fbox{$\isem{\inst}: \stset \pto \stset$}
