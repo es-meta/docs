@@ -20,11 +20,16 @@
 \definecolor{dkgreen}{rgb}{0,0.5,0}
 
 % basic settings
+\renewcommand{\thefootnote}{\arabic{footnote}} % number footnotes
+\newcommand{\B}[1]{\textbf{#1}}
+\newcommand{\I}[1]{\textit{#1}}
 \newcommand{\inred}[1]{{\color{red}{#1}}}
 \newcommand{\inblue}[1]{{\color{blue}{#1}}}
 \renewcommand{\todo}{\inred{TODO}}
-\newcommand{\link}[1]{\text{\inblue{\underline{\url{#1}}}}}
-\newcommand{\hlink}[2]{\text{\inblue{\underline{\href{#1}{#2}}}}}
+\newcommand{\link}[1]{\text{\url{#1}}}
+\newcommand{\hlink}[2]{\text{\href{#1}{#2}}}
+\newcommand{\ecmalink}[1]{\link{https://tc39.es/ecma262/\##1}}
+\newcommand{\ecmahlink}[2]{\hlink{https://tc39.es/ecma262/\##1}{#2}}
 \newcommand{\codelink}[2]
 {\href{https://es-meta.github.io/esmeta/latest/api/esmeta/#1}{\texttt{#2}}}
 \newcommand{\clink}[2]{\codelink{#1/#2.html}{#2}}
@@ -168,6 +173,10 @@
 \newcommand{\progset}{\mathfrak{P}}
 \newcommand{\func}{f}
 \newcommand{\funcset}{\mathcal{F}}
+% TODO : revise stringifier for `=`
+\newcommand{\irfunc}[5]{\ir{def}\;{#1}\;{#2}\ir{(}{#3}\ir{)}\ir{:}{#4}\;\ir{=}\;{#5}}
+\newcommand{\irmaintag}{\ir{@main}}
+\newcommand{\irmainfunc}[5]{\irmaintag\;\irfunc{#1}{#2}{#3}{#4}{#5}}
 \newcommand{\fkind}{k}
 \newcommand{\fkindset}{\mathcal{K}}
 \newcommand{\param}{p}
@@ -511,7 +520,8 @@
   morestring=[b]"""
 }
 
-\newcommand{\code}[1]{\inlinecode{Scala}{#1}}
+\newcommand{\code}[1]{\inlinecode{lang}{#1}}
+\newcommand{\scala}[1]{\inlinecode{Scala}{#1}}
 
 %%% mode: latex
 %%% TeX-master: "main"

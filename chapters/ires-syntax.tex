@@ -4,15 +4,32 @@
 \section{Syntax}
 \labsec{ires:syntax}
 % ==============================================================================
+
+In this chapter, we formally define the syntax of $\ires$, the \B{I}ntermediate
+\B{R}epresentation for \B{E}CMAScript \B{S}pecification.
+%
+For basic notations, we use the following symbols to denote sets of identifiers
+and indices.
+%
 \[
   \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
     \text{Identifiers}
     & \identset & \ni & \ident \\
-
+  \end{array}
+  \qquad
+  \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
     \text{Indices}
     & \idxset & \ni & \idx \\
   \end{array}
 \]
+%
+An \I{identifier} is a string that represents a name of an entity, such as a
+variable, a function, or a property.
+%
+An \I{index} is a non-negative integer.
+%
+We use the notation ${A\repsep{,}}$ to denote a (possibly empty) sequence of
+elements consisting of $A$ separated by commas (e.g., $A_1, A_2, \ldots, A_n$).
 
 % ------------------------------------------------------------------------------
 \subsection{Programs and Functions}
@@ -20,6 +37,7 @@
 % ------------------------------------------------------------------------------
 
 \begin{figure}[H]
+  \vspace*{-2em}
   \[
     \begin{array}{ll@{~}c@{~}l@{~}c@{~}ll}
 
@@ -31,25 +49,23 @@
 
       \text{Functions}
       & \funcset & \ni & \func & ::= & {
-        [\ir{@main}]^? \;
-        \ir{def} \;
-        \fkind \;
-        x \ir{(} \param\repsep{,} \ir{)}
-        \ir{:} \ty \; \inst
+        [\irmaintag]^? \;
+        \irfunc{\fkind}{x}{\param\repsep{,}}{\ty}{\inst}
       }
       & \clink{ir}{Function} \\
 
-      \text{Function Kinds}
+      \text{Kinds}
       & \fkindset & \ni & \fkind & ::= & \epsilon
+      % TODO - (host-defined / implementation-defined) abstract operations
       & \dlink{ir}{FuncKind}{AbsOp} \\
       %
       (\clink{ir}{FuncKind})
       %
-      &&&& \mid & \ir{<NUM>:}
-      & \dlink{ir}{FuncKind}{NumMeth} \\
-      %
       &&&& \mid & \ir{<SYNTAX>:}
       & \dlink{ir}{FuncKind}{SynDirOp} \\
+      %
+      &&&& \mid & \ir{<NUM>:}
+      & \dlink{ir}{FuncKind}{NumMeth} \\
       %
       &&&& \mid & \ir{<CONC>:}
       & \dlink{ir}{FuncKind}{ConcMeth} \\
@@ -63,11 +79,11 @@
       &&&& \mid & \ir{<CLO>:}
       & \dlink{ir}{FuncKind}{Clo} \\
       %
-      &&&& \mid & \ir{<CONT>:}
-      & \dlink{ir}{FuncKind}{Cont} \\
-      %
       &&&& \mid & \ir{<BUILTIN-CLO>:}
       & \dlink{ir}{FuncKind}{BuiltinClo} \\
+      %
+      &&&& \mid & \ir{<CONT>:}
+      & \dlink{ir}{FuncKind}{Cont} \\
 
       \text{Parameters}
       & \paramset & \ni & \param & ::= & {
@@ -77,7 +93,65 @@
     \end{array}
   \]
   \caption{Programs and Functions of $\ires$}
+  \vspace*{-2em}
 \end{figure}
+
+An $\ires$ \I{program} $\prog \in \progset$ is a sequence of functions.
+%
+A function $\func \in \funcset$ is defined with its
+1) kind $\fkind$,
+2) name $x$,
+3) parameters $\param\repsep{,}$,
+4) return type $\ty$,
+and 5) body instruction $\inst$.
+%
+A program contains a \I{main function} with the tag $\irmaintag$ to represent
+the entry point of the program.
+
+
+A \I{function kind} $\fkind$ is defined with a tag enclosed by $\ir{<}$ and
+$\ir{>:}$
+%
+Most $\ires$ functions are compiled from 1) \I{abstract operations}\footnote{
+  \ecmalink{sec-algorithm-conventions-abstract-operations}
+} or 2) \I{syntax-directed operations} (SDOs)\footnote{
+  \ecmalink{sec-algorithm-conventions-syntax-directed-operations}
+} in ECMA-262.
+%
+The absence of a tag indicates that the function is compiled from an abstract
+operation, and the $\ir{SYNTAX}$ tag indicates that it is compiled from an SDO.
+%
+Some abstract operations are special and have their own tags:
+%
+\begin{table}[H]
+  \begin{tabular}{l|l|l}
+    \textbf{Tag} & \textbf{Description} & \textbf{Example} \\
+    \hline\hline
+    $\ir{NUM}$ & numeric methods & \code{Number::add} \\
+    $\ir{CONC}$ & concrete methods & \code{HasBinding} of environment records \\
+    $\ir{INTERNAL}$ & internal methods & \code{[[Get]]} of objects \\
+    $\ir{BUILTIN}$ & built-in functions & \code{Array.prototype.push} \\
+  \end{tabular}
+\end{table}
+%
+In addition, we compile \I{abstract closures}\footnote{
+  \ecmalink{sec-abstract-closure}
+} created inline as part of algorithms into $\ires$ \I{closure functions}, and
+we distinguish them based on whether they are created in built-in functions
+(\ir{BUILTIN-CLO}) or not (\ir{CLO}).
+%
+To represent the special control flows related to suspending/resuming execution
+contexts in the specification (e.g., \code{GeneratorResume}) we generate $\ires$
+\I{continuation functions} (\ir{CONT}).
+
+
+A parameter $\param$ is defined with its 1) name $x$, an 2) optional flag
+$\ir{?}$ to indicate that the parameter is optional, and 3) a type annotation
+$\ty$.
+%
+See \refsec{ires:syntax:ty} for the type definitions.
+
+
 
 
 % ------------------------------------------------------------------------------
