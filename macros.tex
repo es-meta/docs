@@ -111,7 +111,7 @@
     print,
     push,
     random,
-    remove-elem,
+    remove,
     return,
     sdo-call,
     source-text,
@@ -189,7 +189,7 @@
 \newcommand{\iassign}[2]{\irass{#1}{#2}}
 \newcommand{\idelete}[1]{\ir{delete} \; {#1}}
 \newcommand{\ipush}[3]{\ir{push} \; {#1} \; \ir{#2} \; {#3}}
-\newcommand{\iremove}[2]{\ir{remove-elem} \; {#1} \; {#2}}
+\newcommand{\iremove}[2]{\ir{remove} \; {#1} \; {#2}}
 \newcommand{\ireturn}[1]{\ir{return} \; {#1}}
 \newcommand{\iassert}[1]{\ir{assert} \; {#1}}
 \newcommand{\iprint}[1]{\ir{print} \; {#1}}
@@ -280,13 +280,13 @@
 % Unary Operators
 \newcommand{\uopabs}{{\ir{abs}}}
 \newcommand{\uopfloor}{{\ir{floor}}}
-\newcommand{\uopneg}{{\ir{-}}}
+\newcommand{\uopneg}{\texttt{-}}
 \newcommand{\uopnot}{{\ir{\!}}}
 \newcommand{\uopbnot}{{\ir{\~}}}
 
 % Binary Operators
 \newcommand{\bopadd}{\ir{+}}
-\newcommand{\bopsub}{\ir{-}}
+\newcommand{\bopsub}{\texttt{-}}
 \newcommand{\bopmul}{\ir{*}}
 \newcommand{\boppow}{\ir{**}}
 \newcommand{\bopdiv}{\ir{/}}

@@ -316,10 +316,10 @@ where ${
   = (\nextOf(\ctxt''), \callctxts'', \genv'', \heap''[\addr \mapsto \aux{remove}(\addr, \pval)])
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \addr)
-}$ , ${
   % NOTE : should notate unchecked abrupt explicitly?
-  \esem{\expr'}(\stwith{\heap'}) = (\semsucc, \heap'', \pval)
+  \esem{\expr}(\st) = (\semsucc, \heap', \pval)
+}$ , ${
+  \esem{\expr'}(\stwith{\heap'}) = (\semsucc, \heap'', \addr)
 }$ and ${
   \heap''(\addr) = \lstobj
 }$

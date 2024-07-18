@@ -14,12 +14,12 @@ and indices.
 \[
   \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
     \text{Identifiers}
-    & \identset & \ni & \ident \\
+    & \ident & \in & \identset \\
   \end{array}
   \qquad
   \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
     \text{Indices}
-    & \idxset & \ni & \idx \\
+    & \idx & \in & \idxset \\
   \end{array}
 \]
 %
@@ -93,12 +93,13 @@ elements consisting of $A$ separated by commas (e.g., $A_1, A_2, \ldots, A_n$).
     \end{array}
   \]
   \caption{Programs and Functions of $\ires$}
+  \labfig{ires:syntax:prog}
   \vspace*{-2em}
 \end{figure}
 
 An $\ires$ \I{program} $\prog \in \progset$ is a sequence of functions.
 %
-A function $\func \in \funcset$ is defined with its
+A \I{function} $\func \in \funcset$ is defined with its
 1) kind $\fkind$,
 2) name $x$,
 3) parameters $\param\repsep{,}$,
@@ -136,20 +137,26 @@ Some abstract operations are special and have their own tags:
 %
 In addition, we compile \I{abstract closures}\footnote{
   \ecmalink{sec-abstract-closure}
-} created inline as part of algorithms into $\ires$ \I{closure functions}, and
-we distinguish them based on whether they are created in built-in functions
-(\ir{BUILTIN-CLO}) or not (\ir{CLO}).
+} created inline as part of algorithms into $\ires$ \I{closure functions}
+(\ir{CLO}).
+%
+If an abstract closure is created in a built-in function, we distinguish it
+with the tag $\ir{BUILTIN-CLO}$.
 %
 To represent the special control flows related to suspending/resuming execution
 contexts in the specification (e.g., \code{GeneratorResume}) we generate $\ires$
 \I{continuation functions} (\ir{CONT}).
 
 
-A parameter $\param$ is defined with its 1) name $x$, an 2) optional flag
-$\ir{?}$ to indicate that the parameter is optional, and 3) a type annotation
-$\ty$.
+A \I{parameter} $\param \in \paramset$ is defined with its
+1) name $x$,
+2) optional flag ($\ir{?}$),
+and 3) type annotation $\ty$.
 %
-See \refsec{ires:syntax:ty} for the type definitions.
+The optional flag ($\ir{?}$) indicates that the parameter is optional.
+%
+If you want to know more about the types, please refer to
+\refsec{ires:syntax:ty}.
 
 
 
@@ -160,6 +167,7 @@ See \refsec{ires:syntax:ty} for the type definitions.
 % ------------------------------------------------------------------------------
 
 \begin{figure}[H]
+  \vspace*{-2em}
   \[
     \begin{array}{ll@{~}c@{~}l@{~}c@{~}ll}
 
@@ -195,7 +203,7 @@ See \refsec{ires:syntax:ty} for the type definitions.
       &&&& \mid & {
         \iremove{\expr}{\expr}
       }
-      & \clink{ir}{IRemoveElem} \\
+      & \clink{ir}{IRemove} \\
       %
       &&&& \mid & {
         \ireturn{\expr}
@@ -254,6 +262,8 @@ See \refsec{ires:syntax:ty} for the type definitions.
     \end{array}
   \]
   \caption{Instructions of $\ires$}
+  \labfig{ires:syntax:inst}
+  \vspace*{-2em}
 \end{figure}
 
 % ------------------------------------------------------------------------------
@@ -262,6 +272,7 @@ See \refsec{ires:syntax:ty} for the type definitions.
 % ------------------------------------------------------------------------------
 
 \begin{figure}[H]
+  \vspace*{-2em}
   \[
     \begin{array}{ll@{~}c@{~}l@{~}c@{~}ll}
       \text{Expressions}
@@ -491,6 +502,8 @@ See \refsec{ires:syntax:ty} for the type definitions.
     \end{array}
   \]
   \caption{Expressions of $\ires$}
+  \labfig{ires:syntax:expr}
+  \vspace*{-2em}
 \end{figure}
 
 % ------------------------------------------------------------------------------
@@ -499,6 +512,7 @@ See \refsec{ires:syntax:ty} for the type definitions.
 % ------------------------------------------------------------------------------
 
 \begin{figure}[H]
+  \vspace*{-2em}
   \[
     \begin{array}{ll@{~}c@{~}l@{~}c@{~}ll}
       \text{Unary}
@@ -735,6 +749,8 @@ See \refsec{ires:syntax:ty} for the type definitions.
     \end{array}
   \]
   \caption{Operators of $\ires$}
+  \labfig{ires:syntax:op}
+  \vspace*{-2em}
 \end{figure}
 
 % ------------------------------------------------------------------------------
@@ -743,6 +759,7 @@ See \refsec{ires:syntax:ty} for the type definitions.
 % ------------------------------------------------------------------------------
 
 \begin{figure}[H]
+  \vspace*{-2em}
   \[
     \begin{array}{ll@{~}c@{~}l@{~}c@{~}ll}
       \text{References}
@@ -777,6 +794,8 @@ See \refsec{ires:syntax:ty} for the type definitions.
     \end{array}
   \]
   \caption{References and Variables of $\ires$}
+  \labfig{ires:syntax:ref}
+  \vspace*{-2em}
 \end{figure}
 
 % ------------------------------------------------------------------------------
@@ -785,6 +804,7 @@ See \refsec{ires:syntax:ty} for the type definitions.
 % ------------------------------------------------------------------------------
 
 \begin{figure}[H]
+  \vspace*{-2em}
   \[
     \begin{array}{ll@{~}c@{~}l@{~}c@{~}ll}
 
@@ -928,6 +948,8 @@ See \refsec{ires:syntax:ty} for the type definitions.
     \end{array}
   \]
   \caption{Types of $\ires$}
+  \labfig{ires:syntax:ty}
+  \vspace*{-2em}
 \end{figure}
 
 %%% mode: latex
