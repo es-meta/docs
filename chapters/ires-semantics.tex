@@ -18,13 +18,9 @@ in a program, and we assume that the following helper functions are defined
 according to the given $\ires$ program:
 %
 \[
-  \begin{array}{lcl}
-    \instOf &:& \labset \to \instset \\
-  \end{array}
+  \nextOf: \labset \pto \labset
   \qquad
-  \begin{array}{lcl}
-    \nextOf &:& \labset \pto \labset \\
-  \end{array}
+  \instOf: \labset \to \instset
 \]
 %
 where $A \pto B$ denotes a partial function from $A$ to $B$.
@@ -92,6 +88,7 @@ expressions, and references in the following form:
 
 
 % ------------------------------------------------------------------------------
+% TODO
 \subsection{States}
 \labsec{ires:semantics:st}
 % ------------------------------------------------------------------------------
@@ -168,6 +165,16 @@ expressions, and references in the following form:
 
       \text{Yet Objects}
       & \yetobj & \in & \yetobjset && \\
+    \end{array}
+  \]
+  \caption{States of $\ires$}
+  \vspace*{-2em}
+\end{figure}
+
+\begin{figure}[H]
+  \vspace*{-2em}
+  \[
+    \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
 
       \text{Values}
       & \val & \in & \valset & = & {
@@ -183,7 +190,7 @@ expressions, and references in the following form:
         \{
           \enum{normal},
           \enum{break},
-          \enum{continue}, 
+          \enum{continue},
           \enum{return},
           \enum{throw}
         \}
@@ -261,7 +268,7 @@ expressions, and references in the following form:
 
     \end{array}
   \]
-  \caption{States of $\ires$}
+  \caption{Values of $\ires$}
   \vspace*{-2em}
 \end{figure}
 %
@@ -274,59 +281,142 @@ expressions, and references in the following form:
 \labsec{ires:semantics:inst}
 % ------------------------------------------------------------------------------
 
-To explain the semantics of instructions, 
-
+We define the \I{semantics of instructions} $\inst \in \instset$ as a partial
+function that maps a state to another state:
+%
 \[
-  \fbox{$\isem{\inst}: \stset \pto \stset$}
+  \isem{\inst}: \stset \pto \stset
 \]
+
+For brevity, we use the notation $\with{A}{B}$ to represent the replacement of a
+specific component with $B$ in a tuple $A$.
+%
+For example, if $\st = (\ctxt, \callctxts, \genv, \heap)$, then
+$\with{\st}{\heap'}$ denotes a new state with the heap component replaced by
+$\heap'$ (i.e., $(\ctxt, \callctxts, \genv, \heap')$).
+%
+We use this notation only if each component has different types in a tuple.
+
+
+
 
 \paragraph{Expression Instruction}
+
+An \I{expression instruction} $\expr$ evaluates an expression $\expr$ and
+ignores the result.
+
 \[
   \isem{
-    \expr
+    \expr_1
   }(\st)
   = {
-    (\nextOf(\ctxt), \callctxts, \genv, \heap')
+    (\cnextOf(\ctxt), \callctxts, \genv, \heap_1)
   }
 \]
 where ${
-  \st = (\ctxt, \callctxts, \genv, \heap)
-}$ and ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \val)
+  \left\{
+    \begin{array}{l@{~}c@{~}l}
+      %
+      \st
+      &=& (\ctxt, \callctxts, \genv, \heap)
+      \\
+      %
+      (\heap_1, \_)
+      &=& \esem{\expr_1}(\st)
+      \\
+    \end{array}
+  \right.
 }$
+
 
 \paragraph{Let-Binding Instruction}
+
+A \I{let-binding instruction} $\ilet{x}{\expr}$ introduces a new \I{local
+variable} $x$ in the current local environment $\env$.
+
 \[
   \isem{
-    \ilet{\ident}{\expr}
+    \ilet{x}{\expr_1}
   }(\st)
   = {
-    (\nextOf(\func, \env[\ident \mapsto \val], \lab) , \callctxts, \env, \heap')
+    (\ctxt_1, \callctxts, \genv, \heap_1)
   }
 \]
 where ${
-  \st = (\ctxt, \callctxts, \genv, \heap)
-}$ and ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \val)
-}$. \\
-Note that Let-Binding only allows ${\ident}$ (not ${\var}$) for left-hand side.
+  \left\{
+    \begin{array}{l@{~}c@{~}l}
+      %
+      \st
+      &=& (\ctxt, \callctxts, \genv, \heap)
+      \\
+      %
+      \ctxt
+      &=& (\func, \env, \lab)
+      \\
+      %
+      (\heap_1, \val_1)
+      &=& \esem{\expr}(\st)
+      \\
+      %
+      \ctxt_1
+      &=& (\func, \env[x \mapsto \val_1], \nextOf(\lab))
+      \\
+    \end{array}
+  \right.
+}$
+
 
 \paragraph{Assignment Instruction}
+
+An \I{assignment instruction} $\iassign{\refer}{\expr}$ updates a given
+reference $\refer$ with the result of an expression $\expr$.
+
 \[
   \isem{
-    \iassign{\refer}{\expr}
+    \iassign{\refer_1}{\expr_2}
   }(\st)
   = {
-    (\nextOf(\ctxt'), \callctxts, \genv', \heap'')
+    (\cnextOf(\ctxt_3), \callctxts, \genv_3, \heap_3)
   }
 \]
 where ${
-  \rsem{\refer}(\st) = (\semsucc, \heap', \refval)
-}$ , ${
-  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val)
-}$ and ${
-  \aux{update}(\stwith{\heap''}, \refval, \val) = (\ctxt', \callctxts, \genv', \heap'')
+  \left\{
+    \begin{array}{l@{~}c@{~}l}
+      %
+      (\ctxt, \callctxts, \genv, \heap)
+      &=& \st
+      \\
+      %
+      (\heap_1, \refval_1)
+      &=& \rsem{\refer}(\st)
+      \\
+      %
+      (\heap_2, \val_2)
+      &=& \esem{\expr_2}(\with{\st}{\heap_1})
+      \\
+      %
+      (\ctxt_3, \_, \genv_3, \heap_3)
+      &=& \update(\with{\st}{\heap_2}, \refval_1, \val_2)
+      \\
+    \end{array}
+  \right.
 }$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 \paragraph{Delete Instruction}
 \[
@@ -395,7 +485,7 @@ where ${
   \isem{
     \iremove \; \expr \; \expr'
   }(\st)
-  = (\nextOf(\ctxt''), \callctxts'', \genv'', \heap''[\addr \mapsto \aux{remove}(\addr, \pval)])
+  = (\nextOf(\ctxt''), \callctxts'', {\genv}'', \heap''[\addr \mapsto \aux{remove}(\addr, \pval)])
 \]
 where ${
   % NOTE : should notate unchecked abrupt explicitly?
@@ -415,7 +505,7 @@ where ${
   \begin{array}{llll}
     \begin{cases}
 
-      \with{\st''}{\genv''[RESULT \mapsto \val']}
+      \with{\st''}{{\genv}''[RESULT \mapsto \val']}
       & \text{if} \; \callctxts'' = \epsilon \\
 
       \with{\st''}{\nextOf((\func''', \env'''[\idx \mapsto \val'], \lab''')), \callctxts'''}
@@ -430,13 +520,13 @@ where ${
   \esem{\expr}(\st) = (\semsucc, \heap', \val)
 }$ , ${
   % setReturn
-  % (1) set `Typemap' (to track its constructor) : 
+  % (1) set `Typemap' (to track its constructor) :
   % (2) implicit conversion to completion, if needed -- -여기부터
   % (3) set ExitCursor
   % TODO : check next line..
   \aux{setReturn}(\stwith{\heap'}, \val) = (\st'', \val')
 }$ and ${
-  \st'' = (\ctxt'', \callctxts'', \genv'', \heap'')
+  \st'' = (\ctxt'', \callctxts'', {\genv}'', \heap'')
 }$
 
 \paragraph{Assert Instruction}
@@ -531,7 +621,7 @@ where ${
       \isem{
         \iloop{\ident}{\expr}{\inst}
       }(\st'') & \text{if} \; \bool \; \text{where} \; \isem{\inst}(\stwith{\heap'}) = \st'' \\
-      (\nextOf(\ctxt''), \callctxts'', \genv'', \heap'') & \text{if} \; \neg \bool \; \text{where} \; \isem{\inst}(\stwith{\heap'}) = (\ctxt'', \callctxts'', \genv'', \heap'') \\
+      (\nextOf(\ctxt''), \callctxts'', {\genv}'', \heap'') & \text{if} \; \neg \bool \; \text{where} \; \isem{\inst}(\stwith{\heap'}) = (\ctxt'', \callctxts'', {\genv}'', \heap'') \\
     \end{cases}
   \end{array}
 \]
@@ -553,7 +643,7 @@ Note that $\ident$ indicates where this loop comes from (e.g., while, for each, 
 
       \todo
       & \text{if} \; \val = \cloval \text{,} \; \cloval = (\func, \env) \;
-      \text{where} \; 
+      \text{where} \;
       \aux{getLocals}()
       \\
 
@@ -841,7 +931,7 @@ where ${
   }(\st)
   =
   \begin{cases}
-    
+
     (\semsucc, \heap', \false)
     & \text{if} \; \val = \false
     \\
@@ -1393,7 +1483,7 @@ where ${
 
     (\semsucc, \heap''', \mval'') & \text{if} \; (\val, \val', \val'') = (\infval{+}, \mval', \mval'') \\
     (\semsucc, \heap''', \mval') & \text{if} \; (\val, \val', \val'') = (\infval{-}, \mval', \mval'') \\
-    
+
   \end{cases}
 \]
 where ${
@@ -1462,7 +1552,7 @@ where ${
 where ${
   \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
 }$
-  
+
 
 \[
   \esem{
@@ -2091,6 +2181,44 @@ Note that ${\refer\ir{.}\ident}$ is just a pretty-print for ${\refer\ir{[}\expr\
 \labsec{ires:semantics:aux}
 % ------------------------------------------------------------------------------
 
+We define the following auxiliary functions:
+
+\begin{itemize}
+
+  \item $\cnextOf: \ctxtset \pto \ctxtset$ takes a context and returns a same
+    context but with the next label.
+    \begin{equation*} \labeq{cnextOf}
+      \cnextOf(\ctxt) = (\func, \env, \nextOf(\lab))
+    \end{equation*}
+    where $\ctxt = (\func, \env, \lab)$.
+    \\
+
+  \item $\update: \stset \times \refvalset \times \valset \pto \stset$ takes a
+    state, a reference value, and a value, and updates the state with the value
+    for the reference value.
+    \begin{equation*}\labeq{update}
+      \update(\st, \refval, \val) = \begin{cases}
+        \todo
+      \end{cases}
+    \end{equation*}
+    where $\st = ((\func, \env, \lab), \callctxts, \genv, \heap)$
+    \\
+
+\end{itemize}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 \paragraph{Dealing with sequences}
 \[
   \auxdef{chainEval}(\st, \expr^*)
@@ -2174,7 +2302,7 @@ ${\aux{chainEval}}$ is a helper to evaluate common pattern ${\expr^*}$. It evalu
 
     \aux{update}(\st, \var, \val) & = & {
       \begin{cases}
-        ((\func, \env, \lab), \callctxts, \genv[\gvar{x} \mapsto \val], \heap) & \text{if} \; \var = \gvar{x} \land \gvar{x} \in \domOf{\genv} \\
+        ((\func, \env, \lab), \callctxts, \genv[\gvar{x} \mapsto \val], \heap) & \text{if} \; \var = \gvar{x} \land \gvar{x} \in \domOf\genv \\
         ((\func, \env[\ident \mapsto \val], \lab), \callctxts, \genv, \heap) & \text{if} \; \var = \ident \land \ident \in \domOf{\env} \\
         ((\func, \env[\tvar{\idx} \mapsto \val], \lab), \callctxts, \genv, \heap) & \text{if} \; \var = \tvar{\idx} \\
       \end{cases}
@@ -2205,7 +2333,7 @@ ${\aux{chainEval}}$ is a helper to evaluate common pattern ${\expr^*}$. It evalu
     && \text{where} \; {
       \addr \not\in \domOf{\heap}
     } \\
-    
+
   \end{array}
 \]
 

@@ -14,13 +14,13 @@
 \usepackage{stmaryrd}
 \usepackage{subcaption}
 \usepackage{xcolor}
-\usepackage{hyperref}
 
 % colors
 \definecolor{dkgreen}{rgb}{0,0.5,0}
 
 % basic settings
 \renewcommand{\thefootnote}{\arabic{footnote}} % number footnotes
+\newcommand{\name}[1]{\textsf{#1}}
 \newcommand{\B}[1]{\textbf{#1}}
 \newcommand{\I}[1]{\textit{#1}}
 \newcommand{\inred}[1]{{\color{red}{#1}}}
@@ -379,9 +379,9 @@
 \newcommand{\callctxtset}{\mathbb{K}}
 \newcommand{\env}{\rho}
 \newcommand{\envset}{\mathbb{E}}
-\newcommand{\glob}[1]{{#1}_{\mathsf{@}}}
+\newcommand{\glob}[1]{{#1}^{\name{@}}}
 \newcommand{\genv}{\glob{\env}}
-\newcommand{\genvset}{\glob{\envset}}
+\newcommand{\genvset}{{\glob{\envset}}}
 \newcommand{\heap}{h}
 \newcommand{\heapset}{\mathbb{H}}
 
@@ -391,14 +391,14 @@
 % Objects
 \newcommand{\obj}{o}
 \newcommand{\objset}{\mathbb{O}}
-\newcommand{\mapobj}{\obj_{\mathsf{m}}}
-\newcommand{\mapobjset}{\objset_{\mathsf{m}}}
-\newcommand{\lstobj}{\obj_{\mathsf{l}}}
-\newcommand{\lstobjset}{\objset_{\mathsf{l}}}
-\newcommand{\symobj}{\obj_{\mathsf{s}}}
-\newcommand{\symobjset}{\objset_{\mathsf{s}}}
-\newcommand{\yetobj}{\obj_{\mathsf{y}}}
-\newcommand{\yetobjset}{\objset_{\mathsf{y}}}
+\newcommand{\mapobj}{\obj_{\name{m}}}
+\newcommand{\mapobjset}{\objset_{\name{m}}}
+\newcommand{\lstobj}{\obj_{\name{l}}}
+\newcommand{\lstobjset}{\objset_{\name{l}}}
+\newcommand{\symobj}{\obj_{\name{s}}}
+\newcommand{\symobjset}{\objset_{\name{s}}}
+\newcommand{\yetobj}{\obj_{\name{y}}}
+\newcommand{\yetobjset}{\objset_{\name{y}}}
 
 % Values
 \newcommand{\val}{v}
@@ -407,32 +407,32 @@
 \newcommand{\addrset}{\mathbb{A}}
 
 % Completion Values
-\newcommand{\compval}{v_\mathsf{c}}
-\newcommand{\compvalset}{\valset_\mathsf{c}}
+\newcommand{\compval}{v_\name{c}}
+\newcommand{\compvalset}{\valset_\name{c}}
 
 % Pure Values
-\newcommand{\pval}{v_\mathsf{p}}
-\newcommand{\pvalset}{\valset_\mathsf{p}}
-\newcommand{\codeunit}{v_\mathsf{code}}
-\newcommand{\codeunitset}{\valset_\mathsf{code}}
-\newcommand{\enumval}{v_\mathsf{e}}
-\newcommand{\enumvalset}{\mathbb{V}_\mathsf{e}}
-\newcommand{\cloval}{v_\mathsf{clo}}
-\newcommand{\clovalset}{\mathbb{V}_\mathsf{clo}}
-\newcommand{\contval}{v_\mathsf{cont}}
-\newcommand{\contvalset}{\mathbb{V}_\mathsf{cont}}
+\newcommand{\pval}{v_\name{p}}
+\newcommand{\pvalset}{\valset_\name{p}}
+\newcommand{\codeunit}{v_\name{code}}
+\newcommand{\codeunitset}{\valset_\name{code}}
+\newcommand{\enumval}{v_\name{e}}
+\newcommand{\enumvalset}{\mathbb{V}_\name{e}}
+\newcommand{\cloval}{v_\name{clo}}
+\newcommand{\clovalset}{\mathbb{V}_\name{clo}}
+\newcommand{\contval}{v_\name{cont}}
+\newcommand{\contvalset}{\mathbb{V}_\name{cont}}
 % TODO : \mval <-> \refer conflicts, need to find something else..
 \newcommand{\mval}{r}
 \newcommand{\mvalset}{\mathbb{R}}
 \newcommand{\infval}[1]{\einfinity{#1}}
-\newcommand{\ntval}{\val_\mathsf{nt}} % Non-Terminal
-\newcommand{\ntvalset}{\valset_\mathsf{nt}}
+\newcommand{\ntval}{\val_\name{nt}} % Non-Terminal
+\newcommand{\ntvalset}{\valset_\name{nt}}
 
 \newcommand{\enum}[1]{\ir{\~}\ir{#1}\ir{\~}}
 
 % Simple Values
-\newcommand{\sval}{v_\mathsf{s}}
-\newcommand{\svalset}{\valset_\mathsf{s}}
+\newcommand{\sval}{v_\name{s}}
+\newcommand{\svalset}{\valset_\name{s}}
 \newcommand{\num}{d}
 \newcommand{\numset}{\mathbb{D}}
 \newcommand{\bigint}{n}
@@ -459,8 +459,9 @@
 % Control-Flow Graph (CFG)
 \newcommand{\lab}{l}
 \newcommand{\labset}{\mathbb{L}}
-\newcommand{\instOf}{\mathsf{inst}}
-\newcommand{\nextOf}{\mathsf{next}}
+\newcommand{\instOf}{\name{inst}}
+\newcommand{\nextOf}{\name{next}}
+\newcommand{\cnextOf}{\refeq{cnextOf}{\nextOf_{\ctxtset}}}
 
 % Semantics
 \newcommand{\sem}[1]{\llbracket{#1}\rrbracket}
@@ -468,8 +469,11 @@
 \newcommand{\esem}[1]{\sem{#1}_{\expr}}
 \newcommand{\rsem}[1]{\sem{#1}_{\refer}}
 
-\newcommand{\semsucc}{\top}
-\newcommand{\semfail}{\bot}
+\newcommand{\semsucc}{\top} % TODO remove
+\newcommand{\semfail}{\bot} % TODO remove
+
+% Auxiliary Functions
+\newcommand{\update}{\refeq{update}{\name{update}}}
 
 % ------------------------------------------------------------------------------
 % Scala Code
