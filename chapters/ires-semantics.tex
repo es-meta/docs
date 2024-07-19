@@ -510,7 +510,7 @@ where ${
 
       \with{\st''}{\nextOf((\func''', \env'''[\idx \mapsto \val'], \lab''')), \callctxts'''}
       & \text{otherwise} \; \text{where} \;
-        % NOTE : Can we use :: as operator here?
+        % TODO : remove :: in next line (use formally defined operator instead)
         \callctxts'' = (\tvar{\idx}, (\func''', \env''', \lab''')) :: \callctxts''' \; \text{and} \;
 
     \end{cases}
@@ -1396,29 +1396,29 @@ where ${
   \esem{
     \evariadic{
       \vopmin
-    }{\expr^*}
+    }{\rowOf{\expr}}
   }(\st)
   =
   \begin{cases}
 
     (\heap', \infval{-})
-    & \text{if} \infval{-} \in \pval^* \\
+    & \text{if} \infval{-} \in \tupleOf{\pval} \\
 
     (\heap', \infval{+})
-    & \text{if} \infval{-} \not\in \pval^*
-    \land \aux{filterOut}(\pval^*, \infval{+}) = \epsilon \\
+    & \text{if} \infval{-} \not\in \tupleOf{\pval}
+    \land \aux{filterOut}(\tupleOf{\pval}, \infval{+}) = \epsilon \\
 
     (\heap', \mval')
-    & \text{if} \infval{-} \not\in \pval^*
-    \land \aux{filterOut}(\pval^*, \infval{+}) \neq \epsilon
-    \land \aux{filterOut}(\pval^*, \infval{+}) = \mval^*
-    \; \text{where} \; \mval' \; \text{is minimal value of} \mval^* \\
+    & \text{if} \infval{-} \not\in \tupleOf{\pval}
+    \land \aux{filterOut}(\tupleOf{\pval}, \infval{+}) \neq \epsilon
+    \land \aux{filterOut}(\tupleOf{\pval}, \infval{+}) = \tupleOf{\mval}
+    \; \text{where} \; \mval' \; \text{is minimal value of} \tupleOf{\mval} \\
 
   \end{cases}
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\heap', \pval^*) \text{ and }
-  \pval^* \neq \epsilon
+  \aux{chainEval}(\st, \tupleOf{\expr}) = (\heap', \tupleOf{\pval}) \text{ and }
+  \tupleOf{\pval} \neq \epsilon
 }$ \\
 Note that ${\vopmin}$ not limited to sequences consisting solely of ${\mvalset \uplus \{ \infval{+}, \infval{-} \}}$. It will also work with such sequence: ${\infval{-}}$ and ${\str}$.
 
@@ -1426,29 +1426,29 @@ Note that ${\vopmin}$ not limited to sequences consisting solely of ${\mvalset \
   \esem{
     \evariadic{
       \vopmax
-    }{\expr^*}
+    }{\rowOf{\expr}}
   }(\st)
   =
   \begin{cases}
 
     (\heap', \infval{+})
-    & \text{if} \infval{+} \in \pval^* \\
+    & \text{if} \infval{+} \in \tupleOf{\pval} \\
 
     (\heap', \infval{-})
-    & \text{if} \infval{+} \not\in \pval^*
-    \land \aux{filterOut}(\pval^*, \infval{-}) = \epsilon \\
+    & \text{if} \infval{+} \not\in \tupleOf{\pval}
+    \land \aux{filterOut}(\tupleOf{\pval}, \infval{-}) = \epsilon \\
 
     (\heap', \mval')
-    & \text{if} \infval{+} \not\in \pval^*
-    \land \aux{filterOut}(\pval^*, \infval{-}) \neq \epsilon
-    \land \aux{filterOut}(\pval^*, \infval{-}) = \mval^*
-    \; \text{where} \; \mval' \; \text{is maximal value of} \mval^* \\
+    & \text{if} \infval{+} \not\in \tupleOf{\pval}
+    \land \aux{filterOut}(\tupleOf{\pval}, \infval{-}) \neq \epsilon
+    \land \aux{filterOut}(\tupleOf{\pval}, \infval{-}) = \tupleOf{\mval}
+    \; \text{where} \; \mval' \; \text{is maximal value of} \tupleOf{\mval} \\
 
   \end{cases}
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\heap', \pval^*) \text{ and }
-  \pval^* \neq \epsilon
+  \aux{chainEval}(\st, \tupleOf{\expr}) = (\heap', \tupleOf{\pval}) \text{ and }
+  \tupleOf{\pval} \neq \epsilon
 }$ \\
 Note that ${\vopmax}$ not limited to sequences consisting solely of ${\mvalset \uplus \{ \infval{+}, \infval{-} \}}$. It will also work with such sequence: ${\infval{+}}$ and ${\str}$.
 
@@ -1456,7 +1456,7 @@ Note that ${\vopmax}$ not limited to sequences consisting solely of ${\mvalset \
   \esem{
     \evariadic{
       \vopconcat
-    }{\expr^*}
+    }{\rowOf{\expr}}
   }(\st)
   =
   \begin{cases}
@@ -1464,8 +1464,8 @@ Note that ${\vopmax}$ not limited to sequences consisting solely of ${\mvalset \
   \end{cases}
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\heap', \pval^*) \text{ and }
-  \pval^* \neq \epsilon
+  \aux{chainEval}(\st, \tupleOf{\expr}) = (\heap', \tupleOf{\pval}) \text{ and }
+  \tupleOf{\pval} \neq \epsilon
 }$
 
 \paragraph{Clamp Expression}
@@ -1496,60 +1496,60 @@ where ${
   \esem{
     \emathop{
       \mopexpmone
-    }{\expr^*}
+    }{\rowOf{\expr}}
   }(\st)
   = (\heap', \mathfunc{exp}(\mval) - 1)
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
+  \aux{chainEval}(\st, \tupleOf{\expr}) = (\heap', \mval)
 }$
 
 \[
   \esem{
     \emathop{
       \moplogten
-    }{\expr^*}
+    }{\rowOf{\expr}}
   }(\st)
   = (\heap', \mathfunc[10]{log}(\mval))
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
+  \aux{chainEval}(\st, \tupleOf{\expr}) = (\heap', \mval)
 }$
 
 \[
   \esem{
     \emathop{
       \moplogtwo
-    }{\expr^*}
+    }{\rowOf{\expr}}
   }(\st)
   = (\heap', \mathfunc[2]{log}(\mval) - 1)
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
+  \aux{chainEval}(\st, \tupleOf{\expr}) = (\heap', \mval)
 }$
 
 \[
   \esem{
     \emathop{
       \mopcos
-    }{\expr^*}
+    }{\rowOf{\expr}}
   }(\st)
   = (\heap', \mathfunc[2]{log}(\mval) - 1)
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
+  \aux{chainEval}(\st, \tupleOf{\expr}) = (\heap', \mval)
 }$
 
 \[
   \esem{
     \emathop{
       \mopcbrt
-    }{\expr^*}
+    }{\rowOf{\expr}}
   }(\st)
   = (\heap', \sqrt[3](\mval))
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
+  \aux{chainEval}(\st, \tupleOf{\expr}) = (\heap', \mval)
 }$
 
 
@@ -1557,76 +1557,76 @@ where ${
   \esem{
     \emathop{
       \mopexp
-    }{\expr^*}
+    }{\rowOf{\expr}}
   }(\st)
   = (\heap', \mathfunc{exp}(\mval))
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
+  \aux{chainEval}(\st, \tupleOf{\expr}) = (\heap', \mval)
 }$
 
 \[
   \esem{
     \emathop{
       \mopcosh
-    }{\expr^*}
+    }{\rowOf{\expr}}
   }(\st)
   = (\heap', \mathfunc{cosh}(\mval))
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
+  \aux{chainEval}(\st, \tupleOf{\expr}) = (\heap', \mval)
 }$
 
 \[
   \esem{
     \emathop{
       \mopsinh
-    }{\expr^*}
+    }{\rowOf{\expr}}
   }(\st)
   = (\heap', \mathfunc{sinh}(\mval))
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
+  \aux{chainEval}(\st, \tupleOf{\expr}) = (\heap', \mval)
 }$
 
 \[
   \esem{
     \emathop{
       \moptanh
-    }{\expr^*}
+    }{\rowOf{\expr}}
   }(\st)
   = (\heap', \mathfunc{tanh}(\mval))
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
+  \aux{chainEval}(\st, \tupleOf{\expr}) = (\heap', \mval)
 }$
 
 \[
   \esem{
     \emathop{
       \mopacos
-    }{\expr^*}
+    }{\rowOf{\expr}}
   }(\st)
   = \esem{
     \eyet{\_}
   }(\stwith{\heap'})
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
+  \aux{chainEval}(\st, \tupleOf{\expr}) = (\heap', \mval)
 }$
 
 \[
   \esem{
     \emathop{
       \mopasinh
-    }{\expr^*}
+    }{\rowOf{\expr}}
   }(\st)
   = \esem{
     \eyet{\_}
   }(\stwith{\heap'})
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
+  \aux{chainEval}(\st, \tupleOf{\expr}) = (\heap', \mval)
 }$
 
 
@@ -1634,38 +1634,38 @@ where ${
   \esem{
     \emathop{
       \mopatanh
-    }{\expr^*}
+    }{\rowOf{\expr}}
   }(\st)
   = \esem{
     \eyet{\_}
   }(\stwith{\heap'})
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
+  \aux{chainEval}(\st, \tupleOf{\expr}) = (\heap', \mval)
 }$
 
 \[
   \esem{
     \emathop{
       \mopasin
-    }{\expr^*}
+    }{\rowOf{\expr}}
   }(\st)
   = (\heap', \mathfunc{asin}(\mval))
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
+  \aux{chainEval}(\st, \tupleOf{\expr}) = (\heap', \mval)
 }$
 
 \[
   \esem{
     \emathop{
       \mopatantwo
-    }{\expr^*}
+    }{\rowOf{\expr}}
   }(\st)
   = (\heap', \mval'')
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\heap', \mval \mval') \text{ and }
+  \aux{chainEval}(\st, \tupleOf{\expr}) = (\heap', (\mval, \mval')) \text{ and }
   \mval''
 }$ is the ${\theta}$ component of the point ${(r, \theta)}$ in polar coordinates
 that corresponds to the point ${(\mval, \mval')}$ in Cartesian coordinates
@@ -1674,71 +1674,71 @@ that corresponds to the point ${(\mval, \mval')}$ in Cartesian coordinates
   \esem{
     \emathop{
       \mopatan
-    }{\expr^*}
+    }{\rowOf{\expr}}
   }(\st)
   = (\heap', \mathfunc{atan}(\mval))
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
+  \aux{chainEval}(\st, \tupleOf{\expr}) = (\heap', \mval)
 }$
 
 \[
   \esem{
     \emathop{
       \moplogonep
-    }{\expr^*}
+    }{\rowOf{\expr}}
   }(\st)
   = (\heap', \mathfunc{ln}(\mval + 1))
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
+  \aux{chainEval}(\st, \tupleOf{\expr}) = (\heap', \mval)
 }$
 \[
   \esem{
     \emathop{
       \moplog
-    }{\expr^*}
+    }{\rowOf{\expr}}
   }(\st)
   = (\heap', \mathfunc{ln}(\mval))
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
+  \aux{chainEval}(\st, \tupleOf{\expr}) = (\heap', \mval)
 }$
 
 \[
   \esem{
     \emathop{
       \mopsin
-    }{\expr^*}
+    }{\rowOf{\expr}}
   }(\st)
   = (\heap', \mathfunc{sin}(\mval))
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
+  \aux{chainEval}(\st, \tupleOf{\expr}) = (\heap', \mval)
 }$
 
 \[
   \esem{
     \emathop{
       \mopsqrt
-    }{\expr^*}
+    }{\rowOf{\expr}}
   }(\st)
   = (\heap', \sqrt(\mval))
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
+  \aux{chainEval}(\st, \tupleOf{\expr}) = (\heap', \mval)
 }$
 
 \[
   \esem{
     \emathop{
       \moptan
-    }{\expr^*}
+    }{\rowOf{\expr}}
   }(\st)
   = (\heap', \mathfunc{tan}(\mval))
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
+  \aux{chainEval}(\st, \tupleOf{\expr}) = (\heap', \mval)
 }$
 
 \paragraph{Convert Expression}
@@ -2220,41 +2220,41 @@ We define the following auxiliary functions:
 
 \paragraph{Dealing with sequences}
 \[
-  \auxdef{chainEval}(\st, \expr^*)
+  \auxdef{chainEval}(\st, \tupleOf{\expr})
   =
   \begin{cases}
 
     (\heap, \epsilon)
-    & \text{if} \; \expr^* = \epsilon \\
+    & \text{if} \; \tupleOf{\expr} = \epsilon \\
 
-    (\heap'', \val \; \val^*)
-    & \text{if} \; \expr^* = \expr' \; \expr'^*
+    (\heap'', \val \; \tupleOf{\val})
+    & \text{if} \; \tupleOf{\expr} = \expr' \; \tupleOf{\expr'}
     \land \esem{\expr'}(\st) = (\heap', \val)
     \\ & \text{where} \;
-    \aux{chainEval}(\stwith{\heap'}) = (\heap'', \val^*)
+    \aux{chainEval}(\stwith{\heap'}) = (\heap'', \tupleOf{\val})
 
   \end{cases}
 \]
 where ${
   \st = (\_, \_, \_, \heap)
 }$ \\
-${\aux{chainEval}}$ is a helper to evaluate common pattern ${\expr^*}$. It evaluates expression sequence in order, and returns value sequence as result.
+${\aux{chainEval}}$ is a helper to evaluate common pattern ${\tupleOf{\expr}}$. It evaluates n-tuple of expression in order, and returns n-tuple of value as result.
 
 \[
   % Retrict to \pval to use well-behaved = (equivalence)
-  \auxdef[\pval]{filterOut}(\val^*, \pval)
+  \auxdef[\pval]{filterOut}(\tupleOf{\val}, \pval)
   =
   \begin{cases}
 
     \epsilon
-    & \text{if} \; \val^* = \epsilon \\
+    & \text{if} \; \tupleOf{\val} = \epsilon \\
 
-    \val' \; \aux{filterOut}(\val'^*, \pval)
-    & \text{if} \; \val^* = \val' \; \val'^*
+    \val' \; \aux{filterOut}(\tupleOf{\val'}, \pval)
+    & \text{if} \; \tupleOf{\val} = \val' \; \tupleOf{\val'}
     \land \val' \neq \pval \\
 
-    \aux{filterOut}(\val'^*, \pval)
-    & \text{if} \; \val^* = \val' \; \val'^*
+    \aux{filterOut}(\tupleOf{\val'}, \pval)
+    & \text{if} \; \tupleOf{\val} = \val' \; \tupleOf{\val'}
     \land \val' = \pval \\
 
   \end{cases}
