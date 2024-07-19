@@ -37,6 +37,8 @@
 \newcommand{\elink}[4]{\codelink{#1/#2.html\##3-#4}{#3}}
 \newcommand{\partsof}[1]{\mathcal{P}(#1)}
 \newcommand{\esmeta}{\texttt{ESMeta}}
+\newcommand{\IF}{\text{if}\;}
+\newcommand{\OW}{\text{otherwise}}
 
 % code style
 \lstdefinelanguage{lang}{
@@ -452,11 +454,7 @@
 % Reference Values
 \newcommand{\refval}{\psi}
 \newcommand{\refvalset}{\Psi}
-\newcommand{\refpropval}[2]{#1\ir{[}#2\ir{]}}
-
-% sealed trait RefValue extends StateElem
-% case class IdValue(id: Id) extends RefValue
-% case class PropValue(base: Value, prop: PureValue) extends RefValue
+\newcommand{\refvalprop}[2]{{#1}\irarr{#2}}
 
 % Control-Flow Graph (CFG)
 \newcommand{\lab}{l}
@@ -473,6 +471,7 @@
 
 % Auxiliary Functions
 \newcommand{\update}{\refeq{update}{\name{update}}}
+\newcommand{\updateobj}{\refeq{updateobj}{\name{update}_{\objset}}}
 
 % ------------------------------------------------------------------------------
 % Scala Code

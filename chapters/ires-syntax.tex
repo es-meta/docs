@@ -170,96 +170,117 @@ If you want to know more about the types, please refer to
 \begin{figure}[H]
   \vspace*{-2em}
   \[
-    \begin{array}{ll@{~}c@{~}l@{~}c@{~}ll}
+    \begin{array}{ll@{~}c@{~}l@{~}c@{~}llc}
 
       \text{Instructions}
       & \instset & \ni & \inst & ::= & {
         \expr
       }
-      & \clink{ir}{IExpr} \\
+      & \clink{ir}{IExpr}
+      \\
       %
       (\clink{ir}{Inst})
       %
       &&&& \mid & {
         \ilet{x}{\expr}
       }
-      & \clink{ir}{ILet} \\
+      & \clink{ir}{ILet}
+      \\
       %
       &&&& \mid & {
         \iassign{\refer}{\expr}
       }
-      & \clink{ir}{IAssign} \\
+      & \clink{ir}{IAssign}
+      \\
       %
       &&&& \mid & {
         \idelete{\refer}
       }
-      & \clink{ir}{IDelete} \\
+      & \clink{ir}{IDelete}
+      \\
       %
       &&&& \mid & {
         \ipush{\expr}{>}{\expr} \mid
         \ipush{\expr}{<}{\expr}
       }
-      & \clink{ir}{IPush} \\
+      & \clink{ir}{IPush}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \iremove{\expr}{\expr}
       }
-      & \clink{ir}{IRemove} \\
+      & \clink{ir}{IRemove}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \ireturn{\expr}
       }
-      & \clink{ir}{IReturn} \\
+      & \clink{ir}{IReturn}
+      \\
       %
       &&&& \mid & {
         \iassert{\expr}
       }
-      & \clink{ir}{IAssert} \\
+      & \clink{ir}{IAssert}
+      \\
       %
       &&&& \mid & {
         \iprint{\expr}
       }
-      & \clink{ir}{IPrint} \\
+      & \clink{ir}{IPrint}
+      \\
       %
       &&&& \mid & {
         \inop
       }
-      & \clink{ir}{INop} \\
+      & \clink{ir}{INop}
+      \\
       %
       &&&& \mid & {
         \iseq{\inst^*}
       }
-      & \clink{ir}{ISeq} \\
+      & \clink{ir}{ISeq}
+      \\
       %
       &&&& \mid & {
         \iif{\expr}{\inst}{\inst}
       }
-      & \clink{ir}{IIf} \\
+      & \clink{ir}{IIf}
+      \\
       %
       &&&& \mid & {
         \iloop{x}{\expr}{\inst}
       }
-      & \clink{ir}{ILoop} \\
+      & \clink{ir}{ILoop}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         % TODO change code
         \icall{\refer}{\expr}{\inst\repsep{,}}
       }
-      & \clink{ir}{ICall} \\
+      & \clink{ir}{ICall}
+      \\
       %
       &&&& \mid & {
         % TODO change code
         % TODO remove this call after refactoring if possible
         \imethodcall{\refer}{\expr}{x}{\inst\repsep{,}}
       }
-      & \clink{ir}{IMethodCall} \\
+      & \clink{ir}{IMethodCall}
+      & \inred{D}
+      \\
       %
       &&&& \mid & {
         % TODO change code
         % TODO remove this call after refactoring if possible
         \isdocall{\refer}{\expr}{x}{\inst\repsep{,}}
       }
-      & \clink{ir}{ISdoCall} \\
+      & \clink{ir}{ISdoCall}
+      & \inred{D}
+      \\
     \end{array}
   \]
   \caption{Instructions of $\ires$}
@@ -275,223 +296,323 @@ If you want to know more about the types, please refer to
 \begin{figure}[H]
   \vspace*{-2em}
   \[
-    \begin{array}{ll@{~}c@{~}l@{~}c@{~}ll}
+    \begin{array}{ll@{~}c@{~}l@{~}c@{~}llc}
       \text{Expressions}
       & \exprset & \ni & \expr & ::= & {
         \ecomp{\expr}{\expr}{\expr}
-      } & \clink{ir}{EComp} \\
+      } & \clink{ir}{EComp}
+      & \inred{?}
+      \\
       %
       (\clink{ir}{Expr})
       %
       &&&& \mid & {
         \eiscomp{\expr}
-      } & \clink{ir}{EIsCompletion} \\
+      } & \clink{ir}{EIsCompletion}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \ereturnifabrupt{?}{\expr}
         \mid \ereturnifabrupt{!}{\expr}
-      } & \clink{ir}{EReturnIfAbrupt} \\
+      } & \clink{ir}{EReturnIfAbrupt}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \epop{<}{\expr}
         \mid \epop{>}{\expr}
-      } & \clink{ir}{EPop} \\
+      } & \clink{ir}{EPop}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \eparse{\expr}
-      } & \clink{ir}{EParse} \\
+      } & \clink{ir}{EParse}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \ent{\ident}{\bool^*}
-      } & \clink{ir}{ENt} \\
+      } & \clink{ir}{ENt}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \esourcetext{\expr}
-      } & \clink{ir}{ESourceText} \\
+      } & \clink{ir}{ESourceText}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \eyet{\ident}
-      } & \clink{ir}{EYet} \\
+      } & \clink{ir}{EYet}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \econtains{\expr}{\expr}
-      } & \clink{ir}{EContains} \\
+      } & \clink{ir}{EContains}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \esubstring{\expr}{[\expr]^?}
-      } & \clink{ir}{ESubstring} \\
+      } & \clink{ir}{ESubstring}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \ir{(trim } \; \expr \ir{)}
         \mid \ir{(trim-start } \; \expr \ir{)}
         \mid \ir{(trim-end } \; \expr \ir{)}
-      } & \clink{ir}{ETrim} \\
+      } & \clink{ir}{ETrim}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \eref
-      } & \clink{ir}{ERef} \\
+      } & \clink{ir}{ERef}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \eunary{\uop}{\expr}
-      } & \clink{ir}{EUnary} \\
+      } & \clink{ir}{EUnary}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \ebinary{\bop}{\expr}{\expr}
-      } & \clink{ir}{EBinary} \\
+      } & \clink{ir}{EBinary}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \evariadic{\vop}{\expr^*}
-      } & \clink{ir}{EVariadic} \\
+      } & \clink{ir}{EVariadic}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \eclamp{\expr}{\expr}{\expr}
-      } & \clink{ir}{EClamp} \\
+      } & \clink{ir}{EClamp}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \emathop{\mop}{\expr^*}
-      } & \clink{ir}{EMathOp} \\
+      } & \clink{ir}{EMathOp}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \econvert{\cop}{\expr}
-      } & \clink{ir}{EConvert} \\
+      } & \clink{ir}{EConvert}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \etypeof{\expr}
-      } & \clink{ir}{ETypeOf} \\
+      } & \clink{ir}{ETypeOf}
+      & \inred{?}
+      \\
       &&&& \mid & {
         \etypecheck{\expr}{\ty}
-      } & \clink{ir}{ETypeCheck} \\
+      } & \clink{ir}{ETypeCheck}
+      & \inred{?}
+      \\
       &&&& \mid & {
         \eduplicated{\expr}
-      } & \clink{ir}{EDuplicated} \\
+      } & \clink{ir}{EDuplicated}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \eisarrayindex{\expr}
-      } & \clink{ir}{EIsArrayIndex} \\
+      } & \clink{ir}{EIsArrayIndex}
+      & \inred{?}
+      \\
       &&&& \mid & {
         \eclo{\ident}{\ident\repsep{,}}
-      } & \clink{ir}{EClo} \\
+      } & \clink{ir}{EClo}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \econt{\ident}
-      } & \clink{ir}{ECont} \\
+      } & \clink{ir}{ECont}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \edebug{\expr}
-      } & \clink{ir}{EDebug} \\
+      } & \clink{ir}{EDebug}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \ir{(random)}
-      } & \clink{ir}{ERandom} \\
+      } & \clink{ir}{ERandom}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \astexpr
-      } & \clink{ir}{AstExpr} \\
+      } & \clink{ir}{AstExpr}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \allocexpr
-      } & \clink{ir}{AllocExpr} \\
+      } & \clink{ir}{AllocExpr}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \litexpr
-      } & \clink{ir}{LiteralExpr} \\
+      } & \clink{ir}{LiteralExpr}
+      & \inred{?}
+      \\
 
       \text{AST Expressions}
       &&& \astexpr & ::= & {
         \esyntactic{\ident}{\expr}
-      } & \clink{ir}{ESyntactic} \\
+      } & \clink{ir}{ESyntactic}
+      & \inred{?}
+      \\
       %
       (\clink{ir}{AstExpr})
       %
       &&&& \mid & {
         \elexical{\ident}{\expr}
         \refer
-      } & \clink{ir}{ELexical} \\
+      } & \clink{ir}{ELexical}
+      & \inred{?}
+      \\
       
       \text{Allocate Expressions}
       &&& \allocexpr & ::= & {
         \emap{\ident}{ [\pair{\expr}{\expr}]\repsep{,} }
-      } & \clink{ir}{EMap} \\
+      } & \clink{ir}{EMap}
+      & \inred{?}
+      \\
       %
       (\clink{ir}{AllocExpr})
       %
       &&&& \mid & {
         \elist{\expr\repsep{,}}
-      } & \clink{ir}{EList} \\
+      } & \clink{ir}{EList}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \elistconcat{\expr^*}
-      } & \clink{ir}{EListConcat} \\
+      } & \clink{ir}{EListConcat}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \esymbol{\expr}
-      } & \clink{ir}{ESymbol} \\
+      } & \clink{ir}{ESymbol}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \ecopy{\expr}
-      } & \clink{ir}{ECopy} \\
+      } & \clink{ir}{ECopy}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \ekeys{\expr}
         \mid \ekeys[-int]{\expr}
-      } & \clink{ir}{EKeys} \\
+      } & \clink{ir}{EKeys}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \egetchildren{\expr}
-      } & \clink{ir}{EGetChildren} \\
+      } & \clink{ir}{EGetChildren}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \egetitems{\expr}{\expr}
-      } & \clink{ir}{EGetItems} \\
+      } & \clink{ir}{EGetItems}
+      & \inred{?}
+      \\
       
       \text{Literal Expressions}
       &&& \litexpr & ::= & {
         \mval
-      } & \clink{ir}{EMath} \\
+      } & \clink{ir}{EMath}
+      & \inred{?}
+      \\
       %
       (\clink{ir}{LiteralExpr})
       %
       &&&& \mid & {
         \einfinity{+}
         \mid \einfinity{-}
-      } & \clink{ir}{EInfinity} \\
+      } & \clink{ir}{EInfinity}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \num
-      } & \clink{ir}{ENumber} \\
+      } & \clink{ir}{ENumber}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \bigint
-      } & \clink{ir}{EBigInt} \\
+      } & \clink{ir}{EBigInt}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         % NOTE : should we expose string normalizing?
         ``\str''
-      } & \clink{ir}{EStr} \\
+      } & \clink{ir}{EStr}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \bool
-      } & \clink{ir}{EBool} \\
+      } & \clink{ir}{EBool}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \eundef
-      } & \clink{ir}{EUndef} \\
+      } & \clink{ir}{EUndef}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \enull
-      } & \clink{ir}{ENull} \\
+      } & \clink{ir}{ENull}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \eabsent
-      } & \clink{ir}{EAbsent} \\
+      } & \clink{ir}{EAbsent}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \eenum{\ident}
-      } & \clink{ir}{EConst} \\
+      } & \clink{ir}{EConst}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \ecodeunit{\idx}
-      } & \clink{ir}{ECodeUnit} \\
+      } & \clink{ir}{ECodeUnit}
+      & \inred{?}
+      \\
 
     \end{array}
   \]

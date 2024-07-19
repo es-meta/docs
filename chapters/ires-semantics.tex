@@ -83,6 +83,7 @@ expressions, and references in the following form:
 \end{itemize}
 
 % TODO - IReturnIfAbrupt instead of EReturnIfAbrupt
+% TODO - OR remove completion value
 
 
 
@@ -132,7 +133,6 @@ expressions, and references in the following form:
       \text{Heaps}
       & \heap & \in & \heapset & = & {
         \addrset \pto \objset
-        % TODO \times \idxset for `size`
       } \\
 
       \text{Objects}
@@ -143,10 +143,12 @@ expressions, and references in the following form:
         \uplus \yetobjset
       } \\
 
+      % TODO Remove SubMap and use "INNER" ESMeta internal key
+      % TODO Split Map to Record(String -> Value) / Map(Value(ordered) -> Value)
+      % TODO Use LinkedHashMap instead of creationTime in MapObj.Prop
       \text{Map Objects}
       & \mapobj & \in & \mapobjset & = & {
         \pvalset
-        % TODO : \mvalset -> \timestampset..? \intset.?
         \pto (\valset \times \mvalset)
       } \\
 
@@ -260,17 +262,23 @@ expressions, and references in the following form:
         \uplus \{ \undefval, \nullval, \absent \}
       } \\
 
-      \text{Reference Values}
-      & \refval & \in & \refvalset & = & {
-        \todo % set of \var
-        \uplus ( \valset \times \pvalset )
-      } \\
-
     \end{array}
   \]
   \caption{Values of $\ires$}
   \vspace*{-2em}
 \end{figure}
+
+
+\[
+  \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
+    \text{Reference Values}
+    & \refvalset & \ni & \refval & ::= & {
+      \var
+      % TODO - apply this change to code
+      \mid \refvalprop{\val}{\val}
+    } \\
+  \end{array}
+\]
 %
 
 
@@ -289,7 +297,8 @@ function that maps a state to another state:
 \]
 
 For brevity, we use the notation $\with{A}{B}$ to represent the replacement of a
-specific component with $B$ in a tuple $A$.
+component in a tuple $A$ with $B$ if the types of the component and $B$ are
+same.
 %
 For example, if $\st = (\ctxt, \callctxts, \genv, \heap)$, then
 $\with{\st}{\heap'}$ denotes a new state with the heap component replaced by
@@ -317,8 +326,8 @@ where ${
   \left\{
     \begin{array}{l@{~}c@{~}l}
       %
-      \st
-      &=& (\ctxt, \callctxts, \genv, \heap)
+      (\ctxt, \callctxts, \genv, \heap)
+      &=& \st
       \\
       %
       (\heap_1, \_)
@@ -333,7 +342,6 @@ where ${
 
 A \I{let-binding instruction} $\ilet{x}{\expr}$ introduces a new \I{local
 variable} $x$ in the current local environment $\env$.
-
 \[
   \isem{
     \ilet{x}{\expr_1}
@@ -346,12 +354,12 @@ where ${
   \left\{
     \begin{array}{l@{~}c@{~}l}
       %
-      \st
-      &=& (\ctxt, \callctxts, \genv, \heap)
+      (\ctxt, \callctxts, \genv, \heap)
+      &=& \st
       \\
       %
-      \ctxt
-      &=& (\func, \env, \lab)
+      (\func, \env, \lab)
+      &=& \ctxt
       \\
       %
       (\heap_1, \val_1)
@@ -370,7 +378,6 @@ where ${
 
 An \I{assignment instruction} $\iassign{\refer}{\expr}$ updates a given
 reference $\refer$ with the result of an expression $\expr$.
-
 \[
   \isem{
     \iassign{\refer_1}{\expr_2}
@@ -412,6 +419,11 @@ where ${
 
 
 
+
+
+
+
+\inred{ % START OF INRED
 
 
 
@@ -2175,6 +2187,16 @@ where ${
 }$ \\
 Note that ${\refer\ir{.}\ident}$ is just a pretty-print for ${\refer\ir{[}\expr\ir{]}}$ when ${\expr = \str = \ident}$. All semantics works same for these two cases.
 
+
+
+
+
+} % END OF INRED
+
+
+
+
+
 % ------------------------------------------------------------------------------
 \subsection{Auxiliary Functions}
 \labsec{ires:semantics:aux}
@@ -2182,28 +2204,76 @@ Note that ${\refer\ir{.}\ident}$ is just a pretty-print for ${\refer\ir{[}\expr\
 
 We define the following auxiliary functions:
 
-\begin{itemize}
+\begin{equation*}\labeq{cnextOf}
+  \fbox{$\cnextOf: \ctxtset \pto \ctxtset$}
+\end{equation*}
+\[
+  \begin{array}{l@{~}c@{~}ll}
+    \cnextOf(\ctxt)
+    &=& (\func, \env, \nextOf(\lab))
+  \end{array}
+\]
+where $\ctxt = (\func, \env, \lab)$.
 
-  \item $\cnextOf: \ctxtset \pto \ctxtset$ takes a context and returns a same
-    context but with the next label.
-    \begin{equation*} \labeq{cnextOf}
-      \cnextOf(\ctxt) = (\func, \env, \nextOf(\lab))
-    \end{equation*}
-    where $\ctxt = (\func, \env, \lab)$.
+\begin{equation*}\labeq{update}
+  \fbox{$\update: \stset \times \refvalset \times \valset \pto \stset$}
+\end{equation*}
+\[
+  \begin{array}{l@{~}c@{~}ll}
+    \update(\st, \gvar{x}, \val)
+    &=& \st[\genv[\gvar{x} \mapsto \val]]
+    & \IF \gvar{x} \in \domOf{\genv}
     \\
-
-  \item $\update: \stset \times \refvalset \times \valset \pto \stset$ takes a
-    state, a reference value, and a value, and updates the state with the value
-    for the reference value.
-    \begin{equation*}\labeq{update}
-      \update(\st, \refval, \val) = \begin{cases}
-        \todo
-      \end{cases}
-    \end{equation*}
-    where $\st = ((\func, \env, \lab), \callctxts, \genv, \heap)$
+    %
+    \update(\st, x, \val)
+    &=& \st[\ctxt[\env[x \mapsto \val]]]
+    & \IF x \in \domOf{\env}
     \\
+    %
+    \update(\st, \tvar{\idx}, \val)
+    &=& \st[\ctxt[\env[\tvar{\idx} \mapsto \val]]]
+    \\
+    %
+    % TODO - https://github.com/es-meta/esmeta/issues/65
+    % TODO - check if it is possible to remove mutable completion record cases
+    \update(\st, \refvalprop{\addr}{\val}, \val')
+    &=& \st[\heap[\addr \mapsto \obj']]
+    & \IF \left\{
+      \hspace{-.5em}
+      \begin{array}{l@{~}c@{~}l@{~}l}
+        \obj
+        &=& \heap(\addr)
+        & \land \\
+        %
+        \obj'
+        &=& \updateobj(\obj, \val, \val')
+      \end{array}
+    \right.
+  \end{array}
+\]
+where ${
+  \left\{
+    \hspace{-.5em}
+    \begin{array}{l@{~}c@{~}l@{~}l}
+      (\ctxt, \callctxts, \genv, \heap)
+      &=& \st
+      \\
+      %
+      (\func, \env, \lab)
+      &=& \ctxt
+    \end{array}
+  \right.
+}$
 
-\end{itemize}
+\begin{equation*}\labeq{updateobj}
+  \fbox{$\updateobj: \objset \times \valset \times \valset \pto \objset$}
+\end{equation*}
+\[
+  \begin{array}{l@{~}c@{~}ll}
+    \updateobj(\obj, \val, \val')
+    &=& \todo
+  \end{array}
+\]
 
 
 
@@ -2211,6 +2281,11 @@ We define the following auxiliary functions:
 
 
 
+
+
+
+
+\inred{ % START OF INRED
 
 
 
@@ -2267,7 +2342,7 @@ ${\aux{chainEval}}$ is a helper to evaluate common pattern ${\tupleOf{\expr}}$. 
     \aux{lookup}(\st, \refval) & = & {
       \begin{cases}
         \aux{lookup}(\st, \var) & \text{if} \; \refval = \var \\
-        \aux{lookup}(\st, \refpropval{\val}{\pval}) & \text{if} \; \refval = \val \\
+        \aux{lookup}(\st, \refvalprop{\val}{\pval}) & \text{if} \; \refval = \val \\
       \end{cases}
     } \\
 
@@ -2283,7 +2358,7 @@ ${\aux{chainEval}}$ is a helper to evaluate common pattern ${\tupleOf{\expr}}$. 
       \st = ((\func, \env, \_), \_, \genv, \_)
     } \\
 
-    \aux{lookup}(\st, \refpropval{\val}{\pval}) & = & {
+    \aux{lookup}(\st, \refvalprop{\val}{\pval}) & = & {
       \begin{cases}
         \todo & \text{if} \; \val = \compval \\
         \todo & \text{if} \; \val = \addr \\
@@ -2291,32 +2366,6 @@ ${\aux{chainEval}}$ is a helper to evaluate common pattern ${\tupleOf{\expr}}$. 
         \todo & \text{if} \; \val = \str \\
       \end{cases}
     } \\
-
-    \aux{update}(\st, \refval, \val) & = & {
-      \begin{cases}
-        \aux{update}(\st, \var, \val) & \text{if} \; \refval = \var \\
-        \aux{update}(\st, \val\ir{\[}\pval\ir{\]}, \val) & \text{if} \; \refval = \val \ir{\[} \pval \ir{\]} \\
-      \end{cases}
-    } \\
-
-    \aux{update}(\st, \var, \val) & = & {
-      \begin{cases}
-        ((\func, \env, \lab), \callctxts, \genv[\gvar{x} \mapsto \val], \heap) & \text{if} \; \var = \gvar{x} \land \gvar{x} \in \domOf\genv \\
-        ((\func, \env[\ident \mapsto \val], \lab), \callctxts, \genv, \heap) & \text{if} \; \var = \ident \land \ident \in \domOf{\env} \\
-        ((\func, \env[\tvar{\idx} \mapsto \val], \lab), \callctxts, \genv, \heap) & \text{if} \; \var = \tvar{\idx} \\
-      \end{cases}
-    } \\
-    && \text{where} \; {
-      \st = ((\func, \env, \lab), \callctxts, \genv, \heap)
-    } \\
-
-    \aux{update}(\st, \refpropval{\val}{\pval}, \val) & = & {
-      \todo
-    } \\
-    && \text{where} \; {
-      \st = \todo %((\func, \env, \_), \_, \genv, \_)
-    } \\
-
 
     \aux{IsBuiltin}(\func) & = & {
       \todo
@@ -2335,6 +2384,12 @@ ${\aux{chainEval}}$ is a helper to evaluate common pattern ${\tupleOf{\expr}}$. 
 
   \end{array}
 \]
+
+
+} % END OF INRED
+
+
+
 
 %%% mode: latex
 %%% TeX-master: "main"
