@@ -796,6 +796,7 @@ If you want to know more about the types, please refer to
 \subsection{Types}
 \labsec{ires:syntax:ty}
 % ------------------------------------------------------------------------------
+% NOTE : Type system is planned to be refactored; do not write this section yet.
 
 \begin{figure}[H]
   \vspace*{-2em}
@@ -811,133 +812,7 @@ If you want to know more about the types, please refer to
       %
       &&&& \mid & {
         \todo
-      } & \clink{ty}{AstValueTy} \\
-      %
-      &&&& \mid & {
-        \ir{True}
-        \mid \ir{False}
-        \mid \ir{Boolean}
-      } & \clink{ty}{BoolTy} \\
-      %
-      &&&& \mid & {
-        \ty_{Comp}
-      } & \clink{ty}{CompTy} \\
-      %
-      &&&& \mid & {
-        \ir{INF}
-        \mid \ir{+INF}
-        \mid \ir{-INF}
-      } & \clink{ty}{InfinityTy} \\
-      %
-      &&&& \mid & {
-        \ir{Nil}
-        \mid \ir{List}[\ir{[} \ty_{Value} \ir{]}]^?
-      } & \clink{ty}{ListTy} \\
-      %
-      &&&& \mid & {
-        \ir{Math} [ \ir{[} \bigint\repsep{,} \ir{]} ]^?
-        \mid \ir{Int}
-        \mid \ir{NonPosInt}
-        \mid \ir{NonNegInt}
-        \mid \ir{NegInt}
-        \mid \ir{PosInt}
-      } & \clink{ty}{MathTy} \\
-      %
-      &&&& \mid & {
-        \ir{AnyName}
-        \mid x\repsep{ | }
-      } & \clink{ty}{NameTy} \\
-      %
-      &&&& \mid & {
-        \ir{Number} [ \ir{[} \num\repsep{,} \ir{]} ]^?
-        \mid \ir{NumberInt}
-      } & \clink{ty}{NumberTy} \\
-      %
-      &&&& \mid & {
-        \ty_{PureValue}
-      } & \clink{ty}{PureValueTy} \\
-      %
-      &&&& \mid & {
-        \ir{AnyRecord}
-        \mid \ir{\{} [ \ir{[[} x \ir{]]} [\ir{:} \; \ty_{Value} ]^? ]\repsep{,} \ir{\}}
-      } & \clink{ty}{RecordTy} \\
-      %
-      &&&& \mid & {
-        \ty_{SubMap}
-      } & \clink{ty}{SubMapTy} \\
-      &&&& \mid & {
-        \ty_{Value}
       } & \clink{ty}{ValueTy} \\
-
-      \text{Completion Types}
-      &&& \ty_{Comp} & ::= & {
-        \ir{CompletionRecord}
-      } & \\
-      %
-      (\clink{ty}{CompTy})
-      %
-      &&&& \mid & {
-        \ir{Normal}
-      } & \\
-      %
-      &&&& \mid & {
-        \ir{Abrupt}
-      } & \\
-
-      \text{Value Types}
-      &&& \ty_{Value} & ::= & {
-        \ir{Any}
-      } & \\
-      %
-      (\clink{ty}{ValueTy})
-      %
-      &&&& \mid & {
-        \ir{Bot}
-      } & \\
-      %
-      &&&& \mid & {
-        \ty_{Comp} [\ty_{PureValue}]^? [\ty_{SubMap}]^?
-      } & \\
-      %
-      &&&& \mid & {
-        \ty_{PureValue} [\ty_{SubMap}]^?
-      } & \\
-      %
-      &&&& \mid & {
-        \ty_{SubMap}
-      } & \\
-      
-      \text{PureValue Types}
-      &&& \ty_{PureValue} & ::= & {
-        \ir{PureValue}
-      } & \\
-      %
-      (\clink{ty}{PureValueTy})
-      %
-      &&&& \mid & {
-        \ty_{PureValueNonTop}
-      } & \\
-
-      \text{Non-Top PureValue Types}
-      &&& \ty_{PureValueNonTop} & ::= & {
-        \ir{ESValue}
-      } & \\
-      %
-      &&&& \mid & {
-        \ir{Clo} [ \ir{\[}  \ir{\]} ]^?
-      } & \\
-      %
-      &&&& \mid & {
-        \todo
-      } & \\
-
-      \text{SubMap Types}
-      &&& \ty_{SubMap} & ::= & {
-        \ir{SubMap\[} \ty_{PureValue} \; \ir{\|\-\>} \; \ty_{PureValue} \ir{\]}
-      } & \\
-      %
-      (\clink{ty}{SubMapTy})
-      %
 
     \end{array}
   \]
