@@ -428,7 +428,7 @@ where ${
 where ${
   \st = (\ctxt, \callctxts, \genv, \heap)
 }$ , ${
-  \rsem{\refer}(\st) = (\semsucc, \heap', \addr \ir{\[} \pval \ir{\]})
+  \rsem{\refer}(\st) = (\heap', \addr \ir{\[} \pval \ir{\]})
 }$ and ${
   \heap'(\addr) = \mapobj
 }$
@@ -449,10 +449,10 @@ where ${
 where ${
   \st = (\ctxt, \callctxts, \genv, \heap)
 }$ , ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \addr)
+  \esem{\expr}(\st) = (\heap', \addr)
 }$ , ${
   % NOTE : should notate unchecked abrupt explicitly?
-  \esem{\expr'}(\stwith{\heap'}) = (\semsucc, \heap'', \pval)
+  \esem{\expr'}(\stwith{\heap'}) = (\heap'', \pval)
 }$ and ${
   \heap''(\addr) = \lstobj
 }$
@@ -472,10 +472,10 @@ where ${
 where ${
   \st = (\ctxt, \callctxts, \genv, \heap)
 }$ , ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \addr)
+  \esem{\expr}(\st) = (\heap', \addr)
 }$ , ${
   % NOTE : should notate unchecked abrupt explicitly?
-  \esem{\expr'}(\stwith{\heap'}) = (\semsucc, \heap'', \pval)
+  \esem{\expr'}(\stwith{\heap'}) = (\heap'', \pval)
 }$ and ${
   \heap''(\addr) = \lstobj
 }$
@@ -489,9 +489,9 @@ where ${
 \]
 where ${
   % NOTE : should notate unchecked abrupt explicitly?
-  \esem{\expr}(\st) = (\semsucc, \heap', \pval)
+  \esem{\expr}(\st) = (\heap', \pval)
 }$ , ${
-  \esem{\expr'}(\stwith{\heap'}) = (\semsucc, \heap'', \addr)
+  \esem{\expr'}(\stwith{\heap'}) = (\heap'', \addr)
 }$ and ${
   \heap''(\addr) = \lstobj
 }$
@@ -517,7 +517,7 @@ where ${
   \end{array}
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \val)
+  \esem{\expr}(\st) = (\heap', \val)
 }$ , ${
   % setReturn
   % (1) set `Typemap' (to track its constructor) :
@@ -539,7 +539,7 @@ where ${
 where ${
   \st = (\ctxt, \callctxts, \genv, \heap)
 }$ and ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \ir{true})
+  \esem{\expr}(\st) = (\heap', \ir{true})
 }$
 
 \paragraph{Print Instruction}
@@ -552,7 +552,7 @@ where ${
 where ${
   \st = (\ctxt, \callctxts, \genv, \heap)
 }$ and ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \val)
+  \esem{\expr}(\st) = (\heap', \val)
 }$ and $\val$ is printed to \textbf{interpreter}'s console output using $\elink{state}{State}{getString}{45e}$.
 
 \paragraph{No-Operation Instruction}
@@ -607,7 +607,7 @@ where ${
 where ${
   \esem{
     \expr
-  }(\st) = (\semsucc, \heap', \bool)
+  }(\st) = (\heap', \bool)
 }$
 
 \paragraph{Loop Instruction}
@@ -628,7 +628,7 @@ where ${
 where ${
   \esem{
     \expr
-  }(\st) = (\semsucc, \heap', \bool)
+  }(\st) = (\heap', \bool)
 }$ \\
 Note that $\ident$ indicates where this loop comes from (e.g., while, for each, etc.). It does not affect the semantics and is there for debugging purposes.
 
@@ -653,7 +653,7 @@ Note that $\ident$ indicates where this loop comes from (e.g., while, for each, 
   \end{array}
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \val)
+  \esem{\expr}(\st) = (\heap', \val)
 }$
 
 \paragraph{Method Call Instruction}
@@ -681,7 +681,7 @@ where ${
 % ------------------------------------------------------------------------------
 
 \[
-  \fbox{$\esem{\expr}: \stset \pto (\{ \semsucc, \semfail \} \times \heapset \times \valset)$}
+  \fbox{$\esem{\expr}: \stset \pto (\heapset \times \valset)$}
 \]
 
 \paragraph{Completion Expression}
@@ -691,14 +691,14 @@ where ${
   }(\st)
   =
   \begin{cases}
-    (\semsucc, \heap''', (\enumval, \pval, \str)) & \text{if} \; \val = \enumval \land \val' = \str \\
-    (\semsucc, \heap''', (\enumval, \pval, \enum{empty})) & \text{if} \; \val = \enumval \land \val' = \enum{empty} \\
+    (\heap''', (\enumval, \pval, \str)) & \text{if} \; \val = \enumval \land \val' = \str \\
+    (\heap''', (\enumval, \pval, \enum{empty})) & \text{if} \; \val = \enumval \land \val' = \enum{empty} \\
   \end{cases}
 \]
 where ${
-  \esem{\expr}(\stwith{\heap}) = (\semsucc, \heap', \val) \text{, }
-  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val') \text{ and }
-  \esem{\expr}(\stwith{\heap''}) = (\semsucc, \heap''', \pval)
+  \esem{\expr}(\stwith{\heap}) = (\heap', \val) \text{, }
+  \esem{\expr}(\stwith{\heap'}) = (\heap'', \val') \text{ and }
+  \esem{\expr}(\stwith{\heap''}) = (\heap''', \pval)
 }$
 
 \paragraph{IsCompletion Expression}
@@ -708,12 +708,12 @@ where ${
   }(\st)
   =
   \begin{cases}
-    (\semsucc, \heap', \true) & \text{if} \; \val = \compval \\
-    (\semsucc, \heap', \false) & \text{otherwise}
+    (\heap', \true) & \text{if} \; \val = \compval \\
+    (\heap', \false) & \text{otherwise}
   \end{cases}
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \val)
+  \esem{\expr}(\st) = (\heap', \val)
 }$
 
 \paragraph{ReturnIfAbrupt Expression}
@@ -739,10 +739,10 @@ where ${
   \esem{
     \epop{<}{\expr}
   }(\st)
-  = (\semsucc, \heap'[\addr \mapsto \val],  \val)
+  = (\heap'[\addr \mapsto \val],  \val)
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \addr)
+  \esem{\expr}(\st) = (\heap', \addr)
 }$ , ${
   \heap'(\addr) = \lstobj
 }$ and ${
@@ -753,10 +753,10 @@ where ${
   \esem{
     \epop{>}{\expr}
   }(\st)
-  = (\semsucc, \heap'[\addr \mapsto \val],  \val)
+  = (\heap'[\addr \mapsto \val],  \val)
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \addr)
+  \esem{\expr}(\st) = (\heap', \addr)
 }$ , ${
   \heap'(\addr) = \lstobj
 }$ and ${
@@ -794,8 +794,7 @@ where ${
   }}
   = \emptyset
 \]
-Note that evaluation of yet expression is an \textbf{immediate fail} (of entire interpreter),
-and this is \textbf{different} from cases where result of evaluation is ${(\semfail, \heap, \val)}$, where ${\val}$ is propagated up as return.
+Note that evaluation of yet expression is an \textbf{immediate fail} of entire interpreter.
 
 \paragraph{Contains Expression}
 \[
@@ -826,10 +825,10 @@ and this is \textbf{different} from cases where result of evaluation is ${(\semf
   \esem{
     \eref
   }(\st)
-  = (\semsucc, \heap', \val)
+  = (\heap', \val)
 \]
 where ${
-  \rsem{\refer}(\st) = (\semsucc, \heap', \refval)
+  \rsem{\refer}(\st) = (\heap', \refval)
 }$ and ${
   \aux{lookup}(\st, \refval) = \val
 }$
@@ -842,11 +841,11 @@ where ${
     }{\expr}
   }(\st)
   = {
-    (\semsucc, \heap', |\mval|)
+    (\heap', |\mval|)
   } \\
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \mval)
+  \esem{\expr}(\st) = (\heap', \mval)
 }$
 
 \[
@@ -856,11 +855,11 @@ where ${
     }{\expr}
   }(\st)
   = {
-    (\semsucc, \heap', \lfloor\mval\rfloor)
+    (\heap', \lfloor\mval\rfloor)
   } \\
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \mval)
+  \esem{\expr}(\st) = (\heap', \mval)
 }$
 
 \[
@@ -872,25 +871,25 @@ where ${
   =
   \begin{cases}
 
-    (\semsucc, \heap', -\mval)
+    (\heap', -\mval)
     & \text{if} \; \val = \mval \\
 
-    (\semsucc, \heap', -\num)
+    (\heap', -\num)
     & \text{if} \; \val = \num \\
 
-    (\semsucc, \heap', -\bigint)
+    (\heap', -\bigint)
     & \text{if} \; \val = \bigint \\
 
-    (\semsucc, \heap', \infval{-})
+    (\heap', \infval{-})
     & \text{if} \; \val = \infval{+} \\
 
-    (\semsucc, \heap', \infval{+})
+    (\heap', \infval{+})
     & \text{if} \; \val = \infval{-} \\
 
   \end{cases} \\
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \val)
+  \esem{\expr}(\st) = (\heap', \val)
 }$
 
 \[
@@ -900,11 +899,11 @@ where ${
     }{\expr}
   }(\st)
   = {
-    (\semsucc, \heap', \neg\bool)
+    (\heap', \neg\bool)
   } \\
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \bool)
+  \esem{\expr}(\st) = (\heap', \bool)
 }$
 
 \[
@@ -920,7 +919,7 @@ where ${
   } \\
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \val)
+  \esem{\expr}(\st) = (\heap', \val)
 }$
 
 \paragraph{Binary Expression}
@@ -932,20 +931,20 @@ where ${
   =
   \begin{cases}
 
-    (\semsucc, \heap', \false)
+    (\heap', \false)
     & \text{if} \; \val = \false
     \\
 
-    (\semsucc, \heap', \bool \land \bool')
+    (\heap', \bool \land \bool')
     & \text{if} \; \val = \bool
     \; \text{where} \;
-    \esem{\expr'}(\stwith{\heap'}) = (\semsucc, \heap'', \bool')
+    \esem{\expr'}(\stwith{\heap'}) = (\heap'', \bool')
     \\
 
   \end{cases}
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \val)
+  \esem{\expr}(\st) = (\heap', \val)
 }$ \\
 
 \[
@@ -955,20 +954,20 @@ where ${
   =
   \begin{cases}
 
-    (\semsucc, \heap', \true)
+    (\heap', \true)
     & \text{if} \; \val = \true
     \\
 
-    (\semsucc, \heap', \bool \lor \bool')
+    (\heap', \bool \lor \bool')
     & \text{if} \; \val = \bool
     \; \text{where} \;
-    \esem{\expr'}(\stwith{\heap'}) = (\semsucc, \heap'', \bool')
+    \esem{\expr'}(\stwith{\heap'}) = (\heap'', \bool')
     \\
 
   \end{cases}
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \val)
+  \esem{\expr}(\st) = (\heap', \val)
 }$ \\
 
 \subparagraph{Binary Expression with Special Subexpression Evaluation}
@@ -990,37 +989,37 @@ where ${
   =
   \begin{cases}
 
-    (\semsucc, \heap', \num +_\num \num')
+    (\heap', \num +_\num \num')
     & \text{if} \; \val = \num \land \val' = \num'
     \\
 
-    (\semsucc, \heap', \mval +_\mval \mval')
+    (\heap', \mval +_\mval \mval')
     & \text{if} \; \val = \mval \land \val' = \mval'
     \\
 
-    (\semsucc, \heap', \infval{+})
+    (\heap', \infval{+})
     & \text{if} \;
     \val = \mval \land \val' = \infval{+} \lor
     \val = \infval{+} \land \val' = \mval \lor
     \val = \infval{+} \land \val' = \infval{+}
     \\
 
-    (\semsucc, \heap', \infval{-})
+    (\heap', \infval{-})
     & \text{if} \;
     \val = \mval \land \val' = \infval{-} \lor
     \val = \infval{-} \land \val' = \mval \lor
     \val = \infval{-} \land \val' = \infval{-}
     \\
 
-    (\semsucc, \heap', \bigint +_\bigint \bigint')
+    (\heap', \bigint +_\bigint \bigint')
     & \text{if} \; \val = \bigint \land \val' = \bigint'
     \\
 
   \end{cases}
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
-  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+  \esem{\expr}(\st) = (\heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\heap'', \val')
 }$
 
 \[
@@ -1032,37 +1031,37 @@ where ${
   =
   \begin{cases}
 
-    (\semsucc, \heap', \num -_\num \num')
+    (\heap', \num -_\num \num')
     & \text{if} \; \val = \num \land \val' = \num'
     \\
 
-    (\semsucc, \heap', \mval -_\mval \mval')
+    (\heap', \mval -_\mval \mval')
     & \text{if} \; \val = \mval \land \val' = \mval'
     \\
 
-    (\semsucc, \heap', \infval{+})
+    (\heap', \infval{+})
     & \text{if} \;
     \val = \mval \land \val' = \infval{-} \lor
     \val = \infval{+} \land \val' = \mval \lor
     \val = \infval{+} \land \val' = \infval{-}
     \\
 
-    (\semsucc, \heap', \infval{-})
+    (\heap', \infval{-})
     & \text{if} \;
     \val = \mval \land \val' = \infval{+} \lor
     \val = \infval{-} \land \val' = \mval \lor
     \val = \infval{-} \land \val' = \infval{+}
     \\
 
-    (\semsucc, \heap', \bigint -_\bigint \bigint')
+    (\heap', \bigint -_\bigint \bigint')
     & \text{if} \; \val = \bigint \land \val' = \bigint'
     \\
 
   \end{cases}
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
-  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+  \esem{\expr}(\st) = (\heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\heap'', \val')
 }$
 
 
@@ -1075,15 +1074,15 @@ where ${
   =
   \begin{cases}
 
-    (\semsucc, \heap', \num *_\num \num')
+    (\heap', \num *_\num \num')
     & \text{if} \; \val = \num \land \val' = \num'
     \\
 
-    (\semsucc, \heap', \mval *_\mval \mval')
+    (\heap', \mval *_\mval \mval')
     & \text{if} \; \val = \mval \land \val' = \mval'
     \\
 
-    (\semsucc, \heap', \infval{+})
+    (\heap', \infval{+})
     & \text{if} \;
     \val = \mval \land \mval > 0_\mval \land \val' = \infval{+} \lor
     \val = \infval{+} \land \val' = \mval \land \mval > 0_\mval \lor
@@ -1093,7 +1092,7 @@ where ${
     \val = \infval{-} \land \val' = \infval{-}
     \\
 
-    (\semsucc, \heap', \infval{-})
+    (\heap', \infval{-})
     & \text{if} \;
     \val = \mval \land \mval > 0_\mval \land \val' = \infval{-} \lor
     \val = \infval{-} \land \val' = \mval \land \mval > 0_\mval \lor
@@ -1103,15 +1102,15 @@ where ${
     \val = \infval{+} \land \val' = \infval{-}
     \\
 
-    (\semsucc, \heap', \bigint *_\bigint \bigint')
+    (\heap', \bigint *_\bigint \bigint')
     & \text{if} \; \val = \bigint \land \val' = \bigint'
     \\
 
   \end{cases}
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
-  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+  \esem{\expr}(\st) = (\heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\heap'', \val')
 }$
 
 \[
@@ -1123,41 +1122,41 @@ where ${
   =
   \begin{cases}
 
-    (\semsucc, \heap', \true)
+    (\heap', \true)
     & \text{if} \; \val = \num \land \val' = \num' \land \num = \ir{-0.} \land \num' = \ir{+0.}
     \\
 
-    (\semsucc, \heap', \num <_\num \num')
+    (\heap', \num <_\num \num')
     & \text{if} \; \val = \num \land \val' = \num' \land (\num \neq \ir{-0.} \lor \num' \neq \ir{+0.})
     \\
 
-    (\semsucc, \heap', \mval <_\mval \mval')
+    (\heap', \mval <_\mval \mval')
     & \text{if} \; \val = \mval \land \val' = \mval'
     \\
 
-    (\semsucc, \heap', \false)
+    (\heap', \false)
     & \text{if} \;
     \val = \mval \land \val' = \infval{-} \lor
     \val = \infval{+} \land \val' = \mval \lor
     \val = \infval{+} \land \val' = \infval{-}
     \\
 
-    (\semsucc, \heap', \true)
+    (\heap', \true)
     & \text{if} \;
     \val = \mval \land \val' = \infval{+} \lor
     \val = \infval{-} \land \val' = \mval \lor
     \val = \infval{-} \land \val' = \infval{+}
     \\
 
-    (\semsucc, \heap', \bigint <_\bigint \bigint')
+    (\heap', \bigint <_\bigint \bigint')
     & \text{if} \; \val = \bigint \land \val' = \bigint'
     \\
 
   \end{cases}
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
-  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+  \esem{\expr}(\st) = (\heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\heap'', \val')
 }$
 
 \[
@@ -1169,23 +1168,23 @@ where ${
   =
   \begin{cases}
 
-    (\semsucc, \heap', \num /_\num \num')
+    (\heap', \num /_\num \num')
     & \text{if} \; \val = \num \land \val' = \num'
     \\
 
-    (\semsucc, \heap', \mval /_\mval \mval')
+    (\heap', \mval /_\mval \mval')
     & \text{if} \; \val = \mval \land \val' = \mval'
     \\
 
-    (\semsucc, \heap', \bigint /_\bigint \bigint')
+    (\heap', \bigint /_\bigint \bigint')
     & \text{if} \; \val = \bigint \land \val' = \bigint'
     \\
 
   \end{cases}
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
-  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+  \esem{\expr}(\st) = (\heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\heap'', \val')
 }$
 
 \[
@@ -1197,23 +1196,23 @@ where ${
   =
   \begin{cases}
 
-    (\semsucc, \heap', \num \; \ir{mod}_\num \; \num')
+    (\heap', \num \; \ir{mod}_\num \; \num')
     & \text{if} \; \val = \num \land \val' = \num'
     \\
 
-    (\semsucc, \heap', \mval \; \ir{mod}_\mval \; \mval')
+    (\heap', \mval \; \ir{mod}_\mval \; \mval')
     & \text{if} \; \val = \mval \land \val' = \mval'
     \\
 
-    (\semsucc, \heap', \bigint \; \ir{mod}_\bigint \; \bigint')
+    (\heap', \bigint \; \ir{mod}_\bigint \; \bigint')
     & \text{if} \; \val = \bigint \land \val' = \bigint'
     \\
 
   \end{cases}
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
-  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+  \esem{\expr}(\st) = (\heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\heap'', \val')
 }$ \\
 Note that result of \ir{mod} might be negative.
 
@@ -1226,23 +1225,23 @@ Note that result of \ir{mod} might be negative.
   =
   \begin{cases}
 
-    (\semsucc, \heap', \num \; \ir{umod}_\num \; \num')
+    (\heap', \num \; \ir{umod}_\num \; \num')
     & \text{if} \; \val = \num \land \val' = \num'
     \\
 
-    (\semsucc, \heap', \mval \; \ir{umod}_\mval \; \mval')
+    (\heap', \mval \; \ir{umod}_\mval \; \mval')
     & \text{if} \; \val = \mval \land \val' = \mval'
     \\
 
-    (\semsucc, \heap', \bigint \; \ir{umod}_\bigint \; \bigint')
+    (\heap', \bigint \; \ir{umod}_\bigint \; \bigint')
     & \text{if} \; \val = \bigint \land \val' = \bigint'
     \\
 
   \end{cases}
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
-  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+  \esem{\expr}(\st) = (\heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\heap'', \val')
 }$ \\
 Note that result of \ir{umod} is always zero or positive.
 
@@ -1255,23 +1254,23 @@ Note that result of \ir{umod} is always zero or positive.
   =
   \begin{cases}
 
-    (\semsucc, \heap', \num^{\num'})
+    (\heap', \num^{\num'})
     & \text{if} \; \val = \num \land \val' = \num'
     \\
 
-    (\semsucc, \heap', \mval'')
+    (\heap', \mval'')
     & \text{if} \; \val = \mval \land \val' = \mval' \land \mval'' \approx \mval^{\mval'}
     \\
 
-    (\semsucc, \heap', \bigint'')
+    (\heap', \bigint'')
     & \text{if} \; \val = \bigint \land \val' = \bigint' \land \bigint'' \approx \bigint^{\bigint'}
     \\
 
   \end{cases}
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
-  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+  \esem{\expr}(\st) = (\heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\heap'', \val')
 }$ \\
 Note that ${\boppow}$ does not preserve the strictness of the ${\mvalset}$ and ${\bigintset}$, and may not be defined for some (very large) ${\mval}$ and ${\bigint}$.
 
@@ -1284,8 +1283,8 @@ Note that ${\boppow}$ does not preserve the strictness of the ${\mvalset}$ and $
   = \todo
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
-  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+  \esem{\expr}(\st) = (\heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\heap'', \val')
 }$
 
 \[
@@ -1297,8 +1296,8 @@ where ${
   = \todo
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
-  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+  \esem{\expr}(\st) = (\heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\heap'', \val')
 }$
 
 \[
@@ -1310,8 +1309,8 @@ where ${
   = \todo
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
-  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+  \esem{\expr}(\st) = (\heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\heap'', \val')
 }$
 
 \[
@@ -1323,8 +1322,8 @@ where ${
   = \todo
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
-  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+  \esem{\expr}(\st) = (\heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\heap'', \val')
 }$
 
 \[
@@ -1336,8 +1335,8 @@ where ${
   = \todo
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
-  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+  \esem{\expr}(\st) = (\heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\heap'', \val')
 }$
 
 \[
@@ -1349,8 +1348,8 @@ where ${
   = \todo
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
-  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+  \esem{\expr}(\st) = (\heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\heap'', \val')
 }$
 
 \[
@@ -1362,8 +1361,8 @@ where ${
   = \todo
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
-  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+  \esem{\expr}(\st) = (\heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\heap'', \val')
 }$
 
 \[
@@ -1375,8 +1374,8 @@ where ${
   = \todo
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
-  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+  \esem{\expr}(\st) = (\heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\heap'', \val')
 }$
 
 \[
@@ -1388,8 +1387,8 @@ where ${
   = \todo
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{ and }
-  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \val')
+  \esem{\expr}(\st) = (\heap', \val) \text{ and }
+  \esem{\expr}(\stwith{\heap'}) = (\heap'', \val')
 }$
 
 \paragraph{Variadic Expression}
@@ -1402,14 +1401,14 @@ where ${
   =
   \begin{cases}
 
-    (\semsucc, \heap', \infval{-})
+    (\heap', \infval{-})
     & \text{if} \infval{-} \in \pval^* \\
 
-    (\semsucc, \heap', \infval{+})
+    (\heap', \infval{+})
     & \text{if} \infval{-} \not\in \pval^*
     \land \aux{filterOut}(\pval^*, \infval{+}) = \epsilon \\
 
-    (\semsucc, \heap', \mval')
+    (\heap', \mval')
     & \text{if} \infval{-} \not\in \pval^*
     \land \aux{filterOut}(\pval^*, \infval{+}) \neq \epsilon
     \land \aux{filterOut}(\pval^*, \infval{+}) = \mval^*
@@ -1432,14 +1431,14 @@ Note that ${\vopmin}$ not limited to sequences consisting solely of ${\mvalset \
   =
   \begin{cases}
 
-    (\semsucc, \heap', \infval{+})
+    (\heap', \infval{+})
     & \text{if} \infval{+} \in \pval^* \\
 
-    (\semsucc, \heap', \infval{-})
+    (\heap', \infval{-})
     & \text{if} \infval{+} \not\in \pval^*
     \land \aux{filterOut}(\pval^*, \infval{-}) = \epsilon \\
 
-    (\semsucc, \heap', \mval')
+    (\heap', \mval')
     & \text{if} \infval{+} \not\in \pval^*
     \land \aux{filterOut}(\pval^*, \infval{-}) \neq \epsilon
     \land \aux{filterOut}(\pval^*, \infval{-}) = \mval^*
@@ -1477,19 +1476,19 @@ where ${
   =
   \begin{cases}
 
-    (\semsucc, \heap''', \mval') & \text{if} \; (\val, \val', \val'') = (\mval, \mval', \mval'') \land \mval < \mval' \\
-    (\semsucc, \heap''', \mval'') & \text{if} \; (\val, \val', \val'') = (\mval, \mval', \mval'') \land \mval > \mval'' \\
-    (\semsucc, \heap''', \mval) & \text{if} \; (\val, \val', \val'') = (\mval, \mval', \mval'') \land \mval' \le \mval \le \mval'' \\
+    (\heap''', \mval') & \text{if} \; (\val, \val', \val'') = (\mval, \mval', \mval'') \land \mval < \mval' \\
+    (\heap''', \mval'') & \text{if} \; (\val, \val', \val'') = (\mval, \mval', \mval'') \land \mval > \mval'' \\
+    (\heap''', \mval) & \text{if} \; (\val, \val', \val'') = (\mval, \mval', \mval'') \land \mval' \le \mval \le \mval'' \\
 
-    (\semsucc, \heap''', \mval'') & \text{if} \; (\val, \val', \val'') = (\infval{+}, \mval', \mval'') \\
-    (\semsucc, \heap''', \mval') & \text{if} \; (\val, \val', \val'') = (\infval{-}, \mval', \mval'') \\
+    (\heap''', \mval'') & \text{if} \; (\val, \val', \val'') = (\infval{+}, \mval', \mval'') \\
+    (\heap''', \mval') & \text{if} \; (\val, \val', \val'') = (\infval{-}, \mval', \mval'') \\
 
   \end{cases}
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \val) \text{, }
-  \esem{\expr'}(\stwith{\heap'}) = (\semsucc, \heap'', \val') \text{ and }
-  \esem{\expr''}(\stwith{\heap''}) = (\semsucc, \heap''', \val'')
+  \esem{\expr}(\st) = (\heap', \val) \text{, }
+  \esem{\expr'}(\stwith{\heap'}) = (\heap'', \val') \text{ and }
+  \esem{\expr''}(\stwith{\heap''}) = (\heap''', \val'')
 }$
 
 \paragraph{Mathematical Expression}
@@ -1499,10 +1498,10 @@ where ${
       \mopexpmone
     }{\expr^*}
   }(\st)
-  = (\semsucc, \heap', \mathfunc{exp}(\mval) - 1)
+  = (\heap', \mathfunc{exp}(\mval) - 1)
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
 }$
 
 \[
@@ -1511,10 +1510,10 @@ where ${
       \moplogten
     }{\expr^*}
   }(\st)
-  = (\semsucc, \heap', \mathfunc[10]{log}(\mval))
+  = (\heap', \mathfunc[10]{log}(\mval))
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
 }$
 
 \[
@@ -1523,10 +1522,10 @@ where ${
       \moplogtwo
     }{\expr^*}
   }(\st)
-  = (\semsucc, \heap', \mathfunc[2]{log}(\mval) - 1)
+  = (\heap', \mathfunc[2]{log}(\mval) - 1)
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
 }$
 
 \[
@@ -1535,10 +1534,10 @@ where ${
       \mopcos
     }{\expr^*}
   }(\st)
-  = (\semsucc, \heap', \mathfunc[2]{log}(\mval) - 1)
+  = (\heap', \mathfunc[2]{log}(\mval) - 1)
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
 }$
 
 \[
@@ -1547,10 +1546,10 @@ where ${
       \mopcbrt
     }{\expr^*}
   }(\st)
-  = (\semsucc, \heap', \sqrt[3](\mval))
+  = (\heap', \sqrt[3](\mval))
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
 }$
 
 
@@ -1560,10 +1559,10 @@ where ${
       \mopexp
     }{\expr^*}
   }(\st)
-  = (\semsucc, \heap', \mathfunc{exp}(\mval))
+  = (\heap', \mathfunc{exp}(\mval))
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
 }$
 
 \[
@@ -1572,10 +1571,10 @@ where ${
       \mopcosh
     }{\expr^*}
   }(\st)
-  = (\semsucc, \heap', \mathfunc{cosh}(\mval))
+  = (\heap', \mathfunc{cosh}(\mval))
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
 }$
 
 \[
@@ -1584,10 +1583,10 @@ where ${
       \mopsinh
     }{\expr^*}
   }(\st)
-  = (\semsucc, \heap', \mathfunc{sinh}(\mval))
+  = (\heap', \mathfunc{sinh}(\mval))
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
 }$
 
 \[
@@ -1596,10 +1595,10 @@ where ${
       \moptanh
     }{\expr^*}
   }(\st)
-  = (\semsucc, \heap', \mathfunc{tanh}(\mval))
+  = (\heap', \mathfunc{tanh}(\mval))
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
 }$
 
 \[
@@ -1613,7 +1612,7 @@ where ${
   }(\stwith{\heap'})
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
 }$
 
 \[
@@ -1627,7 +1626,7 @@ where ${
   }(\stwith{\heap'})
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
 }$
 
 
@@ -1642,7 +1641,7 @@ where ${
   }(\stwith{\heap'})
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
 }$
 
 \[
@@ -1651,10 +1650,10 @@ where ${
       \mopasin
     }{\expr^*}
   }(\st)
-  = (\semsucc, \heap', \mathfunc{asin}(\mval))
+  = (\heap', \mathfunc{asin}(\mval))
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
 }$
 
 \[
@@ -1663,10 +1662,10 @@ where ${
       \mopatantwo
     }{\expr^*}
   }(\st)
-  = (\semsucc, \heap', \mval'')
+  = (\heap', \mval'')
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval \mval') \text{ and }
+  \aux{chainEval}(\st, \expr^*) = (\heap', \mval \mval') \text{ and }
   \mval''
 }$ is the ${\theta}$ component of the point ${(r, \theta)}$ in polar coordinates
 that corresponds to the point ${(\mval, \mval')}$ in Cartesian coordinates
@@ -1677,10 +1676,10 @@ that corresponds to the point ${(\mval, \mval')}$ in Cartesian coordinates
       \mopatan
     }{\expr^*}
   }(\st)
-  = (\semsucc, \heap', \mathfunc{atan}(\mval))
+  = (\heap', \mathfunc{atan}(\mval))
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
 }$
 
 \[
@@ -1689,10 +1688,10 @@ where ${
       \moplogonep
     }{\expr^*}
   }(\st)
-  = (\semsucc, \heap', \mathfunc{ln}(\mval + 1))
+  = (\heap', \mathfunc{ln}(\mval + 1))
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
 }$
 \[
   \esem{
@@ -1700,10 +1699,10 @@ where ${
       \moplog
     }{\expr^*}
   }(\st)
-  = (\semsucc, \heap', \mathfunc{ln}(\mval))
+  = (\heap', \mathfunc{ln}(\mval))
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
 }$
 
 \[
@@ -1712,10 +1711,10 @@ where ${
       \mopsin
     }{\expr^*}
   }(\st)
-  = (\semsucc, \heap', \mathfunc{sin}(\mval))
+  = (\heap', \mathfunc{sin}(\mval))
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
 }$
 
 \[
@@ -1724,10 +1723,10 @@ where ${
       \mopsqrt
     }{\expr^*}
   }(\st)
-  = (\semsucc, \heap', \sqrt(\mval))
+  = (\heap', \sqrt(\mval))
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
 }$
 
 \[
@@ -1736,10 +1735,10 @@ where ${
       \moptan
     }{\expr^*}
   }(\st)
-  = (\semsucc, \heap', \mathfunc{tan}(\mval))
+  = (\heap', \mathfunc{tan}(\mval))
 \]
 where ${
-  \aux{chainEval}(\st, \expr^*) = (\semsucc, \heap', \mval)
+  \aux{chainEval}(\st, \expr^*) = (\heap', \mval)
 }$
 
 \paragraph{Convert Expression}
@@ -1751,13 +1750,13 @@ where ${
   }(\st)
   =
   \begin{cases}
-    (\semsucc, \heap', \num)
+    (\heap', \num)
     & \text{where} \;
     \num \approx \mval \\
   \end{cases}
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \mval)
+  \esem{\expr}(\st) = (\heap', \mval)
 }$
 
 \[
@@ -1769,25 +1768,25 @@ where ${
   =
   \begin{cases}
 
-    (\semsucc, \heap', \num)
+    (\heap', \num)
     & \text{if} \;
     \val = \num \\
 
-    (\semsucc, \heap', \num_{+\infty})
+    (\heap', \num_{+\infty})
     & \text{if} \;
     \val = \infval{+} \\
 
-    (\semsucc, \heap', \num_{-\infty})
+    (\heap', \num_{-\infty})
     & \text{if} \;
     \val = \infval{-} \\
 
-    (\semsucc, \heap', \num)
+    (\heap', \num)
     & \text{if} \;
     \val = \mval
     \; \text{where} \;
     \num \approx \mval \\
 
-    (\semsucc, \heap', \num)
+    (\heap', \num)
     & \text{if} \;
     \val = \str
     \; \text{where} \;
@@ -1796,7 +1795,7 @@ where ${
   \end{cases}
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \val)
+  \esem{\expr}(\st) = (\heap', \val)
 }$ \\
 Note that ${\bigint}$ is not directly convertable to ${\num}$. It needs to be converted to ${\mval}$ first.
 
@@ -1809,23 +1808,23 @@ Note that ${\bigint}$ is not directly convertable to ${\num}$. It needs to be co
   =
   \begin{cases}
 
-    (\semsucc, \heap', \bigint)
+    (\heap', \bigint)
     & \text{if} \;
     \val = \bigint \\
 
-    (\semsucc, \heap', \bigint)
+    (\heap', \bigint)
     & \text{if} \;
     \val = \num
     \; \text{where} \;
     \bigint \approx \num \\
 
-    (\semsucc, \heap', \bigint)
+    (\heap', \bigint)
     & \text{if} \;
     \val = \mval
     \; \text{where} \;
     \bigint \approx \mval \\
 
-    (\semsucc, \heap', \bigint)
+    (\heap', \bigint)
     & \text{if} \;
     \val = \str
     \; \text{where} \;
@@ -1834,7 +1833,7 @@ Note that ${\bigint}$ is not directly convertable to ${\num}$. It needs to be co
   \end{cases}
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \val)
+  \esem{\expr}(\st) = (\heap', \val)
 }$
 
 \[
@@ -1846,23 +1845,23 @@ where ${
   =
   \begin{cases}
 
-    (\semsucc, \heap', \mval)
+    (\heap', \mval)
     & \text{if} \;
     \val = \mval \\
 
-    (\semsucc, \heap', \mval)
+    (\heap', \mval)
     & \text{if} \;
     \val = \codeunit
     \; \text{where} \;
     \mval = \text{code point of } \codeunit \\
 
-    (\semsucc, \heap', \mval)
+    (\heap', \mval)
     & \text{if} \;
     \val = \bigint
     \; \text{where} \;
     \mval \approx \bigint \\
 
-    (\semsucc, \heap', \mval)
+    (\heap', \mval)
     & \text{if} \;
     \val = \num
     \; \text{where} \;
@@ -1871,7 +1870,7 @@ where ${
   \end{cases}
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \val)
+  \esem{\expr}(\st) = (\heap', \val)
 }$ \\
 Note that ${\bigint}$ can be converted to an exact same ${\mval}$ if it is in range of IEEE binary128 numbers. More details are on \href{https://www.scala-lang.org/api/current/scala/math/BigDecimal.html}{Scala offical docs}
 
@@ -1884,27 +1883,27 @@ Note that ${\bigint}$ can be converted to an exact same ${\mval}$ if it is in ra
   =
   \begin{cases}
 
-    (\semsucc, \heap', \str)
+    (\heap', \str)
     & \text{if} \;
     \val = \str \\
 
-    (\semsucc, \heap'', \str)
+    (\heap'', \str)
     & \text{if} \;
     \expr' \; \text{is present}
-    \land \\ & \esem{\expr}(\stwith(\heap')) = (\semsucc, \heap'', \val')
+    \land \\ & \esem{\expr}(\stwith(\heap')) = (\heap'', \val')
     \land \\ & (\val' = \mval \lor \val' = \bigint)
     \land \\ & \val' \; \text{is in range of impl. defined 32-bit integer}
     \\ & \text{where} \;
     \val'' = \todo(\val') \;
     \text{and} \; \str \text{ is base-}\val'' \; \text{representation of} \; \val' \\
 
-    (\semsucc, \heap'', \str)
+    (\heap'', \str)
     & \text{if} \;
     \expr' \; \text{is not present}
     \\ & \text{where} \;
     \str \; \text{is decimal representation of} \; \val' \\
 
-    (\semsucc, \heap', \mval)
+    (\heap', \mval)
     & \text{if} \;
     \val = \bigint
     \; \text{where} \;
@@ -1913,7 +1912,7 @@ Note that ${\bigint}$ can be converted to an exact same ${\mval}$ if it is in ra
   \end{cases}
 \]
 where ${
-  \esem{\expr}(\st) = (\semsucc, \heap', \val)
+  \esem{\expr}(\st) = (\heap', \val)
 }$ \\
 
 \paragraph{TypeOf Expression}
@@ -1969,7 +1968,7 @@ where ${
   \esem{
     \erandom
   }(\st)
-  = (\semsucc, \heap, \num)
+  = (\heap, \num)
 \]
 where ${
   \st = (\_, \_, \_, \heap)
@@ -1982,7 +1981,7 @@ where ${
   }(\st)
   = \esem{\expr}(\st)
 \]
-Note that interpreter will print `.toString()' of ${\val}$ where ${\esem{\expr}(\st) = (\semsucc, \_, \val)}$ when debug expression is evaluated.
+Note that interpreter will print `.toString()' of ${\val}$ where ${\esem{\expr}(\st) = (\_, \val)}$ when debug expression is evaluated.
 
 \paragraph{Syntactic Expression}
 \[
@@ -2005,7 +2004,7 @@ Note that interpreter will print `.toString()' of ${\val}$ where ${\esem{\expr}(
   \esem{
     \ecopy{\expr}
   }(\st)
-  = (\semsucc, \heap'[\addr' \mapsto \obj], \addr')
+  = (\heap'[\addr' \mapsto \obj], \addr')
 \]
 where ${
   \esem{\expr}(\st) = (\heap', \addr)
@@ -2020,7 +2019,7 @@ where ${
   \esem{
     \emath
   }(\st)
-  = (\semsucc, \heap, \mval)
+  = (\heap, \mval)
 \]
 where ${
   \st = (\_, \_, \_, \heap)
@@ -2030,7 +2029,7 @@ where ${
   \esem{
     \einfinity{+}
   }(\st)
-  = (\semsucc, \heap, \ir{+INF})
+  = (\heap, \ir{+INF})
 \]
 where ${
   \st = (\_, \_, \_, \heap)
@@ -2040,7 +2039,7 @@ where ${
   \esem{
     \einfinity{-}
   }(\st)
-  = (\semsucc, \heap, \ir{-INF})
+  = (\heap, \ir{-INF})
 \]
 where ${
   \st = (\_, \_, \_, \heap)
@@ -2050,7 +2049,7 @@ where ${
   \esem{
     \enumber
   }(\st)
-  = (\semsucc, \heap, \num)
+  = (\heap, \num)
 \]
 where ${
   \st = (\_, \_, \_, \heap)
@@ -2060,7 +2059,7 @@ where ${
   \esem{
     \ebigint
   }(\st)
-  = (\semsucc, \heap, \bigint)
+  = (\heap, \bigint)
 \]
 where ${
   \st = (\_, \_, \_, \heap)
@@ -2070,7 +2069,7 @@ where ${
   \esem{
     \estr
   }(\st)
-  = (\semsucc, \heap, \str)
+  = (\heap, \str)
 \]
 where ${
   \st = (\_, \_, \_, \heap)
@@ -2080,7 +2079,7 @@ where ${
   \esem{
     \ebool
   }(\st)
-  = (\semsucc, \heap, \bool)
+  = (\heap, \bool)
 \]
 where ${
   \st = (\_, \_, \_, \heap)
@@ -2090,7 +2089,7 @@ where ${
   \esem{
     \eundef
   }(\st)
-  = (\semsucc, \heap, \undefval)
+  = (\heap, \undefval)
 \]
 where ${
   \st = (\_, \_, \_, \heap)
@@ -2100,7 +2099,7 @@ where ${
   \esem{
     \enull
   }(\st)
-  = (\semsucc, \heap, \nullval)
+  = (\heap, \nullval)
 \]
 where ${
   \st = (\_, \_, \_, \heap)
@@ -2110,7 +2109,7 @@ where ${
   \esem{
     \eabsent
   }(\st)
-  = (\semsucc, \heap, \absent)
+  = (\heap, \absent)
 \]
 where ${
   \st = (\_, \_, \_, \heap)
@@ -2121,7 +2120,7 @@ where ${
     \eenum{\str}
   }(\st)
   % Can't use \enum in next line due to \ir{.}
-  = (\semsucc, \heap, \eenum{\str})
+  = (\heap, \eenum{\str})
 \]
 where ${
   \st = (\_, \_, \_, \heap)
@@ -2131,7 +2130,7 @@ where ${
   \esem{
     \ecodeunit{\idx}
   }(\st)
-  = (\semsucc, \heap, \codeunit)
+  = (\heap, \codeunit)
 \]
 where ${
   \st = (\_, \_, \_, \heap)
@@ -2143,7 +2142,7 @@ where ${
 % ------------------------------------------------------------------------------
 
 \[
-  \fbox{$\rsem{\refer}: \stset \pto (\{ \semsucc, \semfail \} \times \heapset \times \refvalset)$}
+  \fbox{$\rsem{\refer}: \stset \pto (\heapset \times \refvalset)$}
 \]
 
 \paragraph{Id Reference}
@@ -2151,7 +2150,7 @@ where ${
   \rsem{
     \var
   }(\st)
-  = (\semsucc, \heap ,\var)
+  = (\heap ,\var)
 \]
 where ${
   \st = (\_, \_, \_, \heap)
@@ -2164,15 +2163,15 @@ where ${
     \refer \ir{[} \expr \ir{]}
   }(\st)
   =
-  (\semsucc, \heap'', \refval[\pval])
+  (\heap'', \refval[\pval])
 \]
 where ${
   \st = (\ctxt, \callctxts, \genv, \heap)
 }$ , \; ${
-  \rsem{\refer}(\st) = (\semsucc, \heap', \refval)
+  \rsem{\refer}(\st) = (\heap', \refval)
 }$ and ${
   % NOTE : ESMeta use `toPureValue` to assert its type. Should this behaviour be more explicit?
-  \esem{\expr}(\stwith{\heap'}) = (\semsucc, \heap'', \pval)
+  \esem{\expr}(\stwith{\heap'}) = (\heap'', \pval)
 }$ \\
 Note that ${\refer\ir{.}\ident}$ is just a pretty-print for ${\refer\ir{[}\expr\ir{]}}$ when ${\expr = \str = \ident}$. All semantics works same for these two cases.
 
@@ -2225,21 +2224,21 @@ We define the following auxiliary functions:
   =
   \begin{cases}
 
-    (\semsucc, \heap, \epsilon)
+    (\heap, \epsilon)
     & \text{if} \; \expr^* = \epsilon \\
 
-    (\semsucc, \heap'', \val \; \val^*)
+    (\heap'', \val \; \val^*)
     & \text{if} \; \expr^* = \expr' \; \expr'^*
-    \land \esem{\expr'}(\st) = (\semsucc, \heap', \val)
+    \land \esem{\expr'}(\st) = (\heap', \val)
     \\ & \text{where} \;
-    \aux{chainEval}(\stwith{\heap'}) = (\semsucc, \heap'', \val^*)
+    \aux{chainEval}(\stwith{\heap'}) = (\heap'', \val^*)
 
   \end{cases}
 \]
 where ${
   \st = (\_, \_, \_, \heap)
 }$ \\
-${\aux{chainEval}}$ is a helper to evaluate common pattern ${\expr^*}$. It evaluates expression sequence in order, and returns value sequence as result. ${\aux{chainEval}}$ operates in a manner similar to ${\esem{\cdot}}$ when handling ${\semfail}$-propagation.
+${\aux{chainEval}}$ is a helper to evaluate common pattern ${\expr^*}$. It evaluates expression sequence in order, and returns value sequence as result.
 
 \[
   % Retrict to \pval to use well-behaved = (equivalence)
