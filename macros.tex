@@ -216,12 +216,12 @@
 \newcommand{\eiscomp}[1]{\ir{(comp?} \; #1 \ir{)}}
 \newcommand{\ereturnifabrupt}[2]{\ir{[#1} \; #2 \ir{]}}
 \newcommand{\epop}[2]{\ir{(pop #1} \; #2 \ir{)}}
-\newcommand{\eparse}[1]{\ir{(parse} \; #1 \ir{\)}}
+\newcommand{\eparse}[2]{\ir{(parse} \; #1 \; #2 \ir{\)}}
 \newcommand{\ent}[2]{\ir{(nt |} #1 \ir{|} \; \ir{[} #2 \ir{]} \ir{)}}
 \newcommand{\esourcetext}[1]{\ir{(source-text } \; #1 \ir{)}}
 \newcommand{\eyet}[1]{\ir{(yet} \; #1 \ir{)}}
 \newcommand{\econtains}[2]{\ir{(contains} \; #1 \; #2 \ir{)}}
-\newcommand{\esubstring}[2]{\ir{(substring} \; #1 \; #2 \ir{)}}
+\newcommand{\esubstring}[3]{\ir{(substring} \; #1 \; #2 \; #3 \ir{)}}
 \newcommand{\etrim}[1]{\ir{(trim} \; #1 \ir{)}}
 \newcommand{\etrimstart}[1]{\ir{(trim-start} \; #1 \ir{)}}
 \newcommand{\etrimend}[1]{\ir{(trim-end} \; #1 \ir{)}}
@@ -349,7 +349,7 @@
 \newcommand{\coptonumber}{\coptemplate{\ir{number}}}
 \newcommand{\coptobigint}{\coptemplate{\ir{bigInt}}}
 \newcommand{\coptomath}{\coptemplate{\ir{math}}}
-\newcommand{\coptostr}[1][\!]{\coptemplate{\ir{str} #1}}
+\newcommand{\coptostr}[1][\!]{\coptemplate{\ir{str} \; #1}}
 
 % References and Variables
 \newcommand{\refer}{r}
