@@ -39,6 +39,7 @@
 \newcommand{\esmeta}{\texttt{ESMeta}}
 \newcommand{\IF}{\text{if}\;}
 \newcommand{\OW}{\text{otherwise}}
+\newcommand{\domOf}[1]{\text{dom}(#1)}
 
 % code style
 \lstdefinelanguage{lang}{
@@ -155,7 +156,7 @@
 \newcommand{\irass}[2]{{#1} \; \ir{=} \; {#2}}
 \newcommand{\iracc}[2]{{#1} \ir{.} {#2}}
 
-\newcommand{\domOf}[1]{\text{dom}(#1)}
+% TODO REMOVE
 \newcommand{\aux}[2][]{
   \if\relax\detokenize{#1}\relax
     \hyperlink{aux-#2}{\mathtt{#2}}
@@ -178,7 +179,6 @@
 \newcommand{\progset}{\mathfrak{P}}
 \newcommand{\func}{f}
 \newcommand{\funcset}{\mathcal{F}}
-% TODO : revise stringifier for `=`
 \newcommand{\irfunc}[5]{\ir{def}\;{#1}\;{#2}\ir{(}{#3}\ir{)}\ir{:}{#4}\;\ir{=}\;{#5}}
 \newcommand{\irmaintag}{\ir{@main}}
 \newcommand{\irmainfunc}[5]{\irmaintag\;\irfunc{#1}{#2}{#3}{#4}{#5}}
@@ -225,7 +225,6 @@
 \newcommand{\etrim}[1]{\ir{(trim} \; #1 \ir{)}}
 \newcommand{\etrimstart}[1]{\ir{(trim-start} \; #1 \ir{)}}
 \newcommand{\etrimend}[1]{\ir{(trim-end} \; #1 \ir{)}}
-\newcommand{\eref}{\expr_{\refer}}
 \newcommand{\eunary}[2]{\ir{(} #1 \; #2 \ir{)}}
 \newcommand{\ebinary}[3]{\ir{(} #1 \; #2 \; #3 \ir{)}}
 \newcommand{\evariadic}[2]{\ir{(} #1 \; #2 \ir{)}}
@@ -241,11 +240,11 @@
 \newcommand{\edebug}[1]{\ir{(debug}\;#1\ir{)}}
 \newcommand{\erandom}{\ir{(random)}}
 
-\newcommand{\astexpr}{e_{ast}}
+\newcommand{\astexpr}{\expr^\name{ast}}
 \newcommand{\esyntactic}[2]{\ir{|} #1 \ir{|<} #2 \ir{>}}
 \newcommand{\elexical}[2]{\ir{|} #1 \ir{|(} #2 \ir{)}}
 
-\newcommand{\allocexpr}{e_{alloc}}
+\newcommand{\allocexpr}{\expr^\name{alloc}}
 \newcommand{\emap}[2]{\ir{(new} \; #1 ir{(} #2 ir{)} \ir{)}}
 \newcommand{\pair}[2]{#1 \; \ir{\-\>} \; #2}
 \newcommand{\elist}[1]{\ir{(new [} \; #1 \ir{])}}
@@ -256,7 +255,7 @@
 \newcommand{\egetchildren}[1]{\ir{(get-children} \; #1 \ir{)}}
 \newcommand{\egetitems}[2]{\ir{(get-items} \; #1 \; #2 \ir{)}}
 
-\newcommand{\litexpr}{e_{lit}}
+\newcommand{\litexpr}{\expr^\name{lit}}
 \newcommand{\emath}{\mval}
 \newcommand{\einfinity}[1]{\ir{#1INF}}
 \newcommand{\enumber}{\num}
@@ -372,9 +371,7 @@
 
 % States
 \newcommand{\st}{\sigma}
-\newcommand{\ist}{\st_\iota}
 \newcommand{\stset}{\Sigma}
-\newcommand{\istset}{\stset_\iota}
 \newcommand{\ctxt}{c}
 \newcommand{\ctxtset}{\mathbb{C}}
 \newcommand{\callctxt}{\kappa}
@@ -394,14 +391,14 @@
 % Objects
 \newcommand{\obj}{o}
 \newcommand{\objset}{\mathbb{O}}
-\newcommand{\mapobj}{\obj_{\name{m}}}
-\newcommand{\mapobjset}{\objset_{\name{m}}}
-\newcommand{\lstobj}{\obj_{\name{l}}}
-\newcommand{\lstobjset}{\objset_{\name{l}}}
-\newcommand{\symobj}{\obj_{\name{s}}}
-\newcommand{\symobjset}{\objset_{\name{s}}}
-\newcommand{\yetobj}{\obj_{\name{y}}}
-\newcommand{\yetobjset}{\objset_{\name{y}}}
+\newcommand{\mapobj}{\obj^{\name{m}}}
+\newcommand{\mapobjset}{\objset^{\name{m}}}
+\newcommand{\lstobj}{\obj^{\name{l}}}
+\newcommand{\lstobjset}{\objset^{\name{l}}}
+\newcommand{\symobj}{\obj^{\name{s}}}
+\newcommand{\symobjset}{\objset^{\name{s}}}
+\newcommand{\yetobj}{\obj^{\name{y}}}
+\newcommand{\yetobjset}{\objset^{\name{y}}}
 
 % Values
 \newcommand{\val}{v}
@@ -410,32 +407,32 @@
 \newcommand{\addrset}{\mathbb{A}}
 
 % Completion Values
-\newcommand{\compval}{v_\name{c}}
-\newcommand{\compvalset}{\valset_\name{c}}
+\newcommand{\compval}{v^\name{c}}
+\newcommand{\compvalset}{\valset^\name{c}}
 
 % Pure Values
-\newcommand{\pval}{v_\name{p}}
-\newcommand{\pvalset}{\valset_\name{p}}
-\newcommand{\codeunit}{v_\name{code}}
-\newcommand{\codeunitset}{\valset_\name{code}}
-\newcommand{\enumval}{v_\name{e}}
-\newcommand{\enumvalset}{\mathbb{V}_\name{e}}
-\newcommand{\cloval}{v_\name{clo}}
-\newcommand{\clovalset}{\mathbb{V}_\name{clo}}
-\newcommand{\contval}{v_\name{cont}}
-\newcommand{\contvalset}{\mathbb{V}_\name{cont}}
+\newcommand{\pval}{\val^\name{p}}
+\newcommand{\pvalset}{\valset^\name{p}}
+\newcommand{\codeunit}{\val^\name{code}}
+\newcommand{\codeunitset}{\valset^\name{code}}
+\newcommand{\enumval}{\val^\name{e}}
+\newcommand{\enumvalset}{\valset^\name{e}}
+\newcommand{\cloval}{\val^\name{clo}}
+\newcommand{\clovalset}{\valset^\name{clo}}
+\newcommand{\contval}{\val^\name{cont}}
+\newcommand{\contvalset}{\valset^\name{cont}}
 % TODO : \mval <-> \refer conflicts, need to find something else..
-\newcommand{\mval}{r}
-\newcommand{\mvalset}{\mathbb{R}}
+\newcommand{\mval}{m}
+\newcommand{\mvalset}{\mathbb{M}}
 \newcommand{\infval}[1]{\einfinity{#1}}
-\newcommand{\ntval}{\val_\name{nt}} % Non-Terminal
-\newcommand{\ntvalset}{\valset_\name{nt}}
+\newcommand{\ntval}{\val^\name{nt}} % Non-Terminal
+\newcommand{\ntvalset}{\valset^\name{nt}}
 
 \newcommand{\enum}[1]{\ir{\~}\ir{#1}\ir{\~}}
 
 % Simple Values
-\newcommand{\sval}{v_\name{s}}
-\newcommand{\svalset}{\valset_\name{s}}
+\newcommand{\sval}{\val^\name{s}}
+\newcommand{\svalset}{\valset^\name{s}}
 \newcommand{\num}{d}
 \newcommand{\numset}{\mathbb{D}}
 \newcommand{\bigint}{n}
@@ -460,17 +457,17 @@
 \newcommand{\labset}{\mathbb{L}}
 \newcommand{\instOf}{\name{inst}}
 \newcommand{\nextOf}{\name{next}}
-\newcommand{\cnextOf}{\refeq{cnextOf}{\nextOf_{\ctxtset}}}
+\newcommand{\cnextOf}{\refeq{cnextOf}{\nextOf^{\ctxtset}}}
 
 % Semantics
 \newcommand{\sem}[1]{\llbracket{#1}\rrbracket}
-\newcommand{\isem}[1]{\sem{#1}_{\inst}}
-\newcommand{\esem}[1]{\sem{#1}_{\expr}}
-\newcommand{\rsem}[1]{\sem{#1}_{\refer}}
+\newcommand{\isem}[1]{\sem{#1}^{\inst}}
+\newcommand{\esem}[1]{\sem{#1}^{\expr}}
+\newcommand{\rsem}[1]{\sem{#1}^{\refer}}
 
 % Auxiliary Functions
 \newcommand{\update}{\refeq{update}{\name{update}}}
-\newcommand{\updateobj}{\refeq{updateobj}{\name{update}_{\objset}}}
+\newcommand{\updateobj}{\refeq{updateobj}{\name{update}^{\objset}}}
 
 % ------------------------------------------------------------------------------
 % Scala Code
