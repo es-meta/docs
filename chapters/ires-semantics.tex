@@ -13,9 +13,21 @@ In this section, we formally define the semantics of $\ires$ programs.
 First, we introduce labels $\labset$ to represent the control flow of $\ires$
 programs.
 %
-A \I{label} $\lab \in \labset$ is a unique identifier for each instruction
-in a program, and we assume that the following helper functions are defined
-according to the given $\ires$ program:
+A \I{label} $\lab \in \labset$ is a unique tag for each instruction in a program
+and represented as: $\ptr{\lab}\inst$.
+%
+For example, an if-else instruction $\iif{\expr}{\inst_\name{t}}{\inst\name{f}}$
+has three labels: 1) the label $\lab$ for the if-else instruction itself, 2) two
+labels $\lab_\name{t}$ and $\lab_\name{f}$ for the true and false branch
+instructions $\inst_\name{t}$ and $\inst_\name{f}$, respectively:
+\[
+  \ptr{\lab} \iif{\expr}
+  {\ptr{\lab_\name{t}} \inst_\name{t}}
+  {\ptr{\lab_\name{f}} \inst_\name{f}}
+\]
+%
+And, we assume that the following helper functions are defined depending on the
+given $\ires$ program:
 %
 \[
   \nextOf: \labset \pto \labset
@@ -29,7 +41,8 @@ The $\instOf$ function maps a label to the corresponding instruction, and
 the $\nextOf$ function maps a label to the next label in the program.
 %
 Note that $\nextOf$ is a partial function because some labels do not have next
-labels (e.g., labels for $\ir{return}$ instructions).
+labels (e.g., labels for $\ir{return}$ instructions or the last label in a
+function).
 
 
 \paragraph{State Transition System}
@@ -409,11 +422,14 @@ where ${
   \right.
 }$
 
+
 \paragraph{Delete Instruction}
 
 A \I{delete instruction} $\idelete{\refer}$ deletes a key-value pair from a
-map object.  Note that this instruction is only valid for map objects and cannot
-delete variables, fields of records, indices of lists, etc.
+map object.
+%
+Note that this instruction is only valid for map objects and cannot delete
+variables, fields of records, indices of lists, etc.
 \[
   \isem{
     \idelete{\refer}
@@ -560,66 +576,132 @@ where ${
   \st'' = (\ctxt'', \callctxts'', {\genv}'', \heap'')
 }$
 
+
+
+
+
+
+
+
+
+} % END OF INRED
+
+
+
+
+
+
+
+
+
+
 \paragraph{Assert Instruction}
+
+An \I{assert instruction} $\iassert{\expr}$ evaluates an expression $\expr$ and
+checks if the result is $\true$.
+%
+Otherwise, the interpreter halts with an error message.
 \[
   \isem{
     \iassert{\expr}
   }(\st)
-  = (\nextOf(\ctxt), \callctxts, \genv, \heap')
+  = (\cnextOf(\ctxt), \callctxts, \genv, \heap_1)
 \]
 where ${
-  \st = (\ctxt, \callctxts, \genv, \heap)
-}$ and ${
-  \esem{\expr}(\st) = (\heap', \ir{true})
+  \left\{
+    \begin{array}{l@{~}c@{~}l}
+      %
+      (\ctxt, \callctxts, \genv, \heap)
+      &=& \st
+      \\
+      %
+      (\heap_1, \true)
+      &=& \esem{\expr}(\st)
+      \\
+    \end{array}
+  \right.
 }$
 
+
 \paragraph{Print Instruction}
+
+A \I{print instruction} $\iprint{\expr}$ evaluates an expression $\expr$ and
+prints the result.
+%
+You can use this instruction for debugging purposes.
 \[
   \isem{
     \iprint{\expr}
   }(\st)
-  = (\nextOf(\ctxt), \callctxts, \genv, \heap')
+  = (\cnextOf(\ctxt), \callctxts, \genv, \heap_1)
 \]
 where ${
-  \st = (\ctxt, \callctxts, \genv, \heap)
-}$ and ${
-  \esem{\expr}(\st) = (\heap', \val)
-}$ and $\val$ is printed to \textbf{interpreter}'s console output using $\elink{state}{State}{getString}{45e}$.
+  \left\{
+    \begin{array}{l@{~}c@{~}l}
+      %
+      (\ctxt, \callctxts, \genv, \heap)
+      &=& \st
+      \\
+      %
+      (\heap_1, \val)
+      &=& \esem{\expr}(\st)
+      \\
+    \end{array}
+  \right.
+}$
+
 
 \paragraph{No-Operation Instruction}
+
+A \I{no-operation instruction} $\inop$ does nothing.
 \[
   \isem{
     \inop
   }(\st)
-  = (\nextOf(\ctxt'), \callctxts, \genv, \heap)
+  = (\cnextOf(\ctxt), \callctxts, \genv, \heap)
 \]
 where ${
-  \st = (\ctxt, \callctxts, \genv, \heap)
+  (\ctxt, \callctxts, \genv, \heap) = \st
 }$
+
 
 \paragraph{Sequence Instruction}
+
+A \I{sequence instruction} $\iseq{\inst_1 \cdots \inst_n}$ moves the current
+label to the label of the first instruction $\inst_1$ to execute a sequence of
+instructions $\inst_1, \ldots, \inst_n$.
 \[
   \isem{
-    \iseq{\inst^*}
+    \iseq{\ptr{\lab_1}\inst_1 \cdots \ptr{\lab_n}\inst_n}
   }(\st)
-  =
-  \begin{array}{ll}
-    \begin{cases}
-
-      (\nextOf(\ctxt), \callctxts, \genv, \heap)
-      & \text{if} \; \inst^* = \epsilon \\
-
-      \isem{ \inst'^* }(\st')
-      & \text{otherwise where} \;
-        \inst^* = \inst' \; \inst'^* \text{and}
-        \isem{\iseq{\inst'}}(\st) = \st' \\
-
-    \end{cases}
-  \end{array}
+  = (\with{\ctxt}{\lab_1}, \callctxts, \genv, \heap)
 \]
 where ${
-  \st = (\ctxt, \callctxts, \genv, \heap)
+  (\ctxt, \callctxts, \genv, \heap) = \st
 }$
+
+
+
+
+
+
+
+
+
+
+\inred{ % START OF INRED
+
+
+
+
+
+
+
+
+
+
+
+
 
 \paragraph{If-Else Instruction}
 \[

@@ -150,11 +150,11 @@
 
 % Inline code
 \newcommand{\ir}[1]{\inlinecode{ires}{#1}}
-\newcommand{\irpar}[1]{\ir{(} {#1} \ir{)}}
-\newcommand{\irset}[1]{\ir{\{} {#1} \ir{\}}}
-\newcommand{\irarr}[1]{\ir{[} {#1} \ir{]}}
-\newcommand{\irass}[2]{{#1} \; \ir{=} \; {#2}}
-\newcommand{\iracc}[2]{{#1} \ir{.} {#2}}
+\newcommand{\irpar}[1]{\ir{(}{#1}\ir{)}}
+\newcommand{\irset}[1]{\;\ir{\{}{#1}\;\ir{\}}}
+\newcommand{\irarr}[1]{\ir{[}{#1}\ir{]}}
+\newcommand{\irass}[2]{{#1}\;\ir{=}\;{#2}}
+\newcommand{\iracc}[2]{{#1}\ir{.}{#2}}
 
 % TODO REMOVE
 \newcommand{\aux}[2][]{
@@ -179,7 +179,7 @@
 \newcommand{\progset}{\mathfrak{P}}
 \newcommand{\func}{f}
 \newcommand{\funcset}{\mathcal{F}}
-\newcommand{\irfunc}[5]{\ir{def}\;{#1}\;{#2}\ir{(}{#3}\ir{)}\ir{:}{#4}\;\ir{=}\;{#5}}
+\newcommand{\irfunc}[5]{\ir{def}\;{#1}\;{#2}\ir{(}{#3}\ir{)}\ir{:}\irass{#4}{#5}}
 \newcommand{\irmaintag}{\ir{@main}}
 \newcommand{\irmainfunc}[5]{\irmaintag\;\irfunc{#1}{#2}{#3}{#4}{#5}}
 \newcommand{\fkind}{k}
@@ -440,8 +440,8 @@
 \newcommand{\str}{s}
 \newcommand{\strset}{\mathbb{S}}
 \newcommand{\bool}{b}
-\newcommand{\true}{\ir{True}}
-\newcommand{\false}{\ir{False}}
+\newcommand{\true}{\ir{true}}
+\newcommand{\false}{\ir{false}}
 \newcommand{\boolset}{\mathbb{B}}
 \newcommand{\undefval}{\ir{undefined}}
 \newcommand{\nullval}{\ir{null}}
@@ -454,6 +454,7 @@
 
 % Control-Flow Graph (CFG)
 \newcommand{\lab}{l}
+\newcommand{\ptr}[1]{\bullet^{#1}}
 \newcommand{\labset}{\mathbb{L}}
 \newcommand{\instOf}{\name{inst}}
 \newcommand{\nextOf}{\name{next}}
