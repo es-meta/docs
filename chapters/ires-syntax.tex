@@ -250,23 +250,23 @@ If you want to know more about the types, please refer to
       & \clink{ir}{IIf}
       \\
       %
+      % TODO update stringifier/parser for IWhile
       &&&& \mid & {
-        \iloop{x}{\expr}{\inst}
+        \iwhile{\expr}{\inst}
       }
-      & \clink{ir}{ILoop}
+      & \clink{ir}{IWhile}
       & \inred{?}
       \\
       %
       &&&& \mid & {
-        % TODO change code
+        % TODO change code for LHS
         \icall{\refer}{\expr}{\inst\repsep{,}}
       }
       & \clink{ir}{ICall}
       \\
       %
       &&&& \mid & {
-        % TODO change code
-        % TODO remove this call after refactoring if possible
+        % TODO remove this call if possible
         \imethodcall{\refer}{\expr}{x}{\inst\repsep{,}}
       }
       & \clink{ir}{IMethodCall}
@@ -274,8 +274,7 @@ If you want to know more about the types, please refer to
       \\
       %
       &&&& \mid & {
-        % TODO change code
-        % TODO remove this call after refactoring if possible
+        % TODO remove this call if possible
         \isdocall{\refer}{\expr}{x}{\inst\repsep{,}}
       }
       & \clink{ir}{ISdoCall}

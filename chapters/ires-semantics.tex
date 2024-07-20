@@ -8,31 +8,24 @@
 In this section, we formally define the semantics of $\ires$ programs.
 
 
+
+
+% ------------------------------------------------------------------------------
 \paragraph{Labels}
 % ------------------------------------------------------------------------------
 First, we introduce labels $\labset$ to represent the control flow of $\ires$
 programs.
 %
-A \I{label} $\lab \in \labset$ is a unique tag for each instruction in a program
-and represented as: $\ptr{\lab}\inst$.
-%
-For example, an if-else instruction $\iif{\expr}{\inst_\name{t}}{\inst\name{f}}$
-has three labels: 1) the label $\lab$ for the if-else instruction itself, 2) two
-labels $\lab_\name{t}$ and $\lab_\name{f}$ for the true and false branch
-instructions $\inst_\name{t}$ and $\inst_\name{f}$, respectively:
-\[
-  \ptr{\lab} \iif{\expr}
-  {\ptr{\lab_\name{t}} \inst_\name{t}}
-  {\ptr{\lab_\name{f}} \inst_\name{f}}
-\]
+A \I{label} $\lab \in \labset$ is a unique tag for each instruction in a
+program.
 %
 And, we assume that the following helper functions are defined depending on the
 given $\ires$ program:
 %
 \[
-  \nextOf: \labset \pto \labset
-  \qquad
   \instOf: \labset \to \instset
+  \qquad
+  \nextOf: \labset \pto \labset
 \]
 %
 where $A \pto B$ denotes a partial function from $A$ to $B$.
@@ -45,6 +38,24 @@ labels (e.g., labels for $\ir{return}$ instructions or the last label in a
 function).
 
 
+If an instruction $\inst$ has sub-instructions, we often use corresponding
+labels of the sub-instructions.
+%
+For example, consider an if-else instruction $\iif{\expr}{\inst_t}{\inst_f}$ has
+two sub-instructions $\inst_t$ and $\inst_f$.
+%
+Then, we can represent the if-else instruction use their corresponding labels
+$\lab_t$ and $\lab_f$ (i.e., $\instOf(\lab_t) = \inst_t$ and $\instOf(\lab_f) =
+\inst_f$) as follows:
+\[
+  \iif{\expr}{\lab_t}{\lab_f}
+\]
+
+
+
+
+
+% ------------------------------------------------------------------------------
 \paragraph{State Transition System}
 % ------------------------------------------------------------------------------
 Then, we represent a program semantics as a \I{state transition system}
@@ -64,6 +75,10 @@ where $\isem{-}$ is the semantics of instructions
 (\refsec{ires:semantics:inst}), and $\lab$ is the current label in the state
 $\st$.
 
+
+
+
+% ------------------------------------------------------------------------------
 \paragraph{Collecting Semantics}
 % ------------------------------------------------------------------------------
 We define the \I{collecting semantics} $\sem{\prog}: \partsof{\stset} \to
@@ -302,8 +317,8 @@ expressions, and references in the following form:
 \labsec{ires:semantics:inst}
 % ------------------------------------------------------------------------------
 
-We define the \I{semantics of instructions} $\inst \in \instset$ as a partial
-function that maps a state to another state:
+The \I{semantics of instructions} $\inst \in \instset$ is a partial function
+between states:
 %
 \[
   \isem{\inst}: \stset \pto \stset
@@ -322,11 +337,18 @@ We use this notation only if each component has different types in a tuple.
 
 
 
-\paragraph{Expression Instruction}
+% ------------------------------------------------------------------------------
+\paragraph{Normal Instructions}
+% ------------------------------------------------------------------------------
 
-An \I{expression instruction} $\expr$ evaluates an expression $\expr$ and
-ignores the result.
+A \I{normal instruction} is an instruction that does not change the control flow
+of a program.
+%
+In the control-flow graph ($\cfg$), a list of normal instructions is represented
+as a single \I{block node} ($\block$).
 
+
+An \I{expression instruction} $\expr$ evaluates $\expr$ and ignores the result.
 \[
   \isem{
     \expr_1
@@ -350,8 +372,6 @@ where ${
   \right.
 }$
 
-
-\paragraph{Let-Binding Instruction}
 
 A \I{let-binding instruction} $\ilet{x}{\expr}$ introduces a new \I{local
 variable} $x$ in the current local environment $\env$.
@@ -387,8 +407,6 @@ where ${
 }$
 
 
-\paragraph{Assignment Instruction}
-
 An \I{assignment instruction} $\iassign{\refer}{\expr}$ updates a given
 reference $\refer$ with the result of an expression $\expr$.
 \[
@@ -422,8 +440,6 @@ where ${
   \right.
 }$
 
-
-\paragraph{Delete Instruction}
 
 A \I{delete instruction} $\idelete{\refer}$ deletes a key-value pair from a
 map object.
@@ -595,8 +611,6 @@ where ${
 
 
 
-\paragraph{Assert Instruction}
-
 An \I{assert instruction} $\iassert{\expr}$ evaluates an expression $\expr$ and
 checks if the result is $\true$.
 %
@@ -622,8 +636,6 @@ where ${
   \right.
 }$
 
-
-\paragraph{Print Instruction}
 
 A \I{print instruction} $\iprint{\expr}$ evaluates an expression $\expr$ and
 prints the result.
@@ -651,8 +663,6 @@ where ${
 }$
 
 
-\paragraph{No-Operation Instruction}
-
 A \I{no-operation instruction} $\inop$ does nothing.
 \[
   \isem{
@@ -665,20 +675,130 @@ where ${
 }$
 
 
-\paragraph{Sequence Instruction}
+
+
+% ------------------------------------------------------------------------------
+\paragraph{Sequence Instructions}
+% ------------------------------------------------------------------------------
 
 A \I{sequence instruction} $\iseq{\inst_1 \cdots \inst_n}$ moves the current
 label to the label of the first instruction $\inst_1$ to execute a sequence of
 instructions $\inst_1, \ldots, \inst_n$.
+%
+All sequence instructions are removed and flattened in a control-flow graph
+($\cfg$).
 \[
   \isem{
-    \iseq{\ptr{\lab_1}\inst_1 \cdots \ptr{\lab_n}\inst_n}
+    \iseq{\lab_1 \cdots \lab_n}
   }(\st)
   = (\with{\ctxt}{\lab_1}, \callctxts, \genv, \heap)
 \]
 where ${
   (\ctxt, \callctxts, \genv, \heap) = \st
 }$
+
+
+
+
+
+
+% TODO create BranchInst trait in code
+% ------------------------------------------------------------------------------
+\paragraph{Branch Instructions}
+% ------------------------------------------------------------------------------
+
+A \I{branch instruction} is an instruction that changes the control flow of a
+program based on the result of an condition expression.
+%
+There are two types of branch instructions: 1) if-else instructions and 2) while
+instructions.
+%
+In the control-flow graph ($\cfg$), all branch instructions are represented as a
+\I{branch node} ($\branch$).
+
+
+An \I{if-else instruction} $\iif{\expr}{\inst_\name{t}}{\inst_\name{f}}$
+evaluates an expression $\expr$ and executes the true branch $\inst_\name{t}$
+if the result is $\true$.
+%
+If the result is $\false$, it executes the false branch $\inst_\name{f}$.
+\[
+  \isem{
+    \iif{\expr}{\lab_t}{\lab_f}
+  }(\st)
+  =
+  \begin{array}{ll}
+    \begin{cases}
+      (\with{\ctxt}{\lab_t}, \callctxts, \genv, \heap_1)
+      & \IF \val = \true
+      \\
+      %
+      (\with{\ctxt}{\lab_f}, \callctxts, \genv, \heap_1)
+      & \IF \val = \false
+    \end{cases}
+  \end{array}
+\]
+where ${
+  \left\{
+    \begin{array}{l@{~}c@{~}l}
+      %
+      (\ctxt, \callctxts, \genv, \heap)
+      &=& \st
+      \\
+      %
+      (\heap_1, \val)
+      &=& \esem{\expr}(\st)
+      \\
+    \end{array}
+  \right.
+}$
+
+
+% TODO - change name of ILoop to IWhile and corresponding resources and data
+A \I{while instruction} $\iwhile{\expr}{\inst}$ evaluates an expression
+$\expr$ and executes the body instruction $\inst$ if the result is $\true$.
+%
+If the result is $\false$, it moves to the next label of the while instruction.
+%
+Note that the next label of $\inst$ (or all nested last instructions in $\inst$)
+is the label of the while instruction, and it makes the repetition of the while.
+\[
+  \isem{
+    \iwhile{\expr}{\lab}
+  }(\st)
+  =
+  \begin{array}{ll}
+    \begin{cases}
+      (\with{\ctxt}{\lab}, \callctxts, \genv, \heap_1)
+      & \IF \val = \true
+      \\
+      %
+      (\cnextOf(\ctxt), \callctxts, \genv, \heap_1)
+      & \IF \val = \false
+    \end{cases}
+  \end{array}
+\]
+where ${
+  \left\{
+    \begin{array}{l@{~}c@{~}l}
+      %
+      (\ctxt, \callctxts, \genv, \heap)
+      &=& \st
+      \\
+      %
+      (\heap_1, \val)
+      &=& \esem{\expr}(\st)
+      \\
+    \end{array}
+  \right.
+}$
+
+
+
+
+% ------------------------------------------------------------------------------
+\paragraph{Call Instructions}
+% ------------------------------------------------------------------------------
 
 
 
@@ -700,50 +820,6 @@ where ${
 
 
 
-
-
-
-\paragraph{If-Else Instruction}
-\[
-  \isem{
-    \iif{\expr}{\inst}{\inst'}
-  }(\st)
-  =
-  \begin{array}{ll}
-    \begin{cases}
-      % NOTE : \nextOf is already handled in \isem{\inst}
-      \st'' & \text{if} \; \bool \; \text{where} \; \isem{\inst}(\stwith{\heap'}) = (\st'') \\
-      \st'' & \text{if} \; \neg \bool \; \text{where} \; \isem{\inst'}(\stwith{\heap'}) = (\st'') \\
-    \end{cases}
-  \end{array}
-\]
-where ${
-  \esem{
-    \expr
-  }(\st) = (\heap', \bool)
-}$
-
-\paragraph{Loop Instruction}
-\[
-  \isem{
-    \iloop{x}{\expr}{\inst}
-  }(\st)
-  =
-  \begin{array}{ll}
-    \begin{cases}
-      \isem{
-        \iloop{x}{\expr}{\inst}
-      }(\st'') & \text{if} \; \bool \; \text{where} \; \isem{\inst}(\stwith{\heap'}) = \st'' \\
-      (\nextOf(\ctxt''), \callctxts'', {\genv}'', \heap'') & \text{if} \; \neg \bool \; \text{where} \; \isem{\inst}(\stwith{\heap'}) = (\ctxt'', \callctxts'', {\genv}'', \heap'') \\
-    \end{cases}
-  \end{array}
-\]
-where ${
-  \esem{
-    \expr
-  }(\st) = (\heap', \bool)
-}$ \\
-Note that $x$ indicates where this loop comes from (e.g., while, for each, etc.). It does not affect the semantics and is there for debugging purposes.
 
 \paragraph{Call Instruction}
 \[

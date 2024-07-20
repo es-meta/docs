@@ -105,7 +105,7 @@
     exists,
     if,
     let,
-    loop,
+    while,
     method-call,
     nop,
     nt,
@@ -201,7 +201,7 @@
 \newcommand{\inop}{\ir{nop}}
 \newcommand{\iseq}[1]{\irset{#1}}
 \newcommand{\iif}[3]{\ir{if} \; {#1} \; {#2} \; \ir{else} \; {#3}}
-\newcommand{\iloop}[3]{\ir{loop} \irarr{#1} \; {#2} \; {#3}}
+\newcommand{\iwhile}[2]{\ir{while} \; {#1} \; {#2}}
 \newcommand{\icall}[3]{\ir{call} \; \irass{#1}{{#2}\irpar{#3}}}
 \newcommand{\imethodcall}[4]{\ir{method-call} \;
 \irass{#1}{\iracc{#2}{#3}\irpar{#4}}}
@@ -454,11 +454,14 @@
 
 % Control-Flow Graph (CFG)
 \newcommand{\lab}{l}
-\newcommand{\ptr}[1]{\bullet^{#1}}
 \newcommand{\labset}{\mathbb{L}}
 \newcommand{\instOf}{\name{inst}}
 \newcommand{\nextOf}{\name{next}}
 \newcommand{\cnextOf}{\refeq{cnextOf}{\nextOf^{\ctxtset}}}
+\newcommand{\cfg}{\clink{cfg}{CFG}}
+\newcommand{\block}{\clink{cfg}{Block}}
+\newcommand{\branch}{\clink{cfg}{Branch}}
+\newcommand{\call}{\clink{cfg}{Call}}
 
 % Semantics
 \newcommand{\sem}[1]{\llbracket{#1}\rrbracket}
