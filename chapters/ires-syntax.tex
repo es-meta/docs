@@ -13,7 +13,7 @@ and indices.
 \[
   \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
     \text{Identifiers}
-    & \ident & \in & \identset \\
+    & x & \in & \identset \\
   \end{array}
   \qquad
   \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
@@ -23,7 +23,7 @@ and indices.
 \]
 %
 An \I{identifier} is a string that represents a name of an entity, such as a
-variable, a function, or a property.
+variable, a function, or a parameter.
 %
 An \I{index} is a non-negative integer.
 %
@@ -333,7 +333,7 @@ If you want to know more about the types, please refer to
       \\
       %
       &&&& \mid & {
-        \ent{\ident}{\bool^*}
+        \ent{x}{\bool^*}
       } & \clink{ir}{ENt}
       & \inred{?}
       \\
@@ -345,7 +345,7 @@ If you want to know more about the types, please refer to
       \\
       %
       &&&& \mid & {
-        \eyet{\ident}
+        \eyet{x}
       } & \clink{ir}{EYet}
       & \inred{?}
       \\
@@ -434,13 +434,13 @@ If you want to know more about the types, please refer to
       & \inred{?}
       \\
       &&&& \mid & {
-        \eclo{\ident}{\ident\repsep{,}}
+        \eclo{x}{x\repsep{,}}
       } & \clink{ir}{EClo}
       & \inred{?}
       \\
       %
       &&&& \mid & {
-        \econt{\ident}
+        \econt{x}
       } & \clink{ir}{ECont}
       & \inred{?}
       \\
@@ -477,7 +477,7 @@ If you want to know more about the types, please refer to
 
       \text{AST Expressions}
       &&& \astexpr & ::= & {
-        \esyntactic{\ident}{\expr}
+        \esyntactic{x}{\expr}
       } & \clink{ir}{ESyntactic}
       & \inred{?}
       \\
@@ -485,7 +485,7 @@ If you want to know more about the types, please refer to
       (\clink{ir}{AstExpr})
       %
       &&&& \mid & {
-        \elexical{\ident}{\expr}
+        \elexical{x}{\expr}
         \refer
       } & \clink{ir}{ELexical}
       & \inred{?}
@@ -493,7 +493,7 @@ If you want to know more about the types, please refer to
       
       \text{Allocate Expressions}
       &&& \allocexpr & ::= & {
-        \emap{\ident}{ [\pair{\expr}{\expr}]\repsep{,} }
+        \emap{x}{ [\pair{\expr}{\expr}]\repsep{,} }
       } & \clink{ir}{EMap}
       & \inred{?}
       \\
@@ -603,7 +603,7 @@ If you want to know more about the types, please refer to
       \\
       %
       &&&& \mid & {
-        \eenum{\ident}
+        \eenum{x}
       } & \clink{ir}{EConst}
       & \inred{?}
       \\

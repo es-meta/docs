@@ -143,7 +143,7 @@ expressions, and references in the following form:
         \uplus \yetobjset
       } \\
 
-      % TODO Remove SubMap and use "INNER" ESMeta internal key
+      % TODO Remove SubMap and use "MAP" ESMeta internal key
       % TODO Split Map to Record(String -> Value) / Map(Value(ordered) -> Value)
       % TODO Use LinkedHashMap instead of creationTime in MapObj.Prop
       \text{Map Objects}
@@ -409,6 +409,40 @@ where ${
   \right.
 }$
 
+\paragraph{Delete Instruction}
+
+A \I{delete instruction} $\idelete{\refer}$ deletes a key-value pair from a
+map object.  Note that this instruction is only valid for map objects and cannot
+delete variables, fields of records, indices of lists, etc.
+\[
+  \isem{
+    \idelete{\refer}
+  }(\st)
+  = (\cnextOf(\ctxt), \callctxts, \genv, \heap_2)
+\]
+where ${
+  \left\{
+    \begin{array}{l@{~}c@{~}l}
+      %
+      (\ctxt, \callctxts, \genv, \heap)
+      &=& \st
+      \\
+      %
+      (\heap_1, \refvalprop{\addr}{\val})
+      &=& \rsem{\refer}(\st)
+      \\
+      %
+      \mapobj
+      &=& \heap_1(\addr)
+      \\
+      %
+      \heap_2
+      &=& \heap[\addr \mapsto \mapobj \setminus \{ \val \}]
+      \\
+    \end{array}
+  \right.
+}$
+
 
 
 
@@ -429,21 +463,6 @@ where ${
 
 
 
-
-\paragraph{Delete Instruction}
-\[
-  \isem{
-    \idelete{\refer}
-  }(\st)
-  = (\nextOf(\ctxt), \callctxts, \genv, \heap'[ \addr \mapsto ( \heap(\addr) \setminus \{ \pval \}) ])
-\]
-where ${
-  \st = (\ctxt, \callctxts, \genv, \heap)
-}$ , ${
-  \rsem{\refer}(\st) = (\heap', \addr \ir{\[} \pval \ir{\]})
-}$ and ${
-  \heap'(\addr) = \mapobj
-}$
 
 \paragraph{Push Instruction}
 \[
@@ -625,13 +644,13 @@ where ${
 \paragraph{Loop Instruction}
 \[
   \isem{
-    \iloop{\ident}{\expr}{\inst}
+    \iloop{x}{\expr}{\inst}
   }(\st)
   =
   \begin{array}{ll}
     \begin{cases}
       \isem{
-        \iloop{\ident}{\expr}{\inst}
+        \iloop{x}{\expr}{\inst}
       }(\st'') & \text{if} \; \bool \; \text{where} \; \isem{\inst}(\stwith{\heap'}) = \st'' \\
       (\nextOf(\ctxt''), \callctxts'', {\genv}'', \heap'') & \text{if} \; \neg \bool \; \text{where} \; \isem{\inst}(\stwith{\heap'}) = (\ctxt'', \callctxts'', {\genv}'', \heap'') \\
     \end{cases}
@@ -642,7 +661,7 @@ where ${
     \expr
   }(\st) = (\heap', \bool)
 }$ \\
-Note that $\ident$ indicates where this loop comes from (e.g., while, for each, etc.). It does not affect the semantics and is there for debugging purposes.
+Note that $x$ indicates where this loop comes from (e.g., while, for each, etc.). It does not affect the semantics and is there for debugging purposes.
 
 \paragraph{Call Instruction}
 \[
@@ -2185,7 +2204,7 @@ where ${
   % NOTE : ESMeta use `toPureValue` to assert its type. Should this behaviour be more explicit?
   \esem{\expr}(\stwith{\heap'}) = (\heap'', \pval)
 }$ \\
-Note that ${\refer\ir{.}\ident}$ is just a pretty-print for ${\refer\ir{[}\expr\ir{]}}$ when ${\expr = \str = \ident}$. All semantics works same for these two cases.
+Note that ${\refer\ir{.}x}$ is just a pretty-print for ${\refer\ir{[}\expr\ir{]}}$ when ${\expr = \str = x}$. All semantics works same for these two cases.
 
 
 
