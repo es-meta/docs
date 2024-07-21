@@ -628,233 +628,339 @@ If you want to know more about the types, please refer to
 \begin{figure}[H]
   \vspace*{-2em}
   \[
-    \begin{array}{ll@{~}c@{~}l@{~}c@{~}ll}
+    \begin{array}{ll@{~}c@{~}l@{~}c@{~}llc}
       \text{Unary}
       &&& \uop & ::= & {
         \uopabs
-      } & \dlink{ir}{UOp}{Abs} \\
+      } & \dlink{ir}{UOp}{Abs}
+      & \inred{?}
+      \\
       %
       (\clink{ir}{UOp})
       %
       &&&& \mid & {
         \uopfloor
-      } & \dlink{ir}{UOp}{Floor} \\
+      } & \dlink{ir}{UOp}{Floor}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \uopneg
-      } & \dlink{ir}{UOp}{Neg} \\
+      } & \dlink{ir}{UOp}{Neg}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \uopnot
-      } & \dlink{ir}{UOp}{Not} \\
+      } & \dlink{ir}{UOp}{Not}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \uopbnot
-      } & \dlink{ir}{UOp}{BNot} \\
+      } & \dlink{ir}{UOp}{BNot}
+      & \inred{?}
+      \\
 
       \text{Binary}
       & & & \bop & ::= & {
         \bopadd
-      } & \dlink{ir}{BOp}{Add} \\
+      } & \dlink{ir}{BOp}{Add}
+      & \inred{?}
+      \\
       %
       (\clink{ir}{BOp})
       %
       &&&& \mid & {
         \bopsub
-      } & \dlink{ir}{BOp}{Sub} \\
+      } & \dlink{ir}{BOp}{Sub}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \bopmul
-      } & \dlink{ir}{BOp}{Mul} \\
+      } & \dlink{ir}{BOp}{Mul}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \boppow
-      } & \dlink{ir}{BOp}{Pow} \\
+      } & \dlink{ir}{BOp}{Pow}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \bopdiv
-      } & \dlink{ir}{BOp}{Div} \\
+      } & \dlink{ir}{BOp}{Div}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \bopumod
-      } & \dlink{ir}{BOp}{UMod} \\
+      } & \dlink{ir}{BOp}{UMod}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \bopmod
-      } & \dlink{ir}{BOp}{Mod} \\
+      } & \dlink{ir}{BOp}{Mod}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \bopeq
-      } & \dlink{ir}{BOp}{Eq} \\
+      } & \dlink{ir}{BOp}{Eq}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \bopequal
-      } & \dlink{ir}{BOp}{Equal} \\
+      } & \dlink{ir}{BOp}{Equal}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \bopand
-      } & \dlink{ir}{BOp}{And} \\
+      } & \dlink{ir}{BOp}{And}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \bopor
-      } & \dlink{ir}{BOp}{Or} \\
+      } & \dlink{ir}{BOp}{Or}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \bopxor
-      } & \dlink{ir}{BOp}{Xor} \\
+      } & \dlink{ir}{BOp}{Xor}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \bopband
-      } & \dlink{ir}{BOp}{BAnd} \\
+      } & \dlink{ir}{BOp}{BAnd}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \bopbor
-      } & \dlink{ir}{BOp}{BOr} \\
+      } & \dlink{ir}{BOp}{BOr}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \bopbxor
-      } & \dlink{ir}{BOp}{BXOr} \\
+      } & \dlink{ir}{BOp}{BXOr}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \boplshift
-      } & \dlink{ir}{BOp}{LShift} \\
+      } & \dlink{ir}{BOp}{LShift}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \boplt
-      } & \dlink{ir}{BOp}{Lt} \\
+      } & \dlink{ir}{BOp}{Lt}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \bopurshift
-      } & \dlink{ir}{BOp}{URShift} \\
+      } & \dlink{ir}{BOp}{URShift}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \bopsrshift
-      } & \dlink{ir}{BOp}{SRShift} \\
+      } & \dlink{ir}{BOp}{SRShift}
+      & \inred{?}
+      \\
 
       \text{Variadic}
       & & & \vop & ::= & {
         \vopmin
-      } & \dlink{ir}{VOp}{min} \\
+      } & \dlink{ir}{VOp}{min}
+      & \inred{?}
+      \\
       %
       (\clink{ir}{VOp})
       %
       &&&& \mid & {
         \vopmax
-      } & \dlink{ir}{VOp}{max} \\
+      } & \dlink{ir}{VOp}{max}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \vopconcat
-      } & \dlink{ir}{VOp}{concat} \\
+      } & \dlink{ir}{VOp}{concat}
+      & \inred{?}
+      \\
 
       \text{Mathematical}
       & & & \mop & ::= & {
         \mopexpmone
-      } & \dlink{ir}{MOp}{Expm1} \\
+      } & \dlink{ir}{MOp}{Expm1}
+      & \inred{?}
+      \\
       %
       (\clink{ir}{MOp})
       %
       &&&& \mid & {
         \moplogten
-      } & \dlink{ir}{MOp}{Log10} \\
+      } & \dlink{ir}{MOp}{Log10}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \moplogtwo
-      } & \dlink{ir}{MOp}{Log2} \\
+      } & \dlink{ir}{MOp}{Log2}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \mopcos
-      } & \dlink{ir}{MOp}{Cos} \\
+      } & \dlink{ir}{MOp}{Cos}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \mopcbrt
-      } & \dlink{ir}{MOp}{Cbrt} \\
+      } & \dlink{ir}{MOp}{Cbrt}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \mopexp
-      } & \dlink{ir}{MOp}{Exp} \\
+      } & \dlink{ir}{MOp}{Exp}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \mopcosh
-      } & \dlink{ir}{MOp}{Cosh} \\
+      } & \dlink{ir}{MOp}{Cosh}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \mopsinh
-      } & \dlink{ir}{MOp}{Sinh} \\
+      } & \dlink{ir}{MOp}{Sinh}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \moptanh
-      } & \dlink{ir}{MOp}{Tanh} \\
+      } & \dlink{ir}{MOp}{Tanh}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \mopacos
-      } & \dlink{ir}{MOp}{Acos} \\
+      } & \dlink{ir}{MOp}{Acos}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \mopacosh
-      } & \dlink{ir}{MOp}{Acosh} \\
+      } & \dlink{ir}{MOp}{Acosh}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \mopasinh
-      } & \dlink{ir}{MOp}{Asinh} \\
+      } & \dlink{ir}{MOp}{Asinh}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \mopatanh
-      } & \dlink{ir}{MOp}{Atanh} \\
+      } & \dlink{ir}{MOp}{Atanh}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \mopasin
-      } & \dlink{ir}{MOp}{Asin} \\
+      } & \dlink{ir}{MOp}{Asin}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \mopatantwo
-      } & \dlink{ir}{MOp}{Atan2} \\
+      } & \dlink{ir}{MOp}{Atan2}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \mopatan
-      } & \dlink{ir}{MOp}{Atan} \\
+      } & \dlink{ir}{MOp}{Atan}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \moplogonep
-      } & \dlink{ir}{MOp}{Log1p} \\
+      } & \dlink{ir}{MOp}{Log1p}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \moplog
-      } & \dlink{ir}{MOp}{Log} \\
+      } & \dlink{ir}{MOp}{Log}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \mopsin
-      } & \dlink{ir}{MOp}{Sin} \\
+      } & \dlink{ir}{MOp}{Sin}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \mopsqrt
-      } & \dlink{ir}{MOp}{Sqrt} \\
+      } & \dlink{ir}{MOp}{Sqrt}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \moptan
-      } & \dlink{ir}{MOp}{Tan} \\
+      } & \dlink{ir}{MOp}{Tan}
+      & \inred{?}
+      \\
 
       \text{Convert}
       & & & \cop & ::= & {
         \coptoapproxnumber
-      } & \dlink{ir}{COp}{ToApproxNumber} \\
+      } & \dlink{ir}{COp}{ToApproxNumber}
+      & \inred{?}
+      \\
       %
       (\clink{ir}{Cop})
       %
       &&&& \mid & {
         \coptonumber
-      } & \dlink{ir}{Cop}{ToNumber} \\
+      } & \dlink{ir}{Cop}{ToNumber}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \coptobigint
-      } & \dlink{ir}{COp}{ToBigInt} \\
+      } & \dlink{ir}{COp}{ToBigInt}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \coptomath
-      } & \dlink{ir}{COp}{ToMath} \\
+      } & \dlink{ir}{COp}{ToMath}
+      & \inred{?}
+      \\
       %
       &&&& \mid & {
         \coptostr[[\expr]^*]
-      } & \dlink{ir}{COp}{ToStr} \\
+      } & \dlink{ir}{COp}{ToStr}
+      & \inred{?}
+      \\
 
     \end{array}
   \]
@@ -871,35 +977,52 @@ If you want to know more about the types, please refer to
 \begin{figure}[H]
   \vspace*{-2em}
   \[
-    \begin{array}{ll@{~}c@{~}l@{~}c@{~}ll}
+    \begin{array}{ll@{~}c@{~}l@{~}c@{~}llc}
       \text{References}
       & & & \refer & ::= & {
         % TODO : Should refactor "Id" -> "Var" in impl.?
         \var
-      } & \clink{ir}{Id} \\
+      } & \clink{ir}{Id}
+      & \inred{?}
+      \\
       %
       (\clink{ir}{Ref})
       %
+      % TODO - use field instead of property in code
       &&&& \mid & {
         \refer \ir{.} x
         \mid \refer \ir{[} \expr \ir{]}
-      } & \clink{ir}{Prop} \\
+      } & \clink{ir}{Prop}
+      & \inred{?}
+      \\
 
       \text{Variables}
       & & & \var & ::= & {
-        \gvar{x}
+        \gvar
         \mid x
-        \mid \tvar{\idx}
-      } \\
+        \mid \tvar
+      }
+      &
+      & \inred{?}
+      \\
 
       \text{Global Variables}
-      & & & \gvar{x} \\
+      & & & \gvar
+      & & &
+      & \inred{?}
+      \\
 
       \text{Local Variables}
-      & & & x\\
+      & & & x
+      & & &
+      & \inred{?}
+      \\
 
       \text{Temporal Variables}
-      & & & \tvar{\idx} \\
+      & & & \tvar
+      & & &
+      & \inred{?}
+      \\
 
     \end{array}
   \]
@@ -917,18 +1040,22 @@ If you want to know more about the types, please refer to
 \begin{figure}[H]
   \vspace*{-2em}
   \[
-    \begin{array}{ll@{~}c@{~}l@{~}c@{~}ll}
+    \begin{array}{ll@{~}c@{~}l@{~}c@{~}llc}
 
       \text{Types}
       & \tyset & \ni & \ty & ::= & {
         \ir{Unknown} [ \ir{\[} x \ir{\]} ]^?
-      } & \clink{ty}{UnknownTy} \\
+      } & \clink{ty}{UnknownTy}
+      & \inred{?}
+      \\
       %
       (\clink{ir}{Type})
       %
       &&&& \mid & {
         \todo
-      } & \clink{ty}{ValueTy} \\
+      } & \clink{ty}{ValueTy}
+      & \inred{?}
+      \\
 
     \end{array}
   \]
@@ -936,7 +1063,3 @@ If you want to know more about the types, please refer to
   \labfig{ires:syntax:ty}
   \vspace*{-2em}
 \end{figure}
-
-%%% mode: latex
-%%% TeX-master: "main"
-%%% End:

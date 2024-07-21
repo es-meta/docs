@@ -1,0 +1,193 @@
+% !TEX root = ./docs.tex
+
+% ------------------------------------------------------------------------------
+\subsection{States}
+\labsec{ires:semantics:st}
+% ------------------------------------------------------------------------------
+
+\begin{figure}[H]
+  \vspace*{-2em}
+  % TODO - link code
+  \[
+    \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
+
+      \text{States}
+      & \st & \in & \stset & = & {
+        \ctxtset
+        \times \callctxtset^*
+        \times \genvset
+        \times \heapset
+      } \\
+
+      \text{Contexts}
+      & \ctxt & \in & \ctxtset & = & {
+        \funcset
+        \times \envset
+        \times \labset
+      } \\
+
+      \text{Calling Contexts}
+      & \callctxt & \in & \callctxtset & = & {
+        % TODO update code
+        \ctxtset
+        \times \idxset
+      } \\
+
+      \text{Global Environments}
+      & \genv & \in & \genvset & = & {
+        \identset \pto \valset
+      } \\
+
+      \text{Local Environments}
+      & \env & \in & \envset & = & {
+        (\identset \uplus \idxset) \pto \valset
+      } \\
+
+      \text{Heaps}
+      & \heap & \in & \heapset & = & {
+        \addrset \pto \objset
+      } \\
+
+      \text{Objects}
+      & \obj & \in & \objset & = & {
+        \mapobjset
+        \uplus \lstobjset
+        \uplus \symobjset
+        \uplus \yetobjset
+      } \\
+
+      % TODO Remove SubMap and use "MAP" ESMeta internal key
+      % TODO Split Map to Record(String -> Value) / Map(Value(ordered) -> Value)
+      % TODO Use LinkedHashMap instead of creationTime in MapObj.Prop
+      \text{Map Objects}
+      & \mapobj & \in & \mapobjset & = & {
+        \valset
+        \pto (\valset \times \idxset)
+      } \\
+
+      \text{List Objects}
+      & \lstobj & \in & \lstobjset & = & {
+        \valset*
+      } \\
+
+      \text{Symbol Objects}
+      & \symobj & \in & \symobjset & = & {
+        % TODO - check it is possible to use String instead of PureValue
+        \strset
+      } \\
+
+      \text{Yet Objects}
+      & \yetobj & \in & \yetobjset && \\
+    \end{array}
+  \]
+  \caption{States of $\ires$}
+  \vspace*{-2em}
+\end{figure}
+
+\begin{figure}[H]
+  \vspace*{-2em}
+  \[
+    \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
+
+      \text{Values}
+      & \val & \in & \valset & = & {
+        \compvalset
+        \uplus \pvalset
+      } \\
+      %
+      (\clink{state}{Value}) \\
+      %
+
+      \text{Completion Values}
+      & \compval & \in & \compvalset & = & {
+        \{
+          \enum{normal},
+          \enum{break},
+          \enum{continue},
+          \enum{return},
+          \enum{throw}
+        \}
+        \times \pvalset
+        \times ( \strset \uplus \{ \enum{empty} \} )
+      } \\
+
+      \text{Pure Values}
+      & \pval & \in & \pvalset & = & {
+        \addrset
+        \uplus \todo %ast
+        \uplus \codeunitset
+        \uplus \enumvalset
+        \uplus \clovalset
+        \uplus \contvalset
+        \uplus \{ \ir{-INF}, \ir{+INF} \}
+        \uplus \mvalset
+        \uplus \ntvalset
+        \uplus \svalset
+      } \\
+
+      \text{Address Values}
+      & \addr & \in & \addrset & = & {
+        \todo
+      } \\
+
+      \text{Codeunit Values}
+      & \codeunit & \in & \codeunitset & = & {
+        \todo
+      } \\
+
+      % TODO : refactor esmeta Const -> Enum
+      \text{Enum Values}
+      & \enumval & \in & \enumvalset && \\
+
+      % Should `FuncValue` document documented?
+      \text{Closure Values}
+      & \cloval & \in & \clovalset & = & {
+        \funcset
+        \times \envset
+      } \\
+
+      \text{Continuation Values}
+      & \contval & \in & \contvalset & = & {
+        \funcset
+        \times \envset
+        \times \callctxtset^*
+      } \\
+
+      % \text{Infinity Values}
+
+      \text{Math Values}
+      & \mval & \in & \mvalset && \\
+
+      \text{Non-Terminal Values}
+      & \ntval & \in & \ntvalset & = & {
+        \todo
+      } \\
+
+      \text{Simple Values}
+      & \sval & \in & \svalset & = & {
+        \numset
+        \uplus \bigintset
+        \uplus \strset
+        \uplus \boolset
+        % TODO - remove absent value?
+        \uplus \{ \undefval, \nullval, \absent \}
+      } \\
+
+    \end{array}
+  \]
+  \caption{Values of $\ires$}
+  \vspace*{-2em}
+\end{figure}
+
+
+\[
+  \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
+    \text{Reference Values}
+    & \refvalset & \ni & \refval & ::= & {
+      \var
+      % TODO - use Value instead of PureValue in code
+      % TODO - use field instead of property in code
+      \mid \refvalfld{\val}{\val}
+    } \\
+  \end{array}
+\]

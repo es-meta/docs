@@ -358,8 +358,8 @@
 \newcommand{\refer}{r}
 \newcommand{\referset}{\mathcal{R}}
 \newcommand{\var}{\chi}
-\newcommand{\gvar}[1]{\ir{@}{#1}}
-\newcommand{\tvar}[1]{\ir{\%}{#1}}
+\newcommand{\gvar}{\ir{@}{x}}
+\newcommand{\tvar}{\ir{\%}{\idx}}
 
 % Types
 \newcommand{\ty}{\tau}
@@ -450,7 +450,7 @@
 % Reference Values
 \newcommand{\refval}{\psi}
 \newcommand{\refvalset}{\Psi}
-\newcommand{\refvalprop}[2]{{#1}\irarr{#2}}
+\newcommand{\refvalfld}[2]{{#1}\irarr{#2}}
 
 % Control-Flow Graph (CFG)
 \newcommand{\lab}{l}
@@ -530,7 +530,3 @@
 
 \newcommand{\code}[1]{\inlinecode{lang}{#1}}
 \newcommand{\scala}[1]{\inlinecode{Scala}{#1}}
-
-%%% mode: latex
-%%% TeX-master: "main"
-%%% End:
