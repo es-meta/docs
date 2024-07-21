@@ -24,7 +24,7 @@ where $\ctxt = (\func, \env, \lab)$.
 \[
   \begin{array}{l@{~}c@{~}ll}
     \update(\st, \gvar, \val)
-    &=& \st[\genv[x \mapsto \val]]
+    &=& \st[\genv[\gvar \mapsto \val]]
     & \IF \gvar \in \domOf{\genv}
     \\
     %
@@ -34,7 +34,7 @@ where $\ctxt = (\func, \env, \lab)$.
     \\
     %
     \update(\st, \tvar, \val)
-    &=& \st[\ctxt[\env[\idx \mapsto \val]]]
+    &=& \st[\ctxt[\env[\tvar \mapsto \val]]]
     \\
     %
     % TODO - https://github.com/es-meta/esmeta/issues/65

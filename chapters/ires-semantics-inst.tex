@@ -21,6 +21,11 @@ $\with{\st}{\heap'}$ denotes a new state with the heap component replaced by
 $\heap'$ (i.e., $(\ctxt, \callctxts, \genv, \heap')$).
 %
 We use this notation only if each component has different types in a tuple.
+%
+Operators $\prepend$ ad $\append$ are used to represent the addition of an
+element to the front and back of a list, respectively.
+%
+For example, $1 \prepend [2, 3] = [1, 2, 3]$ and $[1, 2] \append 3 = [1, 2, 3]$.
 
 
 
@@ -161,72 +166,44 @@ where ${
 }$
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-\inred{ % START OF INRED
-
-
-
-
-
-
-A \I{push instruction} \todo
+A \I{push instruction} 1) evaluates the source expression, 2) evaluates the
+target expression, 3) checks if the target is a list object, and 4) pushes the
+source value to the list object in front or back depending on the direction of
+the push.
 \[
   \isem{
-    \ipush{
-        \expr' % from
-      }{
-        \>
-      }{
-        \expr % to
-      }
+    \ipush{\expr_1}{>}{\expr_2}
   }(\st)
-  = (\nextOf(\ctxt), \callctxts, \genv, \heap[\addr \mapsto \aux{append}(\addr, \pval)])
+  = (\ctxt, \callctxts, \genv, \heap_2[\addr_3 \mapsto \irarr{\val_1 \prepend \vals_3}])
 \]
-where ${
-  \st = (\ctxt, \callctxts, \genv, \heap)
-}$ , ${
-  \esem{\expr}(\st) = (\heap', \addr)
-}$ , ${
-  % NOTE : should notate unchecked abrupt explicitly?
-  \esem{\expr'}(\stwith{\heap'}) = (\heap'', \pval)
-}$ and ${
-  \heap''(\addr) = \lstobj
-}$
-
 \[
   \isem{
-    \ipush{
-        \expr % to
-      }{
-        \<
-      }{
-        \expr' % from
-      }
+    \ipush{\expr_2}{<}{\expr_1}
   }(\st)
-  = (\nextOf(\ctxt), \callctxts, \genv, \heap''[\addr \mapsto \aux{prepend}(\addr, \pval)])
+  = (\ctxt, \callctxts, \genv, \heap_2[\addr_3 \mapsto \irarr{\vals_3 \append \val_1}])
 \]
 where ${
-  \st = (\ctxt, \callctxts, \genv, \heap)
-}$ , ${
-  \esem{\expr}(\st) = (\heap', \addr)
-}$ , ${
-  % NOTE : should notate unchecked abrupt explicitly?
-  \esem{\expr'}(\stwith{\heap'}) = (\heap'', \pval)
-}$ and ${
-  \heap''(\addr) = \lstobj
+  \left\{
+    \begin{array}{l@{~}c@{~}l}
+      %
+      (\ctxt, \callctxts, \genv, \heap)
+      &=& \st
+      \\
+      %
+      (\heap_1, \val_1)
+      &=& \esem{\expr_1}(\st)
+      \\
+      %
+      (\heap_2, \addr_3)
+      &=& \esem{\expr_2}(\st)
+      \\
+      %
+      \irarr{\vals_3}
+      &=& \heap_2(\addr_3)
+    \end{array}
+  \right.
 }$
+
 
 % TODO remove this comment after refactoring for `IRemove`
 % \paragraph{Remove Instruction}
@@ -246,34 +223,27 @@ where ${
 % }$
 
 
-
-
-
-
-
-
-
-} % END OF INRED
-
-
-
-
-
-
-
-
-
 % TODO explicitly represent implicit conversion of completion during compilation
 % TODO refactoring `typemap` part in `setReturn` -- remove this part if possible
-% TODO update local variable %0 instead of "RESULT" value
 A \I{return instruction} 1) evaluates an expression, 2) pops the caller's
 context and a temporary variable from the calling context stack, and 3) updates
 the temporary variable with the result of the expression.
+%
+If the calling context stack is empty, it 1) evaluates an expression and 2)
+stores the result in a global variable \ir{@RESULT} and moves to the program
+exit label.
 \[
   \isem{
     \ireturn{\expr_1}
   }(\st)
-  = (\ctxt_3, \callctxts_2, \genv, \heap_1)
+  = \begin{cases}
+    (\ctxt_3, \callctxts_2, \genv, \heap_2)
+    & \IF \callctxts \neq \epsilon
+    \\
+    %
+    (\ctxt[\lab_\name{exit}], \callctxts, \genv[\ir{@RESULT} \mapsto \val_1], \heap_1)
+    & \OW
+  \end{cases}
 \]
 where ${
   \left\{
@@ -287,7 +257,7 @@ where ${
       &=& \esem{\expr_1}(\st)
       \\
       %
-      ((\func_2, \env_2, \lab_2), \tvar_2) :: \callctxts_2
+      ((\func_2, \env_2, \lab_2), \tvar_2) \prepend \callctxts_2
       &=& \callctxts
       \\
       %

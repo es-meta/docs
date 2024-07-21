@@ -40,6 +40,9 @@
 \newcommand{\IF}{\text{if}\;}
 \newcommand{\OW}{\text{otherwise}}
 \newcommand{\domOf}[1]{\text{dom}(#1)}
+\newcommand{\seq}[1]{\overline{#1}}
+\newcommand{\prepend}{{\;\texttt{+:}\;}}
+\newcommand{\append}{{\;\texttt{:+}\;}}
 
 % code style
 \lstdefinelanguage{lang}{
@@ -375,7 +378,7 @@
 \newcommand{\ctxt}{c}
 \newcommand{\ctxtset}{\mathbb{C}}
 \newcommand{\callctxt}{\kappa}
-\newcommand{\callctxts}{\overline{\callctxt}}
+\newcommand{\callctxts}{\seq{\callctxt}}
 \newcommand{\callctxtset}{\mathbb{K}}
 \newcommand{\env}{\rho}
 \newcommand{\envset}{\mathbb{E}}
@@ -402,6 +405,7 @@
 
 % Values
 \newcommand{\val}{v}
+\newcommand{\vals}{\seq{\val}}
 \newcommand{\valset}{\mathbb{V}}
 \newcommand{\addr}{a}
 \newcommand{\addrset}{\mathbb{A}}
