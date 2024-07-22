@@ -806,29 +806,6 @@ where ${
   \tupleOf{\pval} \neq \epsilon
 }$
 
-\paragraph{Clamp Expression}
-\[
-  \esem{
-    \eclamp{\expr}{\expr'}{\expr''}
-  }(\st)
-  =
-  \begin{cases}
-
-    (\heap''', \mval') & \text{if} \; (\val, \val', \val'') = (\mval, \mval', \mval'') \land \mval < \mval' \\
-    (\heap''', \mval'') & \text{if} \; (\val, \val', \val'') = (\mval, \mval', \mval'') \land \mval > \mval'' \\
-    (\heap''', \mval) & \text{if} \; (\val, \val', \val'') = (\mval, \mval', \mval'') \land \mval' \le \mval \le \mval'' \\
-
-    (\heap''', \mval'') & \text{if} \; (\val, \val', \val'') = (\infval{+}, \mval', \mval'') \\
-    (\heap''', \mval') & \text{if} \; (\val, \val', \val'') = (\infval{-}, \mval', \mval'') \\
-
-  \end{cases}
-\]
-where ${
-  \esem{\expr}(\st) = (\heap', \val) \text{, }
-  \esem{\expr'}(\stwith{\heap'}) = (\heap'', \val') \text{ and }
-  \esem{\expr''}(\stwith{\heap''}) = (\heap''', \val'')
-}$
-
 \paragraph{Mathematical Expression}
 \[
   \esem{
@@ -1262,22 +1239,6 @@ where ${
 \]
 
 \paragraph{TypeCheck Expression}
-\[
-  \esem{
-    \todo
-  }(\st)
-  = \todo
-\]
-
-\paragraph{Duplicate Expression}
-\[
-  \esem{
-    \todo
-  }(\st)
-  = \todo
-\]
-
-\paragraph{IsArrayIndex Expression}
 \[
   \esem{
     \todo
