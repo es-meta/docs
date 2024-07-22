@@ -358,7 +358,6 @@ where ${
 
 
 
-% TODO create BranchInst trait in code
 % ------------------------------------------------------------------------------
 \paragraph{Branch Instructions}
 % ------------------------------------------------------------------------------
@@ -407,7 +406,6 @@ where ${
 }$
 
 
-% TODO - change name of ILoop to IWhile and corresponding resources and data
 A \I{while instruction} 1) evaluates the condition expression and 2) executes
 the body instruction if the result is $\true$ or moves to the next label if the
 result is $\false$.
@@ -452,71 +450,13 @@ where ${
 \paragraph{Call Instructions}
 % ------------------------------------------------------------------------------
 
-
-
-
-
-
-
-
-
-
-\inred{ % START OF INRED
-
-
-
-
-
-
-
-
-
-
-
-\paragraph{Call Instruction}
+A \I{call instruction} is an instruction that \todo
 \[
   \isem{
-    \icall{\refer}{\expr}{\expr\repsep{,}}
+    \icall{\refer}{\expr}{\expr_1, \cdots, \expr_n}
   }(\st)
-  =
-  \begin{array}{ll}
-    \begin{cases}
-
-      \todo
-      & \text{if} \; \val = \cloval \text{,} \; \cloval = (\func, \env) \;
-      \text{where} \;
-      \aux{getLocals}()
-      \\
-
-      \todo
-
-    \end{cases}
-  \end{array}
+  = \todo
 \]
 where ${
-  \esem{\expr}(\st) = (\heap', \val)
+  \todo
 }$
-
-\paragraph{Method Call Instruction}
-\[
-  \isem{
-    \ir{method-call} \; \refer \; \ir{=} \;
-    \refer \ir{.} x \ir{(} \inst\repsep{,} \ir{)}
-  }(\st)
-  = \todo
-\]
-
-\paragraph{Syntax-Directed Operation (SDO) Call Instruction}
-\[
-\isem{
-    \ir{sdo-call} \; \refer \; \ir{=} \;
-    \expr \ir{.} x \ir{(} \inst\repsep{,} \ir{)}
-  }(\st)
-  = \todo
-\]
-
-
-
-
-
-} % END OF INRED

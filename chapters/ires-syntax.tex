@@ -204,14 +204,6 @@ If you want to know more about the types, please refer to
         \ipush{\expr}{<}{\expr}
       }
       & \clink{ir}{IPush}
-      & \inred{?}
-      \\
-      %
-      &&&& \mid & {
-        \iremove{\expr}{\expr}
-      }
-      & \clink{ir}{IRemove}
-      & \inred{D}
       \\
       %
       &&&& \mid & {
@@ -250,12 +242,10 @@ If you want to know more about the types, please refer to
       & \clink{ir}{IIf}
       \\
       %
-      % TODO update stringifier/parser for IWhile
       &&&& \mid & {
         \iwhile{\expr}{\inst}
       }
       & \clink{ir}{IWhile}
-      & \inred{?}
       \\
       %
       &&&& \mid & {
@@ -263,23 +253,6 @@ If you want to know more about the types, please refer to
         \icall{\refer}{\expr}{\inst\repsep{,}}
       }
       & \clink{ir}{ICall}
-      \\
-      %
-      &&&& \mid & {
-        % TODO remove this call if possible
-        \imethodcall{\refer}{\expr}{x}{\inst\repsep{,}}
-      }
-      & \clink{ir}{IMethodCall}
-      & \inred{D}
-      \\
-      %
-      &&&& \mid & {
-        % TODO remove this call if possible
-        \isdocall{\refer}{\expr}{x}{\inst\repsep{,}}
-      }
-      & \clink{ir}{ISdoCall}
-      & \inred{D}
-      \\
     \end{array}
   \]
   \caption{Instructions of $\ires$}
@@ -603,7 +576,7 @@ If you want to know more about the types, please refer to
       %
       &&&& \mid & {
         \eenum{x}
-      } & \clink{ir}{EConst}
+      } & \clink{ir}{EConst} % TODO - [MSC]
       & \inred{?}
       \\
       %
