@@ -287,7 +287,10 @@ where ${
       \\
       %
       (\heap_1, \true)
-      &=& \esem{\expr_1}(\st)
+      &=& \begin{cases}
+        \esem{\expr_1}(\st) & \IF \expr_1 \neq \eyet{\_} \\
+        (\heap, \true) & \IF \expr_1 = \eyet{\_} \\
+      \end{cases}
       \\
     \end{array}
   \right.
