@@ -936,7 +936,6 @@ If you want to know more about the types, please refer to
     \begin{array}{ll@{~}c@{~}l@{~}c@{~}llc}
       \text{References}
       & & & \refer & ::= & {
-        % TODO : Should refactor "Id" -> "Var" in impl.?
         \var
       } & \clink{ir}{Id}
       & \inred{?}
@@ -944,7 +943,6 @@ If you want to know more about the types, please refer to
       %
       (\clink{ir}{Ref})
       %
-      % TODO - use field instead of property in code
       &&&& \mid & {
         \refer \ir{.} x
         \mid \refer \ir{[} \expr \ir{]}
