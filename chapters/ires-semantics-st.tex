@@ -9,7 +9,7 @@
   \vspace*{-2em}
   % TODO - link code
   \[
-    \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
+    \begin{array}{ll@{~}c@{~}l@{~}c@{~}ll}
 
       \text{States}
       & \st & \in & \stset & = & {
@@ -17,20 +17,20 @@
         \times \callctxtset^*
         \times \genvset
         \times \heapset
-      } \\
+      } & \clink{state}{State} \\
 
       \text{Contexts}
       & \ctxt & \in & \ctxtset & = & {
         \funcset
         \times \envset
         \times \labset
-      } \\
+      } & \clink{state}{Context} \\
 
       \text{Calling Contexts}
       & \callctxt & \in & \callctxtset & = & {
         \ctxtset
         \times \lvarset
-      } \\
+      } & \clink{state}{CallContext} \\
 
       \text{Global Environments}
       & \genv & \in & \genvset & = & {
@@ -45,7 +45,7 @@
       \text{Heaps}
       & \heap & \in & \heapset & = & {
         \addrset \pto \objset
-      } \\
+      } & \clink{state}{Heap} \\
 
       \text{Objects}
       & \obj & \in & \objset & = & {
@@ -53,7 +53,7 @@
         \uplus \lstobjset
         \uplus \symobjset
         \uplus \yetobjset
-      } \\
+      } & \clink{state}{Obj} \\
 
       % TODO Remove SubMap and use "MAP" ESMeta internal key
       % TODO Split Map to Record(String -> Value) / Map(Value(ordered) -> Value)
@@ -62,21 +62,21 @@
       & \mapobj & \in & \mapobjset & = & {
         \valset
         \pto (\valset \times \idxset)
-      } \\
+      } & \clink{state}{MapObj} \\
 
       \text{List Objects}
       & \lstobj & \in & \lstobjset & = & {
         \valset^*
-      } \\
+      } & \clink{state}{ListObj} \\
 
       \text{Symbol Objects}
       & \symobj & \in & \symobjset & = & {
         % TODO - check it is possible to use String instead of PureValue
         \strset
-      } \\
+      } & \clink{state}{SymbolObj} \\
 
       \text{Yet Objects}
-      & \yetobj & \in & \yetobjset && \\
+      & \yetobj & \in & \yetobjset &&& \clink{state}{YetObj} \\
     \end{array}
   \]
   \caption{States of $\ires$}
