@@ -86,7 +86,7 @@
 \begin{figure}[H]
   \vspace*{-2em}
   \[
-    \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
+    \begin{array}{ll@{~}c@{~}l@{~}c@{~}ll}
 
       \text{Values}
       & \val & \in & \valset & = & {
@@ -108,7 +108,7 @@
         \}
         \times \pvalset
         \times ( \strset \uplus \{ \enum{empty} \} )
-      } \\
+      } & \clink{state}{Comp} \\
 
       \text{Pure Values}
       & \pval & \in & \pvalset & = & {
@@ -122,47 +122,47 @@
         \uplus \mvalset
         \uplus \ntvalset
         \uplus \svalset
-      } \\
+      } & \clink{state}{PureValue} \\
 
       \text{Address Values}
       & \addr & \in & \addrset & = & {
         \todo
-      } \\
+      } & \clink{state}{Addr} \\
 
       \text{Codeunit Values}
       & \codeunit & \in & \codeunitset & = & {
         \todo
-      } \\
+      } & \clink{state}{CodeUnit} \\
 
       \text{Enum Values}
-      & \enumval & \in & \enumvalset && \\
+      & \enumval & \in & \enumvalset &&& \clink{state}{Enum} \\
 
       % Should `FuncValue` document documented?
       \text{Closure Values}
       & \cloval & \in & \clovalset & = & {
         \funcset
         \times \envset
-      } \\
+      } & \clink{state}{Clo} \\
 
       \text{Continuation Values}
       & \contval & \in & \contvalset & = & {
         \funcset
         \times \envset
         \times \callctxtset^*
-      } \\
+      } & \clink{state}{Cont} \\
 
-      % \text{Infinity Values}
+      \text{Infinity Values}
       & \infval & \in & \infvalset & = & {
         \{ \infvalwith{-}, \infvalwith{+} \}
-      } \\
+      } & \clink{state}{Infinity} \\
 
       \text{Math Values}
-      & \mval & \in & \mvalset && \\
+      & \mval & \in & \mvalset &&& \clink{state}{Math} \\
 
       \text{Non-Terminal Values}
       & \ntval & \in & \ntvalset & = & {
         \todo
-      } \\
+      } & \clink{state}{Nt} \\
 
       \text{Simple Values}
       & \sval & \in & \svalset & = & {
@@ -171,7 +171,7 @@
         \uplus \strset
         \uplus \boolset
         \uplus \{ \undefval, \nullval, \absent \}
-      } \\
+      } & \clink{state}{SimpleValue} \\
 
     \end{array}
   \]
