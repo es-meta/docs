@@ -85,7 +85,7 @@ where ${
       \\
       %
       (\heap_1, \val_1)
-      &=& \esem{\expr}(\st)
+      &=& \esem{\expr_1}(\st)
       \\
       %
       \ctxt_2
@@ -272,6 +272,9 @@ An \I{assert instruction} 1) evaluates an expression and checks if the result is
 $\true$.
 %
 Otherwise, the interpreter halts with an error message.
+%
+Note that the interpreter exceptionally can skip the assert instruction if it
+evaluates any yet-supported expressions.
 \[
   \isem{
     \iassert{\expr_1}
@@ -288,7 +291,6 @@ where ${
       %
       (\heap_1, \true)
       &=& \esem{\expr_1}(\st)
-      \\
     \end{array}
   \right.
 }$
