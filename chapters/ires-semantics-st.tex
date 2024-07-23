@@ -92,10 +92,7 @@
       & \val & \in & \valset & = & {
         \compvalset
         \uplus \pvalset
-      } \\
-      %
-      (\clink{state}{Value}) \\
-      %
+      } & \clink{state}{Value} \\
 
       \text{Completion Values}
       & \compval & \in & \compvalset & = & {
@@ -181,17 +178,17 @@
 
 
 \[
-  \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
+  \begin{array}{ll@{~}c@{~}l@{~}c@{~}ll}
     \text{Reference Targets}
     & \reftgtset & \ni & \reftgt & ::= & {
       \var
     } & \clink{state}{VarTarget} \\
     %
-    (\clink{state}{RefTarget}) \\
+    (\clink{state}{RefTarget})
     %
-    &&&&& {
+    &&&& \mid  & {
       % TODO - use Value instead of PureValue in code
-      \mid \fieldtgt{\val}{\val}
+      \fieldtgt{\val}{\val}
     } & \clink{state}{FieldTarget} \\
   \end{array}
 \]
