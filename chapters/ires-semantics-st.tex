@@ -185,8 +185,13 @@
     \text{Reference Targets}
     & \reftgtset & \ni & \reftgt & ::= & {
       \var
+    } & \clink{state}{VarTarget} \\
+    %
+    (\clink{state}{RefTarget}) \\
+    %
+    &&&&& {
       % TODO - use Value instead of PureValue in code
       \mid \fieldtgt{\val}{\val}
-    } \\
+    } & \clink{state}{FieldTarget} \\
   \end{array}
 \]
