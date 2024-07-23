@@ -217,7 +217,7 @@
 \newcommand{\ereturnifabrupt}[2]{\ir{[#1} \; #2 \ir{]}}
 \newcommand{\epop}[2]{\ir{(pop #1} \; #2 \ir{)}}
 \newcommand{\eparse}[2]{\ir{(parse} \; #1 \; #2 \ir{\)}}
-\newcommand{\ent}[2]{\ir{(nt |} #1 \ir{|} \; \ir{[} #2 \ir{]} \ir{)}}
+\newcommand{\ent}[2]{\ir{(nt |} #1 \ir{|} \; [\ir{[} #2 \ir{]}]^? \ir{)}}
 \newcommand{\esourcetext}[1]{\ir{(source-text } \; #1 \ir{)}}
 \newcommand{\eyet}[1]{\ir{(yet} \; #1 \ir{)}}
 \newcommand{\econtains}[2]{\ir{(contains} \; #1 \; #2 \ir{)}}
@@ -232,23 +232,23 @@
 \newcommand{\econvert}[2]{\ir{(} #1 \; #2 \ir{)}}
 \newcommand{\etypeof}[1]{\ir{(typeof} \; #1 \ir{)}}
 \newcommand{\etypecheck}[2]{\ir{(?} \; #1 \; : \; #2 \ir{)}}
-\newcommand{\eclo}[2]{\ir{clo\<}#1\ir{,[}#2\ir{]}\ir{\>}}
+\newcommand{\eclo}[2]{\ir{clo\<}#1[\ir{,[}#2\ir{]}]^?\ir{\>}}
 \newcommand{\econt}[1]{\ir{cont<}#1\ir{>}}
 \newcommand{\edebug}[1]{\ir{(debug}\;#1\ir{)}}
 \newcommand{\erandom}{\ir{(random)}}
 
 \newcommand{\astexpr}{\expr^\name{ast}}
-\newcommand{\esyntactic}[2]{\ir{|} #1 \ir{|<} #2 \ir{>}}
+\newcommand{\esyntactic}[4]{\ir{|} #1 \ir{|} [\ir{[} #2 \ir{]}]^? \ir{<} #3 \ir{>} [\ir{(} #4 \ir{)}]^?}
 \newcommand{\elexical}[2]{\ir{|} #1 \ir{|(} #2 \ir{)}}
 
 \newcommand{\allocexpr}{\expr^\name{alloc}}
-\newcommand{\emap}[2]{\ir{(new} \; #1 ir{(} #2 ir{)} \ir{)}}
+\newcommand{\emap}[2]{\ir{(new} \; #1 \ir{(} #2 \ir{)} \ir{)}}
 \newcommand{\pair}[2]{#1 \; \ir{\-\>} \; #2}
-\newcommand{\elist}[1]{\ir{(new [} \; #1 \ir{])}}
+\newcommand{\elist}[1]{\ir{(new [} #1 \ir{])}}
 \newcommand{\elistconcat}[1]{\ir{(list-concat} \; #1 \ir{)}}
-\newcommand{\esymbol}[1]{\ir{(new} \; #1 \ir{)}}
+\newcommand{\esymbol}[1]{\ir{(new} \; \ir{'} #1 \ir{)}}
 \newcommand{\ecopy}[1]{\ir{(copy} \; #1 \ir{)}}
-\newcommand*{\ekeys}[2][]{\ir{(keys#1} \; #2 \; \ir{)}}
+\newcommand*{\ekeys}[2][]{\ir{(keys#1} \; #2 \ir{)}}
 \newcommand{\egetchildren}[1]{\ir{(get-children} \; #1 \ir{)}}
 \newcommand{\egetitems}[2]{\ir{(get-items} \; #1 \; #2 \ir{)}}
 

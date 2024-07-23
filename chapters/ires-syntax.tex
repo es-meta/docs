@@ -318,7 +318,7 @@ If you want to know more about the types, please refer to
       \\
       %
       &&&& \mid & {
-        \eyet{x}
+        \eyet{\ir{``}\str\ir{''}}
       } & \clink{ir}{EYet}
       & \inred{?}
       \\
@@ -330,7 +330,7 @@ If you want to know more about the types, please refer to
       \\
       %
       &&&& \mid & {
-        \esubstring{\expr}{\expr}{[\expr]^?}
+        \esubstring{\expr}{\expr}{\expr^?}
       } & \clink{ir}{ESubstring}
       & \inred{?}
       \\
@@ -385,7 +385,7 @@ If you want to know more about the types, please refer to
       & \inred{?}
       \\
       &&&& \mid & {
-        \etypecheck{\expr}{\ty}
+        \etypecheck{\expr}{\ir{``}\ty\ir{''}}
       } & \clink{ir}{ETypeCheck}
       & \inred{?}
       \\
@@ -433,7 +433,7 @@ If you want to know more about the types, please refer to
 
       \text{AST Expressions}
       &&& \astexpr & ::= & {
-        \esyntactic{x}{\bool^*}
+        \esyntactic{x}{\bool^*}{\idx}{[\expr^?]\repsep{,}}
       } & \clink{ir}{ESyntactic}
       & \inred{?}
       \\
@@ -442,7 +442,6 @@ If you want to know more about the types, please refer to
       %
       &&&& \mid & {
         \elexical{x}{\expr}
-        \refer
       } & \clink{ir}{ELexical}
       & \inred{?}
       \\
