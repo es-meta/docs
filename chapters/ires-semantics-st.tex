@@ -118,7 +118,7 @@
         \uplus \enumvalset
         \uplus \clovalset
         \uplus \contvalset
-        \uplus \{ \ir{-INF}, \ir{+INF} \}
+        \uplus \infvalset
         \uplus \mvalset
         \uplus \ntvalset
         \uplus \svalset
@@ -153,6 +153,9 @@
       } \\
 
       % \text{Infinity Values}
+      & \infval & \in & \infvalset & = & {
+        \{ \infvalwith{-}, \infvalwith{+} \}
+      } \\
 
       \text{Math Values}
       & \mval & \in & \mvalset && \\
@@ -168,7 +171,6 @@
         \uplus \bigintset
         \uplus \strset
         \uplus \boolset
-        % TODO - remove absent value?
         \uplus \{ \undefval, \nullval, \absent \}
       } \\
 

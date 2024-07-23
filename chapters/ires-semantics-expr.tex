@@ -218,11 +218,11 @@ where ${
     (\heap', -\bigint)
     & \text{if} \; \val = \bigint \\
 
-    (\heap', \infval{-})
-    & \text{if} \; \val = \infval{+} \\
+    (\heap', \infvalwith{-})
+    & \text{if} \; \val = \infvalwith{+} \\
 
-    (\heap', \infval{+})
-    & \text{if} \; \val = \infval{-} \\
+    (\heap', \infvalwith{+})
+    & \text{if} \; \val = \infvalwith{-} \\
 
   \end{cases} \\
 \]
@@ -335,18 +335,18 @@ where ${
     & \text{if} \; \val = \mval \land \val' = \mval'
     \\
 
-    (\heap', \infval{+})
+    (\heap', \infvalwith{+})
     & \text{if} \;
-    \val = \mval \land \val' = \infval{+} \lor
-    \val = \infval{+} \land \val' = \mval \lor
-    \val = \infval{+} \land \val' = \infval{+}
+    \val = \mval \land \val' = \infvalwith{+} \lor
+    \val = \infvalwith{+} \land \val' = \mval \lor
+    \val = \infvalwith{+} \land \val' = \infvalwith{+}
     \\
 
-    (\heap', \infval{-})
+    (\heap', \infvalwith{-})
     & \text{if} \;
-    \val = \mval \land \val' = \infval{-} \lor
-    \val = \infval{-} \land \val' = \mval \lor
-    \val = \infval{-} \land \val' = \infval{-}
+    \val = \mval \land \val' = \infvalwith{-} \lor
+    \val = \infvalwith{-} \land \val' = \mval \lor
+    \val = \infvalwith{-} \land \val' = \infvalwith{-}
     \\
 
     (\heap', \bigint +_\bigint \bigint')
@@ -377,18 +377,18 @@ where ${
     & \text{if} \; \val = \mval \land \val' = \mval'
     \\
 
-    (\heap', \infval{+})
+    (\heap', \infvalwith{+})
     & \text{if} \;
-    \val = \mval \land \val' = \infval{-} \lor
-    \val = \infval{+} \land \val' = \mval \lor
-    \val = \infval{+} \land \val' = \infval{-}
+    \val = \mval \land \val' = \infvalwith{-} \lor
+    \val = \infvalwith{+} \land \val' = \mval \lor
+    \val = \infvalwith{+} \land \val' = \infvalwith{-}
     \\
 
-    (\heap', \infval{-})
+    (\heap', \infvalwith{-})
     & \text{if} \;
-    \val = \mval \land \val' = \infval{+} \lor
-    \val = \infval{-} \land \val' = \mval \lor
-    \val = \infval{-} \land \val' = \infval{+}
+    \val = \mval \land \val' = \infvalwith{+} \lor
+    \val = \infvalwith{-} \land \val' = \mval \lor
+    \val = \infvalwith{-} \land \val' = \infvalwith{+}
     \\
 
     (\heap', \bigint -_\bigint \bigint')
@@ -420,24 +420,24 @@ where ${
     & \text{if} \; \val = \mval \land \val' = \mval'
     \\
 
-    (\heap', \infval{+})
+    (\heap', \infvalwith{+})
     & \text{if} \;
-    \val = \mval \land \mval > 0_\mval \land \val' = \infval{+} \lor
-    \val = \infval{+} \land \val' = \mval \land \mval > 0_\mval \lor
-    \val = \mval \land \mval < 0_\mval \land \val' = \infval{-} \lor
-    \\ & \val = \infval{-} \land \val' = \mval \land \mval < 0_\mval \lor
-    \val = \infval{+} \land \val' = \infval{+} \lor
-    \val = \infval{-} \land \val' = \infval{-}
+    \val = \mval \land \mval > 0_\mval \land \val' = \infvalwith{+} \lor
+    \val = \infvalwith{+} \land \val' = \mval \land \mval > 0_\mval \lor
+    \val = \mval \land \mval < 0_\mval \land \val' = \infvalwith{-} \lor
+    \\ & \val = \infvalwith{-} \land \val' = \mval \land \mval < 0_\mval \lor
+    \val = \infvalwith{+} \land \val' = \infvalwith{+} \lor
+    \val = \infvalwith{-} \land \val' = \infvalwith{-}
     \\
 
-    (\heap', \infval{-})
+    (\heap', \infvalwith{-})
     & \text{if} \;
-    \val = \mval \land \mval > 0_\mval \land \val' = \infval{-} \lor
-    \val = \infval{-} \land \val' = \mval \land \mval > 0_\mval \lor
-    \val = \mval \land \mval < 0_\mval \land \val' = \infval{+} \lor
-    \\ & \val = \infval{+} \land \val' = \mval \land \mval < 0_\mval \lor
-    \val = \infval{-} \land \val' = \infval{+} \lor
-    \val = \infval{+} \land \val' = \infval{-}
+    \val = \mval \land \mval > 0_\mval \land \val' = \infvalwith{-} \lor
+    \val = \infvalwith{-} \land \val' = \mval \land \mval > 0_\mval \lor
+    \val = \mval \land \mval < 0_\mval \land \val' = \infvalwith{+} \lor
+    \\ & \val = \infvalwith{+} \land \val' = \mval \land \mval < 0_\mval \lor
+    \val = \infvalwith{-} \land \val' = \infvalwith{+} \lor
+    \val = \infvalwith{+} \land \val' = \infvalwith{-}
     \\
 
     (\heap', \bigint *_\bigint \bigint')
@@ -474,16 +474,16 @@ where ${
 
     (\heap', \false)
     & \text{if} \;
-    \val = \mval \land \val' = \infval{-} \lor
-    \val = \infval{+} \land \val' = \mval \lor
-    \val = \infval{+} \land \val' = \infval{-}
+    \val = \mval \land \val' = \infvalwith{-} \lor
+    \val = \infvalwith{+} \land \val' = \mval \lor
+    \val = \infvalwith{+} \land \val' = \infvalwith{-}
     \\
 
     (\heap', \true)
     & \text{if} \;
-    \val = \mval \land \val' = \infval{+} \lor
-    \val = \infval{-} \land \val' = \mval \lor
-    \val = \infval{-} \land \val' = \infval{+}
+    \val = \mval \land \val' = \infvalwith{+} \lor
+    \val = \infvalwith{-} \land \val' = \mval \lor
+    \val = \infvalwith{-} \land \val' = \infvalwith{+}
     \\
 
     (\heap', \bigint <_\bigint \bigint')
@@ -739,17 +739,17 @@ where ${
   =
   \begin{cases}
 
-    (\heap', \infval{-})
-    & \text{if} \infval{-} \in \tupleOf{\pval} \\
+    (\heap', \infvalwith{-})
+    & \text{if} \infvalwith{-} \in \tupleOf{\pval} \\
 
-    (\heap', \infval{+})
-    & \text{if} \infval{-} \not\in \tupleOf{\pval}
-    \land \aux{filterOut}(\tupleOf{\pval}, \infval{+}) = \epsilon \\
+    (\heap', \infvalwith{+})
+    & \text{if} \infvalwith{-} \not\in \tupleOf{\pval}
+    \land \aux{filterOut}(\tupleOf{\pval}, \infvalwith{+}) = \epsilon \\
 
     (\heap', \mval')
-    & \text{if} \infval{-} \not\in \tupleOf{\pval}
-    \land \aux{filterOut}(\tupleOf{\pval}, \infval{+}) \neq \epsilon
-    \land \aux{filterOut}(\tupleOf{\pval}, \infval{+}) = \tupleOf{\mval}
+    & \text{if} \infvalwith{-} \not\in \tupleOf{\pval}
+    \land \aux{filterOut}(\tupleOf{\pval}, \infvalwith{+}) \neq \epsilon
+    \land \aux{filterOut}(\tupleOf{\pval}, \infvalwith{+}) = \tupleOf{\mval}
     \; \text{where} \; \mval' \; \text{is minimal value of} \tupleOf{\mval} \\
 
   \end{cases}
@@ -758,7 +758,7 @@ where ${
   \aux{chainEval}(\st, \tupleOf{\expr}) = (\heap', \tupleOf{\pval}) \text{ and }
   \tupleOf{\pval} \neq \epsilon
 }$ \\
-Note that ${\vopmin}$ not limited to sequences consisting solely of ${\mvalset \uplus \{ \infval{+}, \infval{-} \}}$. It will also work with such sequence: ${\infval{-}}$ and ${\str}$.
+Note that ${\vopmin}$ not limited to sequences consisting solely of ${\mvalset \uplus \{ \infvalwith{+}, \infvalwith{-} \}}$. It will also work with such sequence: ${\infvalwith{-}}$ and ${\str}$.
 
 \[
   \esem{
@@ -769,17 +769,17 @@ Note that ${\vopmin}$ not limited to sequences consisting solely of ${\mvalset \
   =
   \begin{cases}
 
-    (\heap', \infval{+})
-    & \text{if} \infval{+} \in \tupleOf{\pval} \\
+    (\heap', \infvalwith{+})
+    & \text{if} \infvalwith{+} \in \tupleOf{\pval} \\
 
-    (\heap', \infval{-})
-    & \text{if} \infval{+} \not\in \tupleOf{\pval}
-    \land \aux{filterOut}(\tupleOf{\pval}, \infval{-}) = \epsilon \\
+    (\heap', \infvalwith{-})
+    & \text{if} \infvalwith{+} \not\in \tupleOf{\pval}
+    \land \aux{filterOut}(\tupleOf{\pval}, \infvalwith{-}) = \epsilon \\
 
     (\heap', \mval')
-    & \text{if} \infval{+} \not\in \tupleOf{\pval}
-    \land \aux{filterOut}(\tupleOf{\pval}, \infval{-}) \neq \epsilon
-    \land \aux{filterOut}(\tupleOf{\pval}, \infval{-}) = \tupleOf{\mval}
+    & \text{if} \infvalwith{+} \not\in \tupleOf{\pval}
+    \land \aux{filterOut}(\tupleOf{\pval}, \infvalwith{-}) \neq \epsilon
+    \land \aux{filterOut}(\tupleOf{\pval}, \infvalwith{-}) = \tupleOf{\mval}
     \; \text{where} \; \mval' \; \text{is maximal value of} \tupleOf{\mval} \\
 
   \end{cases}
@@ -788,7 +788,7 @@ where ${
   \aux{chainEval}(\st, \tupleOf{\expr}) = (\heap', \tupleOf{\pval}) \text{ and }
   \tupleOf{\pval} \neq \epsilon
 }$ \\
-Note that ${\vopmax}$ not limited to sequences consisting solely of ${\mvalset \uplus \{ \infval{+}, \infval{-} \}}$. It will also work with such sequence: ${\infval{+}}$ and ${\str}$.
+Note that ${\vopmax}$ not limited to sequences consisting solely of ${\mvalset \uplus \{ \infvalwith{+}, \infvalwith{-} \}}$. It will also work with such sequence: ${\infvalwith{+}}$ and ${\str}$.
 
 \[
   \esem{
@@ -1089,11 +1089,11 @@ where ${
 
     (\heap', \num_{+\infty})
     & \text{if} \;
-    \val = \infval{+} \\
+    \val = \infvalwith{+} \\
 
     (\heap', \num_{-\infty})
     & \text{if} \;
-    \val = \infval{-} \\
+    \val = \infvalwith{-} \\
 
     (\heap', \num)
     & \text{if} \;
