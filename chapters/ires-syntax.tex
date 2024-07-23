@@ -948,7 +948,7 @@ If you want to know more about the types, please refer to
         \refer \ir{[} \expr \ir{]}
       } & \clink{ir}{Field}
       \\
-
+      %
       \text{Variables}
       & \varset & \ni & \var & ::= & {
         \gvar
@@ -956,12 +956,15 @@ If you want to know more about the types, please refer to
       & \clink{ir}{Global}
       \\
       %
-      (\clink{ir}{Var})
-      %
       &&&& \mid & {
         \lvar
       }
       & \clink{ir}{Local}
+      \\
+      %
+      \text{Global Variables}
+      & \gvarset & \ni & \gvar & &
+      &
       \\
       %
       \text{Local Variables}
@@ -970,8 +973,6 @@ If you want to know more about the types, please refer to
       }
       & \clink{ir}{Name}
       \\
-      %
-      (\clink{ir}{Local})
       %
       &&&& \mid & {
         \tvar
