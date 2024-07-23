@@ -117,7 +117,7 @@
         \uplus \enumvalset
         \uplus \clovalset
         \uplus \contvalset
-        \uplus \{ \ir{-INF}, \ir{+INF} \}
+        \uplus \infvalset
         \uplus \mvalset
         \uplus \ntvalset
         \uplus \svalset
@@ -150,7 +150,10 @@
         \times \callctxtset^*
       } & \clink{state}{Cont} \\
 
-      % \text{Infinity Values}
+      \text{Infinity Values}
+      & \infval & \in & \infvalset & = & {
+        \{ \infvalwith{-}, \infvalwith{+} \}
+      } & \clink{state}{Infinity} \\
 
       \text{Math Values}
       & \mval & \in & \mvalset &&& \clink{state}{Math} \\
