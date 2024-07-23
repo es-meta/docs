@@ -948,7 +948,7 @@ If you want to know more about the types, please refer to
       &&&& \mid & {
         \refer \ir{.} x
         \mid \refer \ir{[} \expr \ir{]}
-      } & \clink{ir}{Prop}
+      } & \clink{ir}{Field}
       & \inred{?}
       \\
 
@@ -958,25 +958,25 @@ If you want to know more about the types, please refer to
         \mid x
         \mid \tvar
       }
-      &
+      & \clink{ir}{Var}
       & \inred{?}
       \\
 
       \text{Global Variables}
       & & & \gvar
-      & & &
+      & & & \clink{ir}{Global}
       & \inred{?}
       \\
 
       \text{Local Variables}
       & & & x
-      & & &
+      & & & \clink{ir}{Name}
       & \inred{?}
       \\
 
       \text{Temporal Variables}
       & & & \tvar
-      & & &
+      & & & \clink{ir}{Temp}
       & \inred{?}
       \\
 
