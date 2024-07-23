@@ -19,7 +19,7 @@ We define the following auxiliary functions:
 where $\ctxt = (\func, \env, \lab)$.
 
 \begin{equation*}\labeq{update}
-  \fbox{$\update: \stset \times \refvalset \times \valset \pto \stset$}
+  \fbox{$\update: \stset \times \reftgtset \times \valset \pto \stset$}
 \end{equation*}
 \[
   \begin{array}{l@{~}c@{~}ll}
@@ -39,7 +39,7 @@ where $\ctxt = (\func, \env, \lab)$.
     %
     % TODO - https://github.com/es-meta/esmeta/issues/65
     % TODO - check if it is possible to remove mutable completion record cases
-    \update(\st, \refvalfld{\addr}{\val}, \val')
+    \update(\st, \fieldtgt{\addr}{\val}, \val')
     &=& \st[\heap[\addr \mapsto \obj']]
     & \IF \left\{
       \hspace{-.5em}
@@ -142,10 +142,10 @@ ${\aux{chainEval}}$ is a helper to evaluate common pattern ${\tupleOf{\expr}}$. 
 \[
   \begin{array}{c@{~}c@{~}l@{~}l}
 
-    \aux{lookup}(\st, \refval) & = & {
+    \aux{lookup}(\st, \reftgt) & = & {
       \begin{cases}
-        \aux{lookup}(\st, \var) & \text{if} \; \refval = \var \\
-        \aux{lookup}(\st, \refvalfld{\val}{\pval}) & \text{if} \; \refval = \val \\
+        \aux{lookup}(\st, \var) & \text{if} \; \reftgt = \var \\
+        \aux{lookup}(\st, \fieldtgt{\val}{\pval}) & \text{if} \; \reftgt = \val \\
       \end{cases}
     } \\
 
@@ -161,7 +161,7 @@ ${\aux{chainEval}}$ is a helper to evaluate common pattern ${\tupleOf{\expr}}$. 
       \st = ((\func, \env, \_), \_, \genv, \_)
     } \\
 
-    \aux{lookup}(\st, \refvalfld{\val}{\pval}) & = & {
+    \aux{lookup}(\st, \fieldtgt{\val}{\pval}) & = & {
       \begin{cases}
         \todo & \text{if} \; \val = \compval \\
         \todo & \text{if} \; \val = \addr \\

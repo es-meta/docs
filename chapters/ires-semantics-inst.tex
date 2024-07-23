@@ -114,7 +114,7 @@ where ${
       &=& \st
       \\
       %
-      (\heap_1, \refval_1)
+      (\heap_1, \reftgt_1)
       &=& \rsem{\refer_1}(\st)
       \\
       %
@@ -123,7 +123,7 @@ where ${
       \\
       %
       (\ctxt_3, \_, \genv_3, \heap_3)
-      &=& \update(\with{\st}{\heap_2}, \refval_1, \val_2)
+      &=& \update(\with{\st}{\heap_2}, \reftgt_1, \val_2)
       \\
     \end{array}
   \right.
@@ -131,7 +131,7 @@ where ${
 
 
 A \I{delete instruction} 1) evaluates a reference, 2) checks if the result is a
-field reference value whose base is a map object, and 3) deletes the field from
+field reference target whose base is a map object, and 3) deletes the field from
 the map object.
 %
 Note that this instruction is only valid for map objects and cannot delete
@@ -150,7 +150,7 @@ where ${
       &=& \st
       \\
       %
-      (\heap_1, \refvalfld{\addr_2}{\val_2})
+      (\heap_1, \fieldtgt{\addr_2}{\val_2})
       &=& \rsem{\refer_1}(\st)
       \\
       %
@@ -257,12 +257,12 @@ where ${
       &=& \esem{\expr_1}(\st)
       \\
       %
-      ((\func_2, \env_2, \lab_2), \tvar_2) \prepend \callctxts_2
+      ((\func_2, \env_2, \lab_2), \lvar_2) \prepend \callctxts_2
       &=& \callctxts
       \\
       %
       \ctxt_3
-      &=& (\func_2, \env_2[\tvar_2 \mapsto \val_1], \nextOf(\lab_2))
+      &=& (\func_2, \env_2[\lvar_2 \mapsto \val_1], \nextOf(\lab_2))
     \end{array}
   \right.
 }$
@@ -453,7 +453,7 @@ where ${
 A \I{call instruction} is an instruction that \todo
 \[
   \isem{
-    \icall{\refer}{\expr}{\expr_1, \cdots, \expr_n}
+    \icall{\lvar}{\expr}{\expr_1, \cdots, \expr_n}
   }(\st)
   = \todo
 \]

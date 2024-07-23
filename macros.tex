@@ -77,9 +77,9 @@
 % ------------------------------------------------------------------------------
 \newcommand{\repsep}[1]{{}^{*[\ir{#1}]}}
 \newcommand{\pto}{\rightharpoonup}
-\newcommand{\identset}{\mathbb{X}}
+\newcommand{\identset}{\mathcal{X}}
 \newcommand{\idx}{j}
-\newcommand{\idxset}{\mathbb{J}}
+\newcommand{\idxset}{\mathcal{J}}
 
 % ------------------------------------------------------------------------------
 % Intermediate Representation for ECMAScript Specification (IRES)
@@ -354,8 +354,11 @@
 % References and Variables
 \newcommand{\refer}{r}
 \newcommand{\referset}{\mathcal{R}}
-\newcommand{\var}{\chi}
+\newcommand{\var}{x^\name{var}}
+\newcommand{\varset}{\identset^\name{var}}
 \newcommand{\gvar}{\ir{@}{x}}
+\newcommand{\lvar}{x^\name{local}}
+\newcommand{\lvarset}{\identset^\name{local}}
 \newcommand{\tvar}{\ir{\%}{\idx}}
 
 % Types
@@ -445,10 +448,10 @@
 \newcommand{\nullval}{\ir{null}}
 \newcommand{\absent}{\ir{absent}}
 
-% Reference Values
-\newcommand{\refval}{\psi}
-\newcommand{\refvalset}{\Psi}
-\newcommand{\refvalfld}[2]{{#1}\irarr{#2}}
+% Reference Targets
+\newcommand{\reftgt}{\psi}
+\newcommand{\reftgtset}{\Psi}
+\newcommand{\fieldtgt}[2]{{#1}\irarr{#2}}
 
 % Control-Flow Graph (CFG)
 \newcommand{\lab}{l}

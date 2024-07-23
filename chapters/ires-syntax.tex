@@ -236,6 +236,7 @@ If you want to know more about the types, please refer to
       & \clink{ir}{ISeq}
       \\
       %
+      % TODO - optional else case
       &&&& \mid & {
         \iif{\expr}{\inst}{\inst}
       }
@@ -250,7 +251,7 @@ If you want to know more about the types, please refer to
       %
       &&&& \mid & {
         % TODO change code for LHS
-        \icall{\refer}{\expr}{\inst\repsep{,}}
+        \icall{\lvar}{\expr}{\inst\repsep{,}}
       }
       & \clink{ir}{ICall}
     \end{array}
@@ -933,53 +934,49 @@ If you want to know more about the types, please refer to
 \begin{figure}[H]
   \vspace*{-2em}
   \[
-    \begin{array}{ll@{~}c@{~}l@{~}c@{~}llc}
+    \begin{array}{ll@{~}c@{~}l@{~}c@{~}ll}
       \text{References}
-      & & & \refer & ::= & {
-        % TODO : Should refactor "Id" -> "Var" in impl.?
+      & \referset & \ni & \refer & ::= & {
         \var
-      } & \clink{ir}{Id}
-      & \inred{?}
+      }
+      & \clink{ir}{Var}
       \\
       %
       (\clink{ir}{Ref})
       %
-      % TODO - use field instead of property in code
       &&&& \mid & {
-        \refer \ir{.} x
-        \mid \refer \ir{[} \expr \ir{]}
-      } & \clink{ir}{Prop}
-      & \inred{?}
+        \refer \ir{[} \expr \ir{]}
+      } & \clink{ir}{Field}
       \\
 
       \text{Variables}
-      & & & \var & ::= & {
+      & \varset & \ni & \var & ::= & {
         \gvar
-        \mid x
-        \mid \tvar
       }
-      &
-      & \inred{?}
+      & \clink{ir}{Global}
       \\
-
-      \text{Global Variables}
-      & & & \gvar
-      & & &
-      & \inred{?}
+      %
+      (\clink{ir}{Var})
+      %
+      &&&& \mid & {
+        \lvar
+      }
+      & \clink{ir}{Local}
       \\
-
+      %
       \text{Local Variables}
-      & & & x
-      & & &
-      & \inred{?}
+      & \lvarset & \ni & \lvar & ::= & {
+        x
+      }
+      & \clink{ir}{Name}
       \\
-
-      \text{Temporal Variables}
-      & & & \tvar
-      & & &
-      & \inred{?}
-      \\
-
+      %
+      (\clink{ir}{Local})
+      %
+      &&&& \mid & {
+        \tvar
+      }
+      & \clink{ir}{Temp}
     \end{array}
   \]
   \caption{References and Variables of $\ires$}

@@ -15,10 +15,10 @@
 
 
 \[
-  \fbox{$\rsem{\refer}: \stset \pto (\heapset \times \refvalset)$}
+  \fbox{$\rsem{\refer}: \stset \pto (\heapset \times \reftgtset)$}
 \]
 
-\paragraph{Id Reference}
+\paragraph{Variable Reference}
 \[
   \rsem{
     \var
@@ -29,19 +29,19 @@ where ${
   \st = (\_, \_, \_, \heap)
 }$
 
-\paragraph{Prop Reference}
+\paragraph{Field Reference}
 \[
   \rsem{
     % What about `a.b`? Should we have "Abstract Syntax" Section?
     \refer \ir{[} \expr \ir{]}
   }(\st)
   =
-  (\heap'', \refval[\pval])
+  (\heap'', \reftgt[\pval])
 \]
 where ${
   \st = (\ctxt, \callctxts, \genv, \heap)
 }$ , \; ${
-  \rsem{\refer}(\st) = (\heap', \refval)
+  \rsem{\refer}(\st) = (\heap', \reftgt)
 }$ and ${
   % NOTE : ESMeta use `toPureValue` to assert its type. Should this behaviour be more explicit?
   \esem{\expr}(\stwith{\heap'}) = (\heap'', \pval)

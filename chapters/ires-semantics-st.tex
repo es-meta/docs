@@ -28,9 +28,8 @@
 
       \text{Calling Contexts}
       & \callctxt & \in & \callctxtset & = & {
-        % TODO update code
         \ctxtset
-        \times \idxset
+        \times \lvarset
       } \\
 
       \text{Global Environments}
@@ -182,12 +181,11 @@
 
 \[
   \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
-    \text{Reference Values}
-    & \refvalset & \ni & \refval & ::= & {
+    \text{Reference Targets}
+    & \reftgtset & \ni & \reftgt & ::= & {
       \var
       % TODO - use Value instead of PureValue in code
-      % TODO - use field instead of property in code
-      \mid \refvalfld{\val}{\val}
+      \mid \fieldtgt{\val}{\val}
     } \\
   \end{array}
 \]
