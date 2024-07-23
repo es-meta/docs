@@ -262,7 +262,6 @@
 \newcommand{\eundef}{\ir{undefined}}
 \newcommand{\enull}{\ir{null}}
 \newcommand{\eabsent}{\ir{absent}}
-% TODO : refactor const -> enum
 \newcommand{\eenum}[1]{\ir{\~}#1\ir{\~}}
 \newcommand{\ecodeunit}[1]{#1\ir{cu}}
 
@@ -423,10 +422,11 @@
 \newcommand{\clovalset}{\valset^\name{clo}}
 \newcommand{\contval}{\val^\name{cont}}
 \newcommand{\contvalset}{\valset^\name{cont}}
-% TODO : \mval <-> \refer conflicts, need to find something else..
 \newcommand{\mval}{m}
 \newcommand{\mvalset}{\mathbb{M}}
-\newcommand{\infval}[1]{\einfinity{#1}}
+\newcommand{\infval}{\val^\name{inf}}
+\newcommand{\infvalset}{\valset^\name{inf}}
+\newcommand{\infvalwith}[1]{\einfinity{#1}}
 \newcommand{\ntval}{\val^\name{nt}} % Non-Terminal
 \newcommand{\ntvalset}{\valset^\name{nt}}
 

@@ -9,7 +9,7 @@
   \vspace*{-2em}
   % TODO - link code
   \[
-    \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
+    \begin{array}{ll@{~}c@{~}l@{~}c@{~}ll}
 
       \text{States}
       & \st & \in & \stset & = & {
@@ -17,20 +17,20 @@
         \times \callctxtset^*
         \times \genvset
         \times \heapset
-      } \\
+      } & \clink{state}{State} \\
 
       \text{Contexts}
       & \ctxt & \in & \ctxtset & = & {
         \funcset
         \times \envset
         \times \labset
-      } \\
+      } & \clink{state}{Context} \\
 
       \text{Calling Contexts}
       & \callctxt & \in & \callctxtset & = & {
         \ctxtset
         \times \lvarset
-      } \\
+      } & \clink{state}{CallContext} \\
 
       \text{Global Environments}
       & \genv & \in & \genvset & = & {
@@ -45,7 +45,7 @@
       \text{Heaps}
       & \heap & \in & \heapset & = & {
         \addrset \pto \objset
-      } \\
+      } & \clink{state}{Heap} \\
 
       \text{Objects}
       & \obj & \in & \objset & = & {
@@ -53,7 +53,7 @@
         \uplus \lstobjset
         \uplus \symobjset
         \uplus \yetobjset
-      } \\
+      } & \clink{state}{Obj} \\
 
       % TODO Remove SubMap and use "MAP" ESMeta internal key
       % TODO Split Map to Record(String -> Value) / Map(Value(ordered) -> Value)
@@ -62,21 +62,21 @@
       & \mapobj & \in & \mapobjset & = & {
         \valset
         \pto (\valset \times \idxset)
-      } \\
+      } & \clink{state}{MapObj} \\
 
       \text{List Objects}
       & \lstobj & \in & \lstobjset & = & {
         \valset^*
-      } \\
+      } & \clink{state}{ListObj} \\
 
       \text{Symbol Objects}
       & \symobj & \in & \symobjset & = & {
         % TODO - check it is possible to use String instead of PureValue
         \strset
-      } \\
+      } & \clink{state}{SymbolObj} \\
 
       \text{Yet Objects}
-      & \yetobj & \in & \yetobjset && \\
+      & \yetobj & \in & \yetobjset &&& \clink{state}{YetObj} \\
     \end{array}
   \]
   \caption{States of $\ires$}
@@ -86,16 +86,13 @@
 \begin{figure}[H]
   \vspace*{-2em}
   \[
-    \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
+    \begin{array}{ll@{~}c@{~}l@{~}c@{~}ll}
 
       \text{Values}
       & \val & \in & \valset & = & {
         \compvalset
         \uplus \pvalset
-      } \\
-      %
-      (\clink{state}{Value}) \\
-      %
+      } & \clink{state}{Value} \\
 
       \text{Completion Values}
       & \compval & \in & \compvalset & = & {
@@ -108,7 +105,7 @@
         \}
         \times \pvalset
         \times ( \strset \uplus \{ \enum{empty} \} )
-      } \\
+      } & \clink{state}{Comp} \\
 
       \text{Pure Values}
       & \pval & \in & \pvalset & = & {
@@ -118,49 +115,51 @@
         \uplus \enumvalset
         \uplus \clovalset
         \uplus \contvalset
-        \uplus \{ \ir{-INF}, \ir{+INF} \}
+        \uplus \infvalset
         \uplus \mvalset
         \uplus \ntvalset
         \uplus \svalset
-      } \\
+      } & \clink{state}{PureValue} \\
 
       \text{Address Values}
       & \addr & \in & \addrset & = & {
         \todo
-      } \\
+      } & \clink{state}{Addr} \\
 
       \text{Codeunit Values}
       & \codeunit & \in & \codeunitset & = & {
         \todo
-      } \\
+      } & \clink{state}{CodeUnit} \\
 
-      % TODO : refactor esmeta Const -> Enum
       \text{Enum Values}
-      & \enumval & \in & \enumvalset && \\
+      & \enumval & \in & \enumvalset &&& \clink{state}{Enum} \\
 
       % Should `FuncValue` document documented?
       \text{Closure Values}
       & \cloval & \in & \clovalset & = & {
         \funcset
         \times \envset
-      } \\
+      } & \clink{state}{Clo} \\
 
       \text{Continuation Values}
       & \contval & \in & \contvalset & = & {
         \funcset
         \times \envset
         \times \callctxtset^*
-      } \\
+      } & \clink{state}{Cont} \\
 
-      % \text{Infinity Values}
+      \text{Infinity Values}
+      & \infval & \in & \infvalset & = & {
+        \{ \infvalwith{-}, \infvalwith{+} \}
+      } & \clink{state}{Infinity} \\
 
       \text{Math Values}
-      & \mval & \in & \mvalset && \\
+      & \mval & \in & \mvalset &&& \clink{state}{Math} \\
 
       \text{Non-Terminal Values}
       & \ntval & \in & \ntvalset & = & {
         \todo
-      } \\
+      } & \clink{state}{Nt} \\
 
       \text{Simple Values}
       & \sval & \in & \svalset & = & {
@@ -168,9 +167,8 @@
         \uplus \bigintset
         \uplus \strset
         \uplus \boolset
-        % TODO - remove absent value?
         \uplus \{ \undefval, \nullval, \absent \}
-      } \\
+      } & \clink{state}{SimpleValue} \\
 
     \end{array}
   \]
@@ -180,12 +178,17 @@
 
 
 \[
-  \begin{array}{ll@{~}c@{~}l@{~}c@{~}l}
+  \begin{array}{ll@{~}c@{~}l@{~}c@{~}ll}
     \text{Reference Targets}
     & \reftgtset & \ni & \reftgt & ::= & {
       \var
+    } & \clink{state}{VarTarget} \\
+    %
+    (\clink{state}{RefTarget})
+    %
+    &&&& \mid  & {
       % TODO - use Value instead of PureValue in code
-      \mid \fieldtgt{\val}{\val}
-    } \\
+      \fieldtgt{\val}{\val}
+    } & \clink{state}{FieldTarget} \\
   \end{array}
 \]
