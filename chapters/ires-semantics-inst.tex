@@ -382,7 +382,38 @@ Note that the next label of all nested last instructions in the true and false
 branches is the next label of the if-else instruction.
 \[
   \isem{
-    \iif{\expr_1}{\lab_t}{\lab_f}
+    \iifnoelse{\expr_1}{\lab_t}
+  }(\st)
+  = (\with{\ctxt}{\lab_2}, \callctxts, \genv, \heap_1)
+\]
+where ${
+  \left\{
+    \begin{array}{l@{~}c@{~}l}
+      %
+      (\ctxt, \callctxts, \genv, \heap)
+      &=& \st
+      \\
+      %
+      (\_, \_, \lab)
+      &=& \ctxt
+      \\
+      %
+      (\heap_1, \val_1)
+      &=& \esem{\expr_1}(\st)
+      \\
+      %
+      \lab_2
+      &=& \begin{cases}
+        \lab_t & \IF \val_1 = \true \\
+        \nextOf(\lab) & \IF \val_1 = \false \\
+      \end{cases}
+    \end{array}
+  \right.
+}$
+
+\[
+  \isem{
+    \iifelse{\expr_1}{\lab_t}{\lab_f}
   }(\st)
   = (\with{\ctxt}{\lab_2}, \callctxts, \genv, \heap_1)
 \]
