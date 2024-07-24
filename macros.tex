@@ -104,7 +104,7 @@
     def,
     delete,
     duplicated,
-    else,
+    else?,
     exists,
     if,
     let,
@@ -202,7 +202,7 @@
 \newcommand{\iprint}[1]{\ir{print} \; {#1}}
 \newcommand{\inop}{\ir{nop}}
 \newcommand{\iseq}[1]{\irset{#1}}
-\newcommand{\iif}[3]{\ir{if} \; {#1} \; {#2} \; \ir{else} \; {#3}}
+\newcommand{\iif}[3]{\ir{if} \; {#1} \; {#2} \; \ir{else?} \; {#3}}
 \newcommand{\iwhile}[2]{\ir{while} \; {#1} \; {#2}}
 \newcommand{\icall}[3]{\ir{call} \; \irass{#1}{{#2}\irpar{#3}}}
 \newcommand{\imethodcall}[4]{\ir{method-call} \;
