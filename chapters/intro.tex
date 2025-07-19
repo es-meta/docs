@@ -4,9 +4,21 @@
 \chapter{Introduction}
 \labch{intro}
 
-% ==============================================================================
-\section{ECMA262: ECMAScript Language Specification}
-\labsec{intro:ecma262}
-% ==============================================================================
-
-\todo
+The goal of this document is to provide a comprehensive guide to the $\esmeta$
+framework, which is a tool extracts a mechanized specification for the ECMA-262,
+which is the official language specification for ECMAScript.
+%
+ECMAScript is the language standard that JavaScript is based on.
+%
+Technical Committee 39 (TC39) maintains the specification in an open-source
+repository on GitHub.\footnote{\url{https://tc39.es/ecma262/}}
+%
+It defines the language syntax using a variant of the Extended Backus-Naur Form
+(EBNF) notation and the semantics using abstract algorithms in a pseudo-code
+format consisting of a structured set of steps written in prose.
+%
+The $\esmeta$ framework extracts the mechanized specification from the
+ECMA-262 repository and provides diverse tools from the extracted specification,
+including a parser, specification type checker, and a conformance test
+synthesizer.
+%
