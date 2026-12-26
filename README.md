@@ -23,6 +23,7 @@ documents:
 
 For more in-depth information, please refer to the following documents:
 
+- [Specification Extraction](extract.md)
 - [Metalanguage](lang.md)
 - [Intermediate Representation](ir.md)
 - [Control-Flow Graph](cfg.md)
