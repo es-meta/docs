@@ -8,12 +8,12 @@ type checker, the fuzzer, and the static analyzer) is generated from this
 extracted specification. This page explains what is extracted and how.
 
 ```mermaid
-%%{init: {"theme": "base", "themeVariables": {"fontSize": "16px", "lineColor": "#64748b", "edgeLabelBackground": "#ffffff", "clusterBkg": "#f8fafc", "clusterBorder": "#cbd5e1"}, "flowchart": {"curve": "basis", "nodeSpacing": 36, "rankSpacing": 48}}}%%
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "16px", "lineColor": "#64748b", "edgeLabelBackground": "#ffffff", "clusterBkg": "#f8fafc", "clusterBorder": "#cbd5e1"}, "flowchart": {"wrappingWidth": 320}}}%%
 flowchart TB
   html(["spec.html of ECMA-262"]):::src
   manual(["manuals written by hand"]):::src
 
-  subgraph spec[" "]
+  subgraph spec["Extracted specification"]
     direction LR
     grammar("Grammar"):::part
     algo("Algorithms"):::part
@@ -29,9 +29,6 @@ flowchart TB
   html -- "emu-table" --> tables
   manual --> model & intr
 
-  algo -- "compile" --> ir("Intermediate representation (IR)"):::mid
-  ir -- "build-cfg" --> cfg("Control-flow graph (CFG)"):::mid
-
   subgraph tools[" "]
     direction LR
     parser("Parser"):::tool
@@ -41,7 +38,9 @@ flowchart TB
     analyzer("Static analyzer"):::tool
   end
 
-  grammar --> parser
+  grammar ----> parser
+  algo -- "compile" --> ir("Intermediate representation (IR)"):::mid
+  ir -- "build-cfg" --> cfg("Control-flow graph (CFG)"):::mid
   cfg --> interp & tycheck & fuzzer & analyzer
 
   classDef src fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#1f2937
@@ -53,7 +52,7 @@ flowchart TB
 
 The yellow boxes are the inputs, the blue boxes are the parts of the extracted
 specification, the green boxes are what the later phases build from it, and the
-purple boxes are the generated tools.
+purple boxes are the tools generated from them.
 
 Each blue or green box is a Scala object in ESMeta. The table below links its
 type and the code that produces it.
