@@ -36,10 +36,10 @@ esmeta eval example.js -silent -extract:target=origin/main  # the latest draft
 ```
 
 > [!NOTE]
-> ESMeta is developed and tested against the version that the `ecma262` submodule
-> points to (currently ES2026). Other versions can be extracted, but some steps
-> may not be understood and the tools may behave differently, because the
-> manually written parts are maintained only for that version.
+> ESMeta is developed and tested against the version of the `ecma262` submodule
+> (currently ES2026). We also aim to keep up with the latest draft. Other
+> versions can be extracted, but steps written in an older or newer style may
+> not be understood.
 
 ## Check the types of the specification
 
