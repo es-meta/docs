@@ -1,0 +1,129 @@
+# Descriptions of the metalanguage nodes for tools/gen-lang-ref.py: <node><TAB><description>.
+LetStep	Introduces a new variable and gives it a value. This is the most common step.
+SetStep	Changes the value of a variable or a field that already exists.
+SetAsStep	Sets a method of an object to the algorithm defined in another section, which is given by a cross-reference.
+SetEvaluationStateStep	Saves where an execution context should continue: when the context is resumed later, the given closure is called. It is used for generators and async functions, and is compiled to a continuation.
+PerformStep	Runs an operation only for its effect, without using its result.
+InvokeShorthandStep	Uses one of the shorthands of ECMA-262 that are written like a call but expand to several steps, such as `IfAbruptCloseIterator` and `IfAbruptRejectPromise`.
+AppendStep	Adds an element at the end of a list.
+PrependStep	Adds an element at the front of a list.
+InsertStep	Adds an element at the front of a list, written with "insert ... as the first element of". It is compiled like a prepend step.
+AddStep	Adds an element to a collection that is used as a set, written with "add ... to". The IR has no sets, so it is compiled like an append step.
+ReplaceStep	Replaces every element of a list that is equal to a value with another value.
+RemoveStep	Removes elements from a list: a given element, or the first or last elements.
+PushContextStep	Pushes an execution context onto the execution context stack, which makes it the running execution context.
+SuspendStep	Suspends the running execution context, or a given one, and optionally removes it from the execution context stack.
+RemoveContextStep	Removes an execution context from the execution context stack and says which context becomes the running one.
+AssertStep	States a condition that always holds at that point. It is compiled to an `assert` instruction.
+IfStep	Runs a step only when a condition holds, with an optional "else" or "otherwise" part. The node also records how the else part is written, so that it can be printed back as it was.
+RepeatStep	Repeats steps: forever, while a condition holds, or until it holds.
+ForEachStep	Runs steps for each element of a list, in order or in reverse order.
+ForEachIntegerStep	Runs steps for each integer in a range. The bounds can be inclusive or exclusive, and the order ascending or descending.
+ForEachOwnPropertyKeyStep	Runs steps for each own property key of an object that satisfies a condition, in a given order.
+ForEachParseNodeStep	Runs steps for each child of a Parse Node.
+ReturnStep	Returns a value from the algorithm.
+ThrowStep	Throws an exception of a given kind, such as a *TypeError*. It is compiled to the creation of an error object and a return of a throw completion.
+ResumeStep	Resumes another execution context and passes a value to it, as "yield" does. The steps after it run when the current context is resumed again.
+ResumeEvaluationStep	Resumes the suspended evaluation of an execution context, optionally with a value. The steps after it run when control comes back.
+ResumeTopContextStep	Says that the context now on the top of the execution context stack is the running one. Nothing needs to be done for it, so it is compiled to `nop`.
+NoteStep	A note for the reader. It has no effect.
+BlockStep	A list of sub-steps, used as the body of a step such as an "if" or a "repeat".
+YetStep	A step that the metalanguage does not understand yet. It keeps the text of the step.
+SetFieldsWithIntrinsicsStep	Sets the fields of a record to the well-known intrinsic objects listed in a table. It appears once, in CreateIntrinsics.
+PerformBlockStep	Runs sub-steps under a description, such as "perform the following substeps in an implementation-defined order". The sub-steps are compiled in the written order.
+MetaStep	A placeholder for any step in a transformation rule of the [polyfill generator](polyfill.md). It does not appear in ECMA-262.
+StringConcatExpression	The concatenation of strings.
+ListConcatExpression	The concatenation of lists.
+CopyExpression	A copy of a value, usually a list. Only the top level is copied.
+RecordExpression	A new Record with a type name and fields. ESMeta adds the internal fields that the type needs, as in the examples for `Object`.
+LengthExpression	The length of a string.
+SubstringExpression	A part of a string, from an index to an optional end index.
+TrimExpression	A string with the white space at the start, at the end, or at both removed.
+NumberOfExpression	The number of things in a value, such as elements in a list, code units in a string, or bytes in a block.
+IntrinsicExpression	A well-known intrinsic object, written between percent signs.
+SourceTextExpression	The source text that a Parse Node was parsed from.
+CoveredByExpression	A Parse Node reparsed with another nonterminal, for a cover grammar.
+GetItemsExpression	The list of the nodes of a nonterminal inside a Parse Node, in the order of the source text.
+ListExpression	A new list written with `«` and `»`, or a list described in words.
+XRefExpression	Something that is defined in another section and given by a cross-reference, such as an algorithm, a definition, an internal method, or a list of internal slots.
+SoleElementExpression	The only element of a list that has exactly one element.
+CodeUnitAtExpression	The code unit at an index of a string.
+StringExpression	An expression marked as a String value with the words "the String value".
+YetExpression	An expression that the metalanguage does not understand yet. It keeps the text.
+InvokeAbstractOperationExpression	A call of an abstract operation by its name.
+InvokeNumericMethodExpression	A call of a numeric method of a numeric type, such as `Number::add`.
+InvokeAbstractClosureExpression	A call of an Abstract Closure held in a variable.
+InvokeMethodExpression	A call of a method of a value, such as an internal method `[[Get]]` of an object or a concrete method of an Environment Record. The value itself is passed as the first argument.
+InvokeSyntaxDirectedOperationExpression	A call of a syntax-directed operation on a Parse Node, such as "the StringValue of |Identifier|".
+ReturnIfAbruptExpression	The `?` and `!` prefixes on an operation that returns a Completion Record. `?` returns from the algorithm when the result is an abrupt completion, and `!` asserts that it is not. Both then give the value inside the completion.
+ReferenceExpression	The value of a [reference](lang-refs.md), such as a variable or a field.
+MathFuncExpression	A mathematical function written like a call, such as `min`, `max`, `abs`, `floor`, `truncate`, and the logarithms.
+ExponentiationExpression	A power, written with a superscript.
+BinaryExpression	An arithmetic calculation with two operands, such as `+`, `-`, `×`, `/`, and `modulo`.
+UnaryExpression	An arithmetic calculation with one operand, such as negation.
+ConversionExpression	A conversion between kinds of values written in words, such as "the Number value of".
+ClampExpression	A value limited to a range: "the result of clamping ... between ... and ...".
+MathOpExpression	A mathematical operation written in words, such as "the sum of", "the negation of", and "the square root of".
+BitwiseExpression	A bitwise operation on two values written in words: AND, inclusive OR, and exclusive OR.
+AbstractClosureExpression	A new Abstract Closure with parameters, captured variables, and steps. It is compiled to a separate IR function and a closure value.
+ThisLiteral	The *this* value of a built-in function.
+ThisParseNodeLiteral	The Parse Node that a syntax-directed operation is applied to: "this Parse Node", or "this" followed by its nonterminal.
+NewTargetLiteral	The NewTarget value of a built-in function.
+HexLiteral	A code unit or code point written as a hexadecimal number, optionally with its name.
+CodeLiteral	A piece of source text written in code font.
+GrammarSymbolLiteral	A grammar symbol itself, written as "the grammar symbol |X|". Unlike a nonterminal literal, it does not refer to a Parse Node.
+NonterminalLiteral	A nonterminal between vertical bars. In a syntax-directed operation, it refers to the child of that nonterminal in the Parse Node, and an ordinal such as "first" or "second" selects one when there are several.
+EnumLiteral	A specification constant written between tildes, such as `~empty~`.
+StringLiteral	A String value.
+FieldLiteral	The name of a field or an internal slot, in double brackets.
+ProductionLiteral	A production of the grammar, written in an `<emu-grammar>` element or inline.
+ErrorObjectLiteral	A newly created error object of a given kind.
+SymbolLiteral	A well-known Symbol, such as `%Symbol.iterator%`.
+PositiveInfinityMathValueLiteral	The mathematical value +∞.
+NegativeInfinityMathValueLiteral	The mathematical value -∞.
+DecimalMathValueLiteral	A mathematical value written as a decimal number.
+MathConstantLiteral	A mathematical constant such as π, optionally with a multiplier.
+NumberLiteral	A Number value, written in bold with the subscript 𝔽.
+BigIntLiteral	A BigInt value, written in bold with the subscript ℤ.
+ConstantLiteral	A named constant defined by an equation in ECMA-262, such as `msPerDay`.
+TrueLiteral	The Boolean value *true*.
+FalseLiteral	The Boolean value *false*.
+UndefinedLiteral	The value *undefined*.
+NullLiteral	The value *null*.
+UndefinedTypeLiteral	The name of the Undefined type, used as a value, for example when the type of a value is compared.
+NullTypeLiteral	The name of the Null type, used as a value.
+BooleanTypeLiteral	The name of the Boolean type, used as a value.
+StringTypeLiteral	The name of the String type, used as a value.
+SymbolTypeLiteral	The name of the Symbol type, used as a value.
+NumberTypeLiteral	The name of the Number type, used as a value.
+BigIntTypeLiteral	The name of the BigInt type, used as a value.
+ObjectTypeLiteral	The name of the Object type, used as a value.
+MetaExpression	A placeholder for any expression in a transformation rule of the [polyfill generator](polyfill.md). It does not appear in ECMA-262.
+ExpressionCondition	An expression used as a condition. Its value must be a Boolean.
+TypeCheckCondition	Whether a value has one of the given types: "is a", "is not a", "is either ... or ...", and "is neither ... nor ...". It is compiled to a type check.
+HasFieldCondition	Whether a record or an object has given fields or internal slots.
+HasBindingCondition	Whether an Environment Record has a binding for a name.
+ProductionCondition	Whether a Parse Node is an instance of a given production.
+PredicateCondition	Whether values have a property written as an adjective or a short phrase, such as "is finite", "is present", "is empty", and "is an abrupt completion".
+IsAreCondition	Whether values are equal to other values: "_x_ is _y_", "_x_ is either _y_ or _z_", "both _x_ and _y_ are _z_", and their negations.
+BinaryCondition	A comparison of two values with a symbol, such as `=`, `≠`, `<`, `≤`, `>`, and `≥`, or as "is the same sequence of code units as".
+InclusiveIntervalCondition	Whether a value is in a range that includes both ends, written with two `≤` or in words.
+ContainsCondition	Whether a list contains a value, or an element that satisfies a description.
+CompoundCondition	Conditions joined with "and", "or", or "if ..., then ..." (implication).
+MetaCondition	A placeholder for any condition in a transformation rule of the [polyfill generator](polyfill.md). It does not appear in ECMA-262.
+Variable	A variable, written between underscores.
+Access	A field or an internal slot of a value, written with a dot and double brackets, or a component of an execution context.
+ValueOf	The value held by a reference, written as "the value of".
+IntrinsicField	The field of a Realm Record's intrinsics for a well-known intrinsic object.
+IndexLookup	The element of a list at an index, or the value of a key.
+BindingLookup	The binding for a name in an Environment Record.
+NonterminalLookup	The child of a given nonterminal in a Parse Node held in a variable.
+PositionalElement	The first or the last element of a list.
+IntrinsicObject	The intrinsic object of a realm that has a given name.
+RunningExecutionContext	The running execution context, which is the one on the top of the execution context stack.
+SecondExecutionContext	The execution context right below the running one on the execution context stack.
+CurrentRealmRecord	The current Realm Record, which is the realm of the running execution context.
+ActiveFunctionObject	The active function object, which is the function of the running execution context.
+AgentRecord	The Agent Record of the surrounding agent.
+MetaReference	A placeholder for any reference in a transformation rule of the [polyfill generator](polyfill.md). It does not appear in ECMA-262.
+Intrinsic	The name of a well-known intrinsic object and an optional property path, between percent signs. It is used inside intrinsic expressions and intrinsic fields.
