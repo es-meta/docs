@@ -1,10 +1,10 @@
 # Introduction
 
 [ESMeta](https://github.com/es-meta/esmeta) (**E**CMAScript **S**pecification
-**Meta**language) extracts a mechanized specification from
-[ECMA-262](https://tc39.es/ecma262/), the language specification of JavaScript
-(formally ECMAScript), and generates language tools from it. ESMeta is written
-in Scala and is open source under the BSD-3-Clause license.
+**Meta**language) turns the JavaScript language specification
+([ECMA-262](https://tc39.es/ecma262/)) into an executable one. It reads the
+prose of the specification and generates language tools from it. ESMeta is
+written in Scala and is open source under the BSD-3-Clause license.
 
 This documentation has three parts.
 

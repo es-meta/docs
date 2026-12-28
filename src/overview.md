@@ -85,6 +85,8 @@ and the tools for that version are generated.
 
   - [ASE 2021] J. Park et al. [JSTAR: JavaScript Specification Type Analyzer
     using Refinement](https://doi.org/10.1109/ASE51524.2021.9678781)
+  - [OOPSLA 2027] J. Kim et al. Precise Type Analysis on JavaScript Language
+    Specifications via Generalized Occurrence Typing (to appear)
 
 - [**Conformance Testing**](testing.md) runs
   [Test262](https://github.com/tc39/test262), the official conformance test

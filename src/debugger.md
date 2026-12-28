@@ -9,6 +9,11 @@ JavaScript program runs according to ECMA-262. It is called _double_ because it
 steps through two programs at once: the JavaScript program and the algorithms
 of the specification that execute it.
 
+![The Double Debugger stopped at the first step of ApplyStringOrNumericBinaryOperator while running a JavaScript program, with the call stack of the specification](images/debugger.png)
+
+The JavaScript program is on the left, the algorithm of ECMA-262 that is
+running is in the middle, and the state is on the right.
+
 It supports the following.
 
 - **Stepping in the specification**: step into, over, and out of the steps of

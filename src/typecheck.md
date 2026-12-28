@@ -97,3 +97,5 @@ node), and other details.
 
 - [ASE 2021] J. Park et al. [JSTAR: JavaScript Specification Type Analyzer using
   Refinement](https://doi.org/10.1109/ASE51524.2021.9678781)
+- [OOPSLA 2027] J. Kim et al. Precise Type Analysis on JavaScript Language
+  Specifications via Generalized Occurrence Typing (to appear)
